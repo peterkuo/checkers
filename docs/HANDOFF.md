@@ -23,11 +23,18 @@
 - 測試：`node --test tools/verify.mjs`、`node tools/audit-engine.mjs`、`node tools/audit-mutation.mjs`、`node tools/audit-p2p.mjs`、`node tools/calibrate-levels.mjs --games 36`
 
 ## GitHub 儲存庫、分支、Pages 來源、正式網址
-- 尚未建立 Git 儲存庫與 GitHub 遠端；待使用者試玩並明確授權「發布」後才進行 `git init/commit`、`gh` 推送與 `webApps` 登記。
+- 儲存庫：`https://github.com/peterkuo/checkers`（Public，分支 `main`）
+- 首次發布提交：`f32921d927f5afeefbe8408a3f5b129cbf08f7db`（`v001`）
+- GitHub Pages 來源：`main` 根目錄（`/`，`https_enforced: true`），API 建置狀態 `built`（無錯誤）
+- 正式網址：`https://peterkuo.github.io/checkers/`
+
+## 共用 webApps.html 與 GitHub 公開 webApps 目錄各自的登記及驗收狀態
+- **Local 測試清單（`webapp-kit/webApps.html`）**：已透過 `catalog.mjs --add checkers "西洋跳棋"` 登記並刷新。
+- **GitHub 公開目錄（`webApps`）**：待補同步（發布當下有 14 個並行任務排隊競爭 `webApps` 鎖，且此環境對 `peterkuo.github.io` 連線逾時，待網路恢復與鎖清空後執行 `node tools/publish-app.mjs checkers --sync` 補齊首次收錄，並先由使用者確認總覽介紹文案）。
 
 ## 已測項目與結果、實機待測項目
 - 詳見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)：6 道品質驗收、L1–L6 36 局校準、`verify.mjs` 18/18、以及桌機 `1280×800`＋手機 `390×844` 實機瀏覽器 E2E 皆全數 PASS。
-- 待測：使用者實際試玩體感與跨裝置實機 P2P 掃碼對戰。
+- 本機對 `https://peterkuo.github.io/checkers/` 直接 HTTP 探測逾時，待手機或一般網路實開確認正式站頁面與 `version.js`。
 
 ## 已知限制與下一步
-- 等待使用者於 `http://192.168.1.25:4196` 試玩確認；獲准「發布」後執行初次 Git 提交、GitHub Pages 發布與公開清單草稿確認。
+- 下一步：請使用者確認公開目錄 `webApps` 的總覽介紹文案後，於 `webApps` 鎖空閒時補跑 `node C:\projects\webApp\webapp-kit\tools\publish-app.mjs checkers --sync` 完成公開清單首次收錄。
