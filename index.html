@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Checkers (English Draughts) — a calm, minimal offline 8x8 checkers game with a 6-level bitboard AI, move evaluation, classic study library, endgame setup, PDN/FEN import, and P2P multiplayer.">
+  <title>Checkers</title>
+  <!-- web:head -->
+  <link rel="canonical" href="https://peterkuo.github.io/checkers/">
+  <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/checkers/">
+  <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/checkers/?lang=en">
+  <link rel="alternate" hreflang="zh-TW" href="https://peterkuo.github.io/checkers/?lang=zh-TW">
+  <link rel="alternate" hreflang="zh-CN" href="https://peterkuo.github.io/checkers/?lang=zh-CN">
+  <link rel="alternate" hreflang="ja" href="https://peterkuo.github.io/checkers/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://peterkuo.github.io/checkers/?lang=ko">
+  <link rel="alternate" hreflang="es" href="https://peterkuo.github.io/checkers/?lang=es">
+  <link rel="alternate" hreflang="pt" href="https://peterkuo.github.io/checkers/?lang=pt">
+  <link rel="alternate" hreflang="fr" href="https://peterkuo.github.io/checkers/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://peterkuo.github.io/checkers/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://peterkuo.github.io/checkers/?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://peterkuo.github.io/checkers/?lang=ru">
+  <link rel="alternate" hreflang="tr" href="https://peterkuo.github.io/checkers/?lang=tr">
+  <link rel="alternate" hreflang="ar" href="https://peterkuo.github.io/checkers/?lang=ar">
+  <link rel="alternate" hreflang="hi" href="https://peterkuo.github.io/checkers/?lang=hi">
+  <link rel="alternate" hreflang="bn" href="https://peterkuo.github.io/checkers/?lang=bn">
+  <link rel="alternate" hreflang="id" href="https://peterkuo.github.io/checkers/?lang=id">
+  <link rel="alternate" hreflang="vi" href="https://peterkuo.github.io/checkers/?lang=vi">
+  <link rel="alternate" hreflang="th" href="https://peterkuo.github.io/checkers/?lang=th">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./ai.js"></script>
+  <script defer src="./classics.js"></script>
+  <script defer src="./qr.js"></script>
+  <script defer src="./pvp.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body data-board-theme="pine">
+  <main>
+    <header class="topbar">
+      <div class="title-group">
+        <strong id="appTitle" data-text="appTitle">Checkers</strong>
+        <span id="modeBadge" class="mode-badge"></span>
+        <span class="version-line" dir="ltr"><small id="version"></small> <small class="author-tag">by TaiOne</small></span>
+      </div>
+      <div class="top-controls">
+        <select id="levelSelect" aria-label="Difficulty"></select>
+        <span id="pvpRoomBadge" class="pvp-badge" hidden></span>
+        <select id="localOrientSelect" class="pvp-orient-select" aria-label="Board layout" hidden>
+          <option value="same" data-text="pvpOrientSame">Same direction (desktop)</option>
+          <option value="flip" data-text="pvpOrientFlip">Auto-flip (phone)</option>
+        </select>
+        <button id="pvpRulesBtn" type="button" class="mini-pill" hidden data-text="pvpRulesBtn">Rules</button>
+        <select id="language" aria-label="Language"></select>
+        <button id="quickShareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="status-bar" role="status" aria-live="polite">
+      <span id="statusText"></span>
+      <div class="status-right">
+        <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
+        <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
+        <span id="statusMeta" dir="ltr"></span>
+      </div>
+    </div>
+
+    <div id="pvpConsentBanner" class="pvp-banner" hidden role="alert">
+      <span id="pvpConsentText"></span>
+      <div class="pvp-banner-actions">
+        <button id="pvpDeclineBtn" type="button" class="small-btn" data-text="pvpDecline">Decline</button>
+        <button id="pvpAcceptBtn" type="button" class="small-btn primary-btn" data-text="pvpAccept">Accept</button>
+      </div>
+    </div>
+
+    <div id="pvpOppAssistBar" class="pvp-opp-assist" hidden></div>
+
+    <div id="pvpDrawResignBar" class="pvp-banner" hidden>
+      <div class="pvp-banner-actions">
+        <button id="pvpBarDrawBtn" type="button" class="small-btn" data-text="pvpOfferDraw">Offer draw</button>
+        <button id="pvpBarResignBtn" type="button" class="small-btn danger-btn" data-text="pvpResign">Resign</button>
+        <button id="pvpBarCancelBtn" type="button" class="small-btn" data-text="cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div id="moveLog" class="move-log" aria-label="Move history"></div>
+
+    <div id="copyFallbackRow" class="copy-fallback" hidden>
+      <span id="copyFallbackLabel"></span>
+      <input id="copyFallbackInput" type="text" readonly dir="ltr">
+      <button id="copyFallbackClose" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+
+    <section class="board-stage" aria-label="Checkers Board">
+      <div id="boardWrap" class="board-wrap">
+        <svg id="boardSvg" viewBox="0 0 480 480" role="application" aria-label="Checkers board"></svg>
+      </div>
+    </section>
+
+    <nav id="playBar" class="action-bar" aria-label="Game controls">
+      <div class="move-slot">
+        <button id="undoBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">↶</span>
+          <span class="btn-label" data-text="undo">Undo</span>
+        </button>
+        <button id="redoBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">↷</span>
+          <span class="btn-label" data-text="redo">Forward</span>
+        </button>
+        <button id="swapBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">⇅</span>
+          <span class="btn-label" data-text="swap">Swap</span>
+        </button>
+      </div>
+      <div id="evalSlot" class="eval-slot">
+        <button id="evalBtn" type="button" aria-pressed="false">
+          <span class="btn-icon" aria-hidden="true">◎</span>
+          <span class="btn-label" data-text="evaluate">Evaluate</span>
+        </button>
+        <select id="evalProfileQuick" class="eval-mini-sel" aria-label="Evaluation speed">
+          <option value="fast" data-text="evalFastShort">Fast</option>
+          <option value="deep" data-text="evalDeepShort">Deep</option>
+          <option value="ultra" data-text="evalUltraShort">Max</option>
+        </select>
+      </div>
+      <div id="bottomEndSlot" class="end-slot">
+        <button id="newGameQuickBtn" type="button" aria-haspopup="dialog">
+          <span class="btn-icon" aria-hidden="true">↺</span>
+          <span class="btn-label" data-text="newGameShort">New game</span>
+        </button>
+        <button id="menuBtn" type="button" aria-haspopup="dialog">
+          <span class="btn-icon" aria-hidden="true">☰</span>
+          <span class="btn-label" data-text="modesMenu">Modes</span>
+        </button>
+      </div>
+    </nav>
+
+    <section id="setupBar" class="setup-bar" hidden aria-label="Endgame setup">
+      <div class="setup-header">
+        <div class="setup-toggles">
+          <button id="setupSideBtn" type="button" class="pill-btn"></button>
+          <button id="setupTurnBtn" type="button" class="pill-btn"></button>
+          <button id="setupShareBtn" type="button" class="pill-btn" data-text="shareEndgame">Share</button>
+        </div>
+        <span class="setup-hint" id="setupHint" data-text="setupHint">Pick a piece below, then tap a dark square.</span>
+      </div>
+      <div id="setupTray" class="ck-piece-tray" aria-label="Piece palette">
+        <button type="button" class="ck-tray-btn" data-brush="b" aria-pressed="true"><span data-text="pieceBlackMan">Black Man</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="B" aria-pressed="false"><span data-text="pieceBlackKing">Black King</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="w" aria-pressed="false"><span data-text="pieceWhiteMan">White Man</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="W" aria-pressed="false"><span data-text="pieceWhiteKing">White King</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="erase" aria-pressed="false"><span data-text="pieceErase">Erase</span></button>
+      </div>
+      <div class="ck-preset-row">
+        <button id="presetFirstBtn" type="button" class="small-btn" data-text="presetFirst">First Position</button>
+        <button id="preset2KBtn" type="button" class="small-btn" data-text="preset2K">2K vs 1K</button>
+      </div>
+      <div class="setup-actions">
+        <button id="setupClearBtn" type="button" data-text="setupClear">Clear</button>
+        <button id="setupResetBtn" type="button" data-text="setupStandard">Standard</button>
+        <button id="setupCancelBtn" type="button" data-text="cancel">Cancel</button>
+        <button id="setupStartBtn" type="button" class="primary-btn" data-text="setupStart">Start</button>
+      </div>
+    </section>
+
+    <section id="studyBar" class="study-bar" hidden aria-label="Study mode">
+      <div class="study-head">
+        <strong id="studyTitle"></strong>
+        <p id="studyNote" class="study-note" hidden></p>
+      </div>
+      <div id="studyMoves" class="study-moves" role="listbox" aria-label="Move list"></div>
+      <div class="study-controls">
+        <button id="studyFirstBtn" type="button" aria-label="Start">
+          <span class="btn-icon" aria-hidden="true">⏮</span>
+          <span class="btn-label" data-text="studyStartChip">Start</span>
+        </button>
+        <button id="studyPrevBtn" type="button" aria-label="Previous">
+          <span class="btn-icon" aria-hidden="true">←</span>
+          <span class="btn-label" data-text="studyPrev">Prev</span>
+        </button>
+        <button id="studyPlayBtn" type="button" aria-pressed="false" aria-label="Play">
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          <span class="btn-label" data-text="studyPlay">Play</span>
+        </button>
+        <button id="studyNextBtn" type="button" aria-label="Next">
+          <span class="btn-icon" aria-hidden="true">→</span>
+          <span class="btn-label" data-text="studyNext">Next</span>
+        </button>
+        <button id="studyEvalBtn" type="button" aria-pressed="false">
+          <span class="btn-icon" aria-hidden="true">◎</span>
+          <span class="btn-label" data-text="evaluate">Evaluate</span>
+        </button>
+      </div>
+      <div class="study-pills">
+        <button id="studyReturnBtn" type="button" class="pill-btn primary-btn" hidden></button>
+        <button id="studyGuessBtn" type="button" class="pill-btn" aria-pressed="false" data-text="studyGuessMode">Guess move</button>
+        <button id="studyTakeoverBtn" type="button" class="pill-btn" data-text="studyTakeover">Play from here</button>
+        <button id="studyFlipBtn" type="button" class="pill-btn" data-text="studyFlip">Flip</button>
+        <button id="studyShareBtn" type="button" class="pill-btn" data-text="studyShare">Share</button>
+        <button id="studyListBtn" type="button" class="pill-btn" data-text="studyLibrary">Library</button>
+        <button id="studyExitBtn" type="button" class="pill-btn" data-text="studyExit">Exit</button>
+      </div>
+      <p id="studyStatus" class="inline-status" role="status"></p>
+    </section>
+  </main>
+
+  <!-- Help Dialog -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+
+    <section class="help-group">
+      <p id="helpPlay" data-text="helpPlay"></p>
+      <p id="helpTools" data-text="helpTools"></p>
+      <p id="helpLevels" data-text="helpLevels"></p>
+    </section>
+
+    <section class="help-group prefs-box">
+      <h3 data-text="prefsTitle">Preferences</h3>
+      <label class="toggle-row">
+        <span data-text="soundLabel">Piece sound</span>
+        <input id="soundToggle" type="checkbox" checked>
+      </label>
+      <label class="toggle-row">
+        <span data-text="showNumsLabel">Show PDN numbers (1–32)</span>
+        <input id="showNumsToggle" type="checkbox" checked>
+      </label>
+      <div class="pref-row">
+        <span data-text="boardThemeLabel">Board theme</span>
+        <select id="boardThemeSelect" aria-label="Board theme">
+          <option value="pine" data-text="themePine">Pine Green</option>
+          <option value="wood" data-text="themeWood">Classic Wood</option>
+          <option value="contrast" data-text="themeContrast">High Contrast</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <span data-text="evalStrengthLabel">Evaluation speed</span>
+        <select id="evalProfileSelect" aria-label="Evaluation depth">
+          <option value="fast" data-text="evalFast">Fast (~0.4s)</option>
+          <option value="deep" data-text="evalDeep">Deep (~1.4s)</option>
+          <option value="ultra" data-text="evalUltra">Maximum (~3.2s)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="checkers.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      <p class="other-apps">
+        <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">View more apps by TaiOne ↗</a>
+      </p>
+    </footer>
+  </dialog>
+
+  <!-- Dedicated New Game Dialog -->
+  <dialog id="newGameDialog" aria-labelledby="newGameDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="newGameDialogTitle" data-text="newGameShort">New game</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="newgame-opts">
+      <div class="seg-row">
+        <span data-text="playAsLabel">Play as</span>
+        <div class="seg-group">
+          <button id="optSideBlack" type="button" class="seg-btn" aria-pressed="true" data-text="sideBlack">Black (1st)</button>
+          <button id="optSideWhite" type="button" class="seg-btn" aria-pressed="false" data-text="sideWhite">White (2nd)</button>
+        </div>
+      </div>
+      <div class="seg-row">
+        <span data-text="openingRuleLabel">Opening</span>
+        <div class="seg-group">
+          <button id="optOpenStd" type="button" class="seg-btn" aria-pressed="true" data-text="openingStandard">Standard</button>
+          <button id="optOpen3Move" type="button" class="seg-btn" aria-pressed="false" data-text="openingThreeMove">3-Move Ballot</button>
+        </div>
+      </div>
+      <button id="restartEndgameBtn" type="button" class="primary-btn" hidden data-text="restartEndgame">Restart this endgame</button>
+      <button id="newGameBtn" type="button" class="primary-btn" data-text="newGame">New game</button>
+    </div>
+  </dialog>
+
+  <!-- Modes Menu Dialog -->
+  <dialog id="gameDialog" aria-labelledby="gameDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="gameDialogTitle" data-text="modesMenu">Modes</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="menu-stack">
+      <button id="soloAiBtn" type="button" class="menu-item">
+        <strong data-text="soloAiMode">Single-player vs AI</strong>
+        <span data-text="soloAiDesc">Play a standard game against the 6-level bitboard AI</span>
+      </button>
+      <button id="pvpBtn" type="button" class="menu-item">
+        <strong data-text="pvpMode">Two-player match</strong>
+        <span data-text="pvpDesc">Invite a friend online (room code / QR) or play pass-and-play</span>
+      </button>
+      <button id="studyLibraryBtn" type="button" class="menu-item">
+        <strong data-text="studyMode">Classic games &amp; study</strong>
+        <span data-text="studyDesc">Replay classic openings, tactical shots, endgames &amp; master games</span>
+      </button>
+      <button id="endgameBtn" type="button" class="menu-item">
+        <strong data-text="endgameMode">Endgame setup</strong>
+        <span data-text="endgameDesc">Place pieces freely and play from any position</span>
+      </button>
+      <button id="notationBtn" type="button" class="menu-item">
+        <strong data-text="notationTitle">Save / Load notation</strong>
+        <span data-text="notationDesc">Export or import standard PDN and FEN</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Notation / Share (PDN / FEN) Dialog -->
+  <dialog id="notationDialog" aria-labelledby="notationDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="notationDialogTitle" data-text="notationTitle">Save / Load notation</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="notation-section">
+      <h3 id="exportSectionHeading" data-text="exportTitle">Export current game</h3>
+      <div id="exportRoomBox" class="export-pair-card" hidden>
+        <div class="export-pair-btns">
+          <button id="exportRoomLinkBtn" type="button" data-text="pvpCopyInvite">Copy invite link</button>
+          <button id="exportRoomQrBtn" type="button" data-text="showQr">QR Code</button>
+        </div>
+      </div>
+      <div id="exportShareGroup">
+        <p class="export-group-title" data-text="exportGroupPos">Current position (play from here)</p>
+        <div class="export-grid">
+          <button id="showQrBtn" type="button" class="export-card">
+            <strong data-text="showQr">QR Code</strong>
+            <span data-text="showQrDesc">Scan face-to-face to open this position</span>
+          </button>
+          <button id="copyShareUrlBtn" type="button" class="export-card">
+            <strong data-text="copyEndgameUrl">Copy endgame link</strong>
+            <span data-text="copyEndgameUrlDesc">Opens directly at this board</span>
+          </button>
+          <button id="copyStudyUrlBtn" type="button" class="export-card export-card-wide">
+            <strong data-text="copyStudyUrl">Copy study link</strong>
+            <span data-text="copyStudyUrlDesc">Opens a step-by-step replay from move 1</span>
+          </button>
+        </div>
+      </div>
+      <div id="exportNotationGroup">
+        <div class="export-grid">
+          <div class="export-pair-card export-card-wide">
+            <div class="export-pair-btns">
+              <button id="copyPdnBtn" type="button" data-text="copyPdn">Copy PDN</button>
+              <button id="downloadPdnBtn" type="button" data-text="downloadPdn">Save .txt</button>
+            </div>
+            <span class="export-pair-desc" data-text="pdnGroupDesc">Standard PDN move list, compatible with Checkers apps</span>
+          </div>
+          <button id="copyFenBtn" type="button" class="export-card export-card-wide">
+            <strong data-text="copyFen">Copy FEN</strong>
+            <span data-text="copyFenDesc">Single-line position code (B:W...:B...)</span>
+          </button>
+        </div>
+      </div>
+      <p id="exportStatus" class="inline-status" role="status"></p>
+    </div>
+    <div id="importSection" class="notation-section">
+      <div class="import-head">
+        <h3 data-text="importTitle">Import PDN or FEN</h3>
+        <label class="file-btn small-btn">
+          <span data-text="loadFile">Open file</span>
+          <input id="importFile" type="file" accept=".pdn,.fen,.txt,text/plain" hidden>
+        </label>
+      </div>
+      <p class="muted" data-text="importHint">Paste a PDN game or FEN position (e.g. B:W21,22:B10,K14), or open a .txt file.</p>
+      <textarea id="importInput" rows="4" spellcheck="false" dir="auto"></textarea>
+      <div class="import-grid">
+        <button id="applyImportBtn" type="button" class="export-card">
+          <strong data-text="importApply">Play now</strong>
+          <span data-text="importPlayDesc">Load and play from the latest position</span>
+        </button>
+        <button id="importToStudyBtn" type="button" class="export-card">
+          <strong data-text="importToStudy">Study replay</strong>
+          <span data-text="importStudyDesc">Step through from move 1 or guess moves</span>
+        </button>
+        <button id="importToSetupBtn" type="button" class="export-card">
+          <strong data-text="importToSetup">Verify in setup</strong>
+          <span data-text="importSetupDesc">Check or adjust pieces before playing</span>
+        </button>
+      </div>
+      <p id="importStatus" class="inline-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- QR Code Popup Dialog -->
+  <dialog id="qrDialog" aria-labelledby="qrDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="qrDialogTitle" data-text="showQr">QR Code</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="qr-panel qr-dialog-body">
+      <div id="qrBox" class="qr-box"></div>
+      <p class="muted" data-text="qrCaption">Scan to open this exact position on another phone or tablet.</p>
+    </div>
+  </dialog>
+
+  <!-- Classic Games & Study Library Dialog -->
+  <dialog id="studyDialog" aria-labelledby="studyDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="studyDialogTitle" data-text="studyMode">Classic games &amp; study</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <input id="studySearch" type="search" class="study-search" autocomplete="off" spellcheck="false">
+    <div id="studyCats" class="study-cats" role="tablist"></div>
+    <div id="studyList" class="study-list"></div>
+  </dialog>
+
+  <!-- Two-Player Match Dialog -->
+  <dialog id="pvpDialog" aria-labelledby="pvpDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="pvpDialogTitle" data-text="pvpTitle">Two-player match</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+
+    <div id="pvpLobbyPanel" class="menu-stack">
+      <div class="pvp-tabs" role="tablist">
+        <button id="pvpTabCreate" type="button" class="seg-btn" aria-pressed="true" data-text="pvpTabCreate">Create room</button>
+        <button id="pvpTabJoin" type="button" class="seg-btn" aria-pressed="false" data-text="pvpTabJoin">Join room</button>
+        <button id="pvpTabLocal" type="button" class="seg-btn" aria-pressed="false" data-text="pvpTabLocal">Same device</button>
+      </div>
+
+      <div id="pvpPaneCreate" class="newgame-opts">
+        <div class="seg-row">
+          <span data-text="pvpMySide">Your side</span>
+          <div class="seg-group">
+            <button id="pvpSideB" type="button" class="seg-btn" aria-pressed="true" data-text="sideBlack">Black (1st)</button>
+            <button id="pvpSideW" type="button" class="seg-btn" aria-pressed="false" data-text="sideWhite">White (2nd)</button>
+            <button id="pvpSideRand" type="button" class="seg-btn" aria-pressed="false" data-text="pvpRandom">Random</button>
+          </div>
+        </div>
+        <div class="seg-row">
+          <span data-text="pvpUndoRule">Undo rule</span>
+          <div class="seg-group">
+            <button id="pvpUndoConsent" type="button" class="seg-btn" aria-pressed="true" data-text="pvpUndoConsent">Mutual consent</button>
+            <button id="pvpUndoNone" type="button" class="seg-btn" aria-pressed="false" data-text="pvpUndoNone">No undo</button>
+          </div>
+        </div>
+        <div class="pref-row">
+          <span data-text="pvpAssistRule">AI assist</span>
+          <select id="pvpAssistSelect" aria-label="AI assist">
+            <option value="off" data-text="pvpAssistOff">Disabled</option>
+            <option value="both" data-text="pvpAssistBoth">Both sides</option>
+            <option value="black" data-text="pvpAssistBlack">Black only</option>
+            <option value="white" data-text="pvpAssistWhite">White only</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <span data-text="pvpStartPosLabel">Starting board</span>
+          <select id="pvpStartPosSelect" aria-label="Starting board">
+            <option value="standard" data-text="pvpStartStandard">Standard opening</option>
+            <option value="current" data-text="pvpStartCurrent">Current board</option>
+            <option value="fen" data-text="pvpStartFen">Paste FEN endgame</option>
+          </select>
+        </div>
+        <div id="pvpStartFenRow" class="pvp-fen-row" hidden>
+          <input id="pvpStartFenInput" type="text" class="pvp-fen-input" spellcheck="false" dir="ltr" placeholder="B:W28,K32:BK18,K22">
+        </div>
+        <button id="pvpCreateBtn" type="button" class="primary-btn" data-text="pvpCreateBtn">Create room</button>
+        <div id="pvpCreatedBox" class="pvp-created-box" hidden>
+          <div class="pvp-code-row">
+            <span data-text="pvpRoomCodeLabel">Room code</span>
+            <strong id="pvpCreatedCode" class="pvp-code-num" dir="ltr"></strong>
+          </div>
+          <div id="pvpQrBox" class="qr-box"></div>
+          <button id="pvpCopyInviteBtn" type="button" class="small-btn" data-text="pvpCopyInvite">Copy invite link</button>
+        </div>
+      </div>
+
+      <div id="pvpPaneJoin" class="newgame-opts" hidden>
+        <label class="pref-row">
+          <span data-text="pvpRoomCodeLabel">Room code</span>
+          <input id="pvpJoinInput" type="text" inputmode="numeric" maxlength="6" placeholder="4829" class="pvp-code-input" dir="ltr" autocomplete="off">
+        </label>
+        <button id="pvpJoinBtn" type="button" class="primary-btn" data-text="pvpJoinBtn">Join room</button>
+      </div>
+
+      <div id="pvpPaneLocal" class="newgame-opts" hidden>
+        <div class="pref-row">
+          <span data-text="pvpLocalOrientLabel">Board layout</span>
+          <select id="pvpLocalOrientInit" aria-label="Board layout">
+            <option value="same" data-text="pvpOrientSame">Same direction (desktop)</option>
+            <option value="flip" data-text="pvpOrientFlip">Auto-flip (phone)</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <span data-text="pvpAssistRule">AI assist</span>
+          <select id="pvpLocalAssistInit" aria-label="AI assist">
+            <option value="off" data-text="pvpAssistOff">Disabled</option>
+            <option value="both" data-text="pvpAssistBoth">Both sides</option>
+            <option value="black" data-text="pvpAssistBlack">Black only</option>
+            <option value="white" data-text="pvpAssistWhite">White only</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <span data-text="pvpStartPosLabel">Starting board</span>
+          <select id="pvpLocalStartPosSelect" aria-label="Starting board">
+            <option value="standard" data-text="pvpStartStandard">Standard opening</option>
+            <option value="current" data-text="pvpStartCurrent">Current board</option>
+            <option value="fen" data-text="pvpStartFen">Paste FEN endgame</option>
+          </select>
+        </div>
+        <div id="pvpLocalStartFenRow" class="pvp-fen-row" hidden>
+          <input id="pvpLocalStartFenInput" type="text" class="pvp-fen-input" spellcheck="false" dir="ltr" placeholder="B:W28,K32:BK18,K22">
+        </div>
+        <button id="pvpStartLocalBtn" type="button" class="primary-btn" data-text="pvpStartLocal">Start same-device match</button>
+      </div>
+
+      <p id="pvpLobbyStatus" class="inline-status" role="status"></p>
+    </div>
+
+    <div id="pvpActivePanel" class="menu-stack" hidden>
+      <div class="newgame-opts">
+        <div class="pvp-code-row">
+          <span id="pvpActiveInfo"></span>
+          <button id="pvpActiveCopyBtn" type="button" class="small-btn" data-text="pvpCopyInvite">Copy invite link</button>
+        </div>
+        <div class="pref-row">
+          <span data-text="pvpUndoRule">Undo rule</span>
+          <select id="pvpMidUndo" aria-label="Undo rule">
+            <option value="consent" data-text="pvpUndoConsent">Mutual consent</option>
+            <option value="none" data-text="pvpUndoNone">No undo</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <span data-text="pvpAssistRule">AI assist</span>
+          <select id="pvpMidAssist" aria-label="AI assist">
+            <option value="off" data-text="pvpAssistOff">Disabled</option>
+            <option value="both" data-text="pvpAssistBoth">Both sides</option>
+            <option value="black" data-text="pvpAssistBlack">Black only</option>
+            <option value="white" data-text="pvpAssistWhite">White only</option>
+          </select>
+        </div>
+        <button id="pvpProposeRulesBtn" type="button" class="primary-btn" data-text="pvpProposeRules">Propose rule change</button>
+      </div>
+      <div class="btn-row">
+        <button id="pvpActiveDrawBtn" type="button" data-text="pvpOfferDraw">Offer draw</button>
+        <button id="pvpActiveRematchBtn" type="button" data-text="pvpRematch">Rematch</button>
+        <button id="pvpActiveResignBtn" type="button" class="danger-btn" data-text="pvpResign">Resign</button>
+      </div>
+      <button id="pvpActiveNotationBtn" type="button" data-text="exportTitle">Export current game</button>
+      <button id="pvpLeaveBtn" type="button" data-text="pvpLeaveRoom">Leave room (vs AI)</button>
+      <p id="pvpActiveStatus" class="inline-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- External URL Import Confirmation Dialog -->
+  <dialog id="urlConfirmDialog" aria-labelledby="urlConfirmTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="urlConfirmTitle" data-text="urlConfirmTitle">Open shared position?</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <p id="urlConfirmSummary"></p>
+    <div class="confirm-actions">
+      <button id="urlKeepBtn" type="button" data-text="urlKeepCurrent">Keep current game</button>
+      <button id="urlEditBtn" type="button" data-text="urlEditShared">Edit in setup</button>
+      <button id="urlApplyBtn" type="button" class="primary-btn" data-text="urlLoadShared">Load shared game</button>
+    </div>
+  </dialog>
+
+  <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
+
+</body>
+</html>
