@@ -6,8 +6,13 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Checkers (English Draughts) — a calm, minimal offline 8x8 checkers game with a 6-level bitboard AI, move evaluation, classic study library, endgame setup, PDN/FEN import, and P2P multiplayer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Checkers">
+  <meta property="og:description" content="Checkers (English Draughts) — a calm, minimal offline 8x8 checkers game with a 6-level bitboard AI, move evaluation, classic study library, endgame setup, PDN/FEN import, and P2P multiplayer.">
   <title>Checkers</title>
   <!-- web:head -->
+  <meta property="og:url" content="https://peterkuo.github.io/checkers/">
+  <meta property="og:image" content="https://peterkuo.github.io/checkers/icons/app-512.png">
   <link rel="canonical" href="https://peterkuo.github.io/checkers/">
   <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/checkers/">
   <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/checkers/?lang=en">
@@ -71,6 +76,7 @@
     <div class="status-bar" role="status" aria-live="polite">
       <span id="statusText"></span>
       <div class="status-right">
+        <button id="resultShareBtn" type="button" class="mini-pill" hidden data-text="shareBtnShort">Share</button>
         <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
         <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
         <span id="statusMeta" dir="ltr"></span>
@@ -157,11 +163,11 @@
         <span class="setup-hint" id="setupHint" data-text="setupHint">Pick a piece below, then tap a dark square.</span>
       </div>
       <div id="setupTray" class="ck-piece-tray" aria-label="Piece palette">
-        <button type="button" class="ck-tray-btn" data-brush="b" aria-pressed="true"><span data-text="pieceBlackMan">Black Man</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="B" aria-pressed="false"><span data-text="pieceBlackKing">Black King</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="w" aria-pressed="false"><span data-text="pieceWhiteMan">White Man</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="W" aria-pressed="false"><span data-text="pieceWhiteKing">White King</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="erase" aria-pressed="false"><span data-text="pieceErase">Erase</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="b" aria-pressed="true"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#242320" stroke="#0f0e0c" stroke-width="1.5"/><circle cx="14" cy="14" r="7.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/></svg><span data-text="pieceBlackMan">Black Man</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="B" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#242320" stroke="#0f0e0c" stroke-width="1.5"/><path d="M9.5 17 L9 11.5 L11.8 14 L14 10 L16.2 14 L19 11.5 L18.5 17 Z" fill="#eab955" stroke="#6b4d14" stroke-width="0.7" stroke-linejoin="round"/></svg><span data-text="pieceBlackKing">Black King</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="w" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#f4eee0" stroke="#a69880" stroke-width="1.5"/><circle cx="14" cy="14" r="7.5" fill="none" stroke="rgba(92,76,54,0.25)" stroke-width="1.2"/></svg><span data-text="pieceWhiteMan">White Man</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="W" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#f4eee0" stroke="#a69880" stroke-width="1.5"/><path d="M9.5 17 L9 11.5 L11.8 14 L14 10 L16.2 14 L19 11.5 L18.5 17 Z" fill="#b57f24" stroke="#634310" stroke-width="0.7" stroke-linejoin="round"/></svg><span data-text="pieceWhiteKing">White King</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="erase" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.5" fill="none" stroke="#8a7f70" stroke-width="1.6" stroke-dasharray="3 2.5"/><path d="M10 10 L18 18 M18 10 L10 18" stroke="#962a20" stroke-width="2" stroke-linecap="round"/></svg><span data-text="pieceErase">Erase</span></button>
       </div>
       <div class="ck-preset-row">
         <button id="presetFirstBtn" type="button" class="small-btn" data-text="presetFirst">First Position</button>
@@ -352,6 +358,10 @@
     </form>
     <div class="notation-section">
       <h3 id="exportSectionHeading" data-text="exportTitle">Export current game</h3>
+      <button id="shareAppBtn" type="button" class="export-card export-card-wide share-app-btn">
+        <strong data-text="shareAppBtn">Share Checkers</strong>
+        <span data-text="shareAppDesc">Share the clean app link via system share sheet or copy it</span>
+      </button>
       <div id="exportRoomBox" class="export-pair-card" hidden>
         <div class="export-pair-btns">
           <button id="exportRoomLinkBtn" type="button" data-text="pvpCopyInvite">Copy invite link</button>
@@ -596,6 +606,14 @@
   </dialog>
 
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="errorEscape" class="error-escape" role="alert" hidden>
+    <span id="errorEscapeMsg" data-text="errorBannerMsg">Something went wrong. You can reload or reset saved settings.</span>
+    <div class="error-escape-actions">
+      <button id="errorReloadBtn" type="button" class="small-btn primary-btn" data-text="errorReloadBtn">Reload</button>
+      <button id="errorResetBtn" type="button" class="small-btn danger-btn" data-text="errorResetBtn">Reset settings</button>
+    </div>
+  </div>
 
 </body>
 </html>

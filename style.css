@@ -5,10 +5,12 @@
   --btn: #e7e2d5;
   --btn-active: #dcd5c4;
   --ink: #2c2a26;
-  --muted: #6c655a;
+  --muted: #5c564c;
   --line: #d6cfc0;
   --accent: #38574a;
   --accent-ink: #ffffff;
+  --radius: 12px;
+  --tap-min: 44px;
   --red: #b52b27;
   --black-piece: #222528;
   --sq-light: #efe8d5;
@@ -66,7 +68,7 @@ main {
 }
 
 .topbar button, .topbar select {
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 4px 8px;
 }
 
@@ -133,8 +135,8 @@ main {
 }
 
 button, select, #offline, .file-btn {
-  min-width: 40px;
-  min-height: 40px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   font: inherit;
   border: 0;
   border-radius: 10px;
@@ -148,6 +150,11 @@ button, select, #offline, .file-btn {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, filter 0.12s ease;
+}
+
+button:hover:not(:disabled), .file-btn:hover {
+  filter: brightness(0.96);
 }
 
 select {
@@ -198,6 +205,10 @@ button:disabled {
   color: var(--red);
 }
 
+#statusText.is-capture {
+  color: #8f3a00;
+}
+
 #statusMeta {
   font-size: 0.82rem;
   white-space: nowrap;
@@ -235,12 +246,12 @@ button:disabled {
 .board-wrap {
   width: 100%;
   height: auto;
-  max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 190px) * 0.902));
+  max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 198px));
   max-height: 100%;
-  aspect-ratio: 460 / 510;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(64, 46, 24, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  background: var(--wood-mid);
+  background: var(--board-frame);
   padding: 0;
   user-select: none;
   -webkit-user-select: none;
@@ -544,7 +555,7 @@ button:disabled {
 .setup-actions button {
   font-size: 0.82rem;
   padding: 6px 4px;
-  min-height: 42px;
+  min-height: var(--tap-min);
 }
 
 .primary-btn {
@@ -570,7 +581,7 @@ dialog {
   width: min(92vw, 29rem);
   max-height: 86dvh;
   overflow: auto;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 18px;
   background: #fffef9;
   padding: 18px;
@@ -578,7 +589,8 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(38, 45, 41, 0.35);
+  background: rgba(38, 45, 41, 0.38);
+  backdrop-filter: blur(2px);
 }
 
 .dialog-head {
@@ -594,8 +606,8 @@ h3 { margin: 0.9rem 0 0.35rem; font-size: 0.96rem; }
 p { margin: 0.35rem 0; }
 
 .icon-close {
-  width: 40px;
-  height: 40px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   font-size: 1.3rem;
   padding: 0;
 }
@@ -811,6 +823,12 @@ p { margin: 0.35rem 0; }
   text-align: center;
   pointer-events: none;
   z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+.app-toast.is-leaving {
+  opacity: 0;
 }
 
 .app-toast.anchored {
@@ -844,9 +862,10 @@ p { margin: 0.35rem 0; }
   font-size: 0.78rem;
 }
 
-#quickShareBtn {
-  min-width: 36px;
-  min-height: 36px;
+#quickShareBtn,
+#help {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   border-radius: 10px;
   font-weight: 700;
@@ -912,7 +931,7 @@ p { margin: 0.35rem 0; }
   align-items: flex-start;
   justify-content: flex-start;
   gap: 2px;
-  text-align: left;
+  text-align: start;
   padding: 9px 11px;
   min-height: 54px;
   border-radius: 11px;
@@ -920,6 +939,29 @@ p { margin: 0.35rem 0; }
   border: 1px solid var(--line);
   color: var(--ink);
   transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.share-app-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.share-app-btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(1.06);
+}
+
+.share-app-btn strong,
+.share-app-btn span {
+  color: var(--accent-ink);
+}
+
+.share-app-btn span {
+  opacity: 0.9;
 }
 
 .export-card:hover {
@@ -975,7 +1017,7 @@ p { margin: 0.35rem 0; }
 }
 
 .export-pair-btns button + button {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .export-pair-btns button:hover {
@@ -1205,7 +1247,7 @@ pre {
   main {
     width: 100%;
     height: 100%;
-    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom))) * 0.902 + 19rem));
+    max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom)) + 19rem));
     grid-template-columns: minmax(0, 1fr) 17rem;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 18px;
@@ -1309,7 +1351,7 @@ pre {
   }
   .eval-slot {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.35fr 1fr;
     gap: 0;
     align-items: stretch;
     border-radius: 12px;
@@ -1423,8 +1465,8 @@ pre {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--panel);
+  border-radius: var(--radius);
+  background: var(--surface);
   border: 2px solid var(--accent);
   font-size: 0.84rem;
   margin-bottom: 4px;
@@ -1478,7 +1520,7 @@ pre {
   padding: 6px 8px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -1518,11 +1560,11 @@ pre {
 }
 
 #language {
-  min-width: 7.4rem;
+  min-width: 5.5rem;
 }
 @media (min-width: 900px) {
   #language {
-    min-width: 116px;
+    min-width: 108px;
   }
 }
 
@@ -1581,8 +1623,52 @@ pre {
   gap: 6px;
 }
 
+.ck-swatch {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .ck-preset-row button {
   font-size: 0.76rem;
   padding: 4px 8px;
+}
+
+/* Global unexpected-error escape hatch (non-blocking, hidden during normal play) */
+.error-escape {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px) + 8px);
+  max-width: 520px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #fff8f6;
+  border: 1.5px solid var(--red);
+  color: var(--ink);
+  font-size: 0.85rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  z-index: 10000;
+}
+
+.error-escape-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 

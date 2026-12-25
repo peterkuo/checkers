@@ -2,7 +2,11 @@
 
 // Adapt this guard when replacing the counter. Preserve any work in progress.
 function canApplyUpdate() {
-  return count === 0;
+  if (typeof count === 'number') return count === 0;
+  if (typeof window !== 'undefined' && typeof window.__checkersCanUpdate === 'function') {
+    return window.__checkersCanUpdate();
+  }
+  return true;
 }
 
 const installedMode = navigator.standalone === true ||

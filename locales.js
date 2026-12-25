@@ -194,7 +194,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Share Checkers",
+    "shareAppDesc": "Share the clean app link via system share sheet or copy it",
+    "shareAppText": "Play Checkers (English Draughts) — free offline 8×8 board game with 6-level AI and P2P multiplayer.",
+    "shareBtnShort": "Share",
+    "errorBannerMsg": "Something went wrong. You can reload or reset saved settings.",
+    "errorReloadBtn": "Reload",
+    "errorResetBtn": "Reset settings"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -389,7 +396,14 @@ const messages = {
     "pvpDisconnectedOpp": "對手已離線",
     "studyGuessRight": "答對了！",
     "studyGuessWrong": "再想想，原譜著法為 ",
-    "studySearchPlaceholder": "搜尋名局或殘局…"
+    "studySearchPlaceholder": "搜尋名局或殘局…",
+    "shareAppBtn": "分享西洋跳棋",
+    "shareAppDesc": "透過系統分享或複製乾淨正式網址（不含房號或棋局資料）",
+    "shareAppText": "西洋跳棋（Checkers）— 免費離線 8×8 英美跳棋，含 6 級校準 AI 與線上雙人對戰。",
+    "shareBtnShort": "分享",
+    "errorBannerMsg": "發生未預期的錯誤，你可以重新載入或重設已存設定。",
+    "errorReloadBtn": "重新載入",
+    "errorResetBtn": "重設設定"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -584,7 +598,14 @@ const messages = {
     "pvpDisconnectedOpp": "对手已离线",
     "studyGuessRight": "答对了！",
     "studyGuessWrong": "再想想，原谱着法为 ",
-    "studySearchPlaceholder": "搜索名局或残局…"
+    "studySearchPlaceholder": "搜索名局或残局…",
+    "shareAppBtn": "分享西洋跳棋",
+    "shareAppDesc": "通过系统分享或复制干净正式网址（不含房号或棋局数据）",
+    "shareAppText": "西洋跳棋（Checkers）— 免费离线 8×8 英美跳棋，含 6 级校准 AI 与联机双人对战。",
+    "shareBtnShort": "分享",
+    "errorBannerMsg": "发生未预期的错误，你可以重新加载或重置已存设置。",
+    "errorReloadBtn": "重新加载",
+    "errorResetBtn": "重置设置"
   },
   "ja": {
     "name": "日本語",
@@ -779,7 +800,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "チェッカーを共有",
+    "shareAppDesc": "公開URLを共有シートまたはコピーで送る（部屋番号や盤面は含みません）",
+    "shareAppText": "チェッカー — 6段階AIとP2P対戦を備えた無料のオフライン8×8ボードゲーム。",
+    "shareBtnShort": "共有",
+    "errorBannerMsg": "予期しないエラーが発生しました。再読み込みか設定リセットをお試しください。",
+    "errorReloadBtn": "再読み込み",
+    "errorResetBtn": "設定をリセット"
   },
   "ko": {
     "name": "한국어",
@@ -974,7 +1002,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "체커 공유",
+    "shareAppDesc": "깨끗한 앱 링크를 시스템 공유 또는 복사로 전달합니다",
+    "shareAppText": "체커 — 6단계 AI와 P2P 대전을 지원하는 무료 오프라인 8×8 보드게임.",
+    "shareBtnShort": "공유",
+    "errorBannerMsg": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화하세요.",
+    "errorReloadBtn": "새로고침",
+    "errorResetBtn": "설정 초기화"
   },
   "es": {
     "name": "Español",
@@ -1169,7 +1204,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Compartir Damas",
+    "shareAppDesc": "Comparte el enlace limpio mediante el sistema o cópialo",
+    "shareAppText": "Damas (Checkers) — juego 8×8 sin conexión con IA de 6 niveles y multijugador P2P.",
+    "shareBtnShort": "Compartir",
+    "errorBannerMsg": "Ocurrió un error inesperado. Puedes recargar o restablecer los ajustes.",
+    "errorReloadBtn": "Recargar",
+    "errorResetBtn": "Restablecer"
   },
   "pt": {
     "name": "Português",
@@ -1364,7 +1406,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Compartilhar Damas",
+    "shareAppDesc": "Compartilhe o link limpo pelo sistema ou copie",
+    "shareAppText": "Damas (Checkers) — jogo 8×8 offline com IA de 6 níveis e multijogador P2P.",
+    "shareBtnShort": "Compartilhar",
+    "errorBannerMsg": "Algo deu errado. Você pode recarregar ou redefinir as configurações.",
+    "errorReloadBtn": "Recarregar",
+    "errorResetBtn": "Redefinir"
   },
   "fr": {
     "name": "Français",
@@ -1559,7 +1608,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Partager Dames",
+    "shareAppDesc": "Partagez le lien public propre via le système ou copiez-le",
+    "shareAppText": "Dames (Checkers) — jeu 8×8 hors ligne avec IA 6 niveaux et multijoueur P2P.",
+    "shareBtnShort": "Partager",
+    "errorBannerMsg": "Une erreur inattendue est survenue. Rechargez ou réinitialisez les réglages.",
+    "errorReloadBtn": "Recharger",
+    "errorResetBtn": "Réinitialiser"
   },
   "de": {
     "name": "Deutsch",
@@ -1754,7 +1810,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Dame teilen",
+    "shareAppDesc": "Teile den sauberen App-Link über das System oder kopiere ihn",
+    "shareAppText": "Dame (Checkers) — kostenloses Offline-8×8-Brettspiel mit 6-Stufen-KI und P2P.",
+    "shareBtnShort": "Teilen",
+    "errorBannerMsg": "Ein unerwarteter Fehler ist aufgetreten. Neu laden oder Einstellungen zurücksetzen.",
+    "errorReloadBtn": "Neu laden",
+    "errorResetBtn": "Zurücksetzen"
   },
   "it": {
     "name": "Italiano",
@@ -1949,7 +2012,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Condividi Dama",
+    "shareAppDesc": "Condividi il link pulito tramite il sistema o copialo",
+    "shareAppText": "Dama (Checkers) — gioco 8×8 offline gratuito con IA a 6 livelli e P2P.",
+    "shareBtnShort": "Condividi",
+    "errorBannerMsg": "Si è verificato un errore imprevisto. Ricarica o ripristina le impostazioni.",
+    "errorReloadBtn": "Ricarica",
+    "errorResetBtn": "Ripristina"
   },
   "ru": {
     "name": "Русский",
@@ -2144,7 +2214,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Поделиться игрой",
+    "shareAppDesc": "Отправить чистую ссылку через систему или скопировать",
+    "shareAppText": "Шашки (Checkers) — бесплатная офлайн-игра 8×8 с ИИ на 6 уровней и P2P.",
+    "shareBtnShort": "Поделиться",
+    "errorBannerMsg": "Произошла ошибка. Обновите страницу или сбросьте настройки.",
+    "errorReloadBtn": "Обновить",
+    "errorResetBtn": "Сбросить"
   },
   "tr": {
     "name": "Türkçe",
@@ -2339,7 +2416,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Dama'yı paylaş",
+    "shareAppDesc": "Temiz uygulama bağlantısını paylaş veya kopyala",
+    "shareAppText": "Dama (Checkers) — 6 seviyeli yapay zeka ve P2P destekli ücretsiz çevrimdışı oyun.",
+    "shareBtnShort": "Paylaş",
+    "errorBannerMsg": "Beklenmeyen bir hata oluştu. Yenileyin veya ayarları sıfırlayın.",
+    "errorReloadBtn": "Yenile",
+    "errorResetBtn": "Sıfırla"
   },
   "ar": {
     "name": "العربية",
@@ -2534,7 +2618,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "مشاركة الداما",
+    "shareAppDesc": "شارك رابط التطبيق النظيف أو انسخه",
+    "shareAppText": "الداما (Checkers) — لعبة 8×8 مجانية دون اتصال مع ذكاء اصطناعي من 6 مستويات.",
+    "shareBtnShort": "مشاركة",
+    "errorBannerMsg": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات.",
+    "errorReloadBtn": "إعادة التحميل",
+    "errorResetBtn": "إعادة الضبط"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2729,7 +2820,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "चेकर्स साझा करें",
+    "shareAppDesc": "साफ़ ऐप लिंक साझा करें या कॉपी करें",
+    "shareAppText": "चेकर्स — 6-स्तरीय AI और P2P मल्टीप्लेयर के साथ मुफ़्त ऑफ़लाइन 8×8 गेम।",
+    "shareBtnShort": "साझा करें",
+    "errorBannerMsg": "कुछ गलत हो गया। आप रीलोड या सेटिंग्स रीसेट कर सकते हैं।",
+    "errorReloadBtn": "रीलोड",
+    "errorResetBtn": "रीसेट करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -2924,7 +3022,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "চেকার্স শেয়ার করুন",
+    "shareAppDesc": "পরিষ্কার অ্যাপ লিংক শেয়ার বা কপি করুন",
+    "shareAppText": "চেকার্স — ৬-স্তরের AI ও P2P মাল্টিপ্লেয়ারসহ বিনামূল্যে অফলাইন ৮×৮ গেম।",
+    "shareBtnShort": "শেয়ার",
+    "errorBannerMsg": "কিছু ভুল হয়েছে। আপনি রিলোড বা সেটিংস রিসেট করতে পারেন।",
+    "errorReloadBtn": "রিলোড",
+    "errorResetBtn": "রিসেট করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3119,7 +3224,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Bagikan Dam-daman",
+    "shareAppDesc": "Bagikan tautan aplikasi bersih atau salin",
+    "shareAppText": "Dam-daman (Checkers) — game 8×8 offline gratis dengan AI 6 level & P2P.",
+    "shareBtnShort": "Bagikan",
+    "errorBannerMsg": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan.",
+    "errorReloadBtn": "Muat ulang",
+    "errorResetBtn": "Reset"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3314,7 +3426,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Chia sẻ Cờ Đam",
+    "shareAppDesc": "Chia sẻ liên kết ứng dụng sạch hoặc sao chép",
+    "shareAppText": "Cờ Đam (Checkers) — trò chơi 8×8 ngoại tuyến miễn phí với AI 6 cấp và P2P.",
+    "shareBtnShort": "Chia sẻ",
+    "errorBannerMsg": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt.",
+    "errorReloadBtn": "Tải lại",
+    "errorResetBtn": "Đặt lại"
   },
   "th": {
     "name": "ไทย",
@@ -3509,7 +3628,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "แชร์หมากฮอส",
+    "shareAppDesc": "แชร์ลิงก์แอปแบบสะอาดผ่านระบบหรือคัดลอก",
+    "shareAppText": "หมากฮอส (Checkers) — เกม 8×8 ออฟไลน์ฟรี พร้อม AI 6 ระดับและ P2P",
+    "shareBtnShort": "แชร์",
+    "errorBannerMsg": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าได้",
+    "errorReloadBtn": "โหลดใหม่",
+    "errorResetBtn": "รีเซ็ต"
   }
 };
 

@@ -6,6 +6,17 @@
   const Classics = CheckersClassics;
   const CFG = CheckersConfig;
   const STORAGE_KEY = 'taione:checkers:v1';
+  const SCHEMA_VERSION = 1;
+  const VALID_THEMES = new Set(['pine', 'wood', 'contrast']);
+  const VALID_PROFILES = new Set(['fast', 'deep', 'ultra']);
+
+  // Global error escape hatch (shows self-rescue controls instead of dead screen)
+  function showErrorEscape() {
+    const box = document.getElementById('errorEscape');
+    if (box) box.hidden = false;
+  }
+  window.addEventListener('error', () => showErrorEscape());
+  window.addEventListener('unhandledrejection', () => showErrorEscape());
 
   const $ = id => document.getElementById(id);
 
@@ -91,13 +102,14 @@
     } catch { /* Ignore audio errors */ }
   }
 
-  // --- Toast ---
+  // --- Toast (1.8s non-shifting fade) ---
   let toastTimer = null;
+  let toastFadeTimer = null;
   function showToast(msg, anchorEl = null) {
     const el = $('appToast');
     if (!el) return;
     el.textContent = msg;
-    el.classList.remove('anchored');
+    el.classList.remove('anchored', 'is-leaving');
     el.style.left = '';
     el.style.top = '';
     el.style.bottom = '';
@@ -119,14 +131,31 @@
       el.classList.add('is-open');
     }
     clearTimeout(toastTimer);
+    clearTimeout(toastFadeTimer);
+    toastFadeTimer = setTimeout(() => el.classList.add('is-leaving'), 1580);
     toastTimer = setTimeout(() => {
+      el.classList.remove('is-leaving');
       try {
         if (el.hidePopover) el.hidePopover();
         else el.classList.remove('is-open');
       } catch {
         el.classList.remove('is-open');
       }
-    }, 2000);
+    }, 1820);
+  }
+
+  async function shareAppClean(anchorEl) {
+    const shareUrl = CFG.publicUrl;
+    const shareData = { title: t('appTitle'), text: t('shareAppText'), url: shareUrl };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(shareUrl, anchorEl, t('shareAppBtn'));
   }
 
   async function copyText(text, anchorEl, fallbackLabel) {
@@ -225,6 +254,7 @@
   function saveState() {
     try {
       const payload = {
+        schemaVersion: SCHEMA_VERSION,
         langPref,
         level: state.level,
         humanSide: state.humanSide,
@@ -237,7 +267,7 @@
         } : null
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch { /* ignore storage quota */ }
+    } catch { /* ignore storage quota or private-mode errors */ }
   }
 
   function loadState() {
@@ -245,24 +275,37 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
-      if (data.langPref) langPref = data.langPref;
-      if (data.level >= 1 && data.level <= 6) state.level = data.level;
+      if (!data || typeof data !== 'object') return;
+      const ver = Number(data.schemaVersion) || 0;
+      if (ver > SCHEMA_VERSION) return;
+      if (typeof data.langPref === 'string' && (data.langPref === 'auto' || Object.hasOwn(messages, data.langPref))) {
+        langPref = data.langPref;
+      }
+      const lv = Number(data.level);
+      if (Number.isInteger(lv) && lv >= 1 && lv <= 6) state.level = lv;
       if (data.humanSide === E.BLACK || data.humanSide === E.WHITE) {
         state.humanSide = data.humanSide;
         state.flipped = state.humanSide === E.WHITE;
       }
-      if (data.openingMode === '3move') state.openingMode = '3move';
-      if (data.prefs) {
-        state.prefs = { ...state.prefs, ...data.prefs };
+      if (data.openingMode === '3move' || data.openingMode === 'standard') {
+        state.openingMode = data.openingMode;
       }
-      if (data.solo && data.solo.startFen) {
+      if (data.prefs && typeof data.prefs === 'object') {
+        if (typeof data.prefs.sound === 'boolean') state.prefs.sound = data.prefs.sound;
+        if (typeof data.prefs.showNums === 'boolean') state.prefs.showNums = data.prefs.showNums;
+        if (VALID_THEMES.has(data.prefs.boardTheme)) state.prefs.boardTheme = data.prefs.boardTheme;
+        if (VALID_PROFILES.has(data.prefs.evalProfile)) state.prefs.evalProfile = data.prefs.evalProfile;
+      }
+      if (data.solo && typeof data.solo === 'object' && typeof data.solo.startFen === 'string') {
         const st0 = E.fromFEN(data.solo.startFen);
         if (st0) {
           const hist = [st0];
           const mvs = [];
           let cur = st0;
           let ok = true;
-          for (const tok of (data.solo.moves || [])) {
+          const rawMoves = Array.isArray(data.solo.moves) ? data.solo.moves : [];
+          for (const tok of rawMoves) {
+            if (typeof tok !== 'string') { ok = false; break; }
             const m = E.parsePDNMove(cur, tok);
             if (!m) { ok = false; break; }
             mvs.push(m);
@@ -273,11 +316,12 @@
             state.startState = st0;
             state.history = hist;
             state.moves = mvs;
-            state.viewPly = Math.min(hist.length - 1, Math.max(0, data.solo.viewPly || hist.length - 1));
+            const vp = Number.isInteger(data.solo.viewPly) ? data.solo.viewPly : hist.length - 1;
+            state.viewPly = Math.min(hist.length - 1, Math.max(0, vp));
           }
         }
       }
-    } catch { /* ignore corrupt storage */ }
+    } catch { /* ignore corrupt storage and fall back to defaults */ }
   }
 
   function applyPrefsToUI() {
@@ -376,10 +420,10 @@
         // PDN square numbers (1..32)
         if (isDark && state.prefs.showNums) {
           const numTxt = svgEl('text', {
-            x: x + 4, y: y + 12,
-            fill: 'rgba(255, 255, 255, 0.56)',
-            'font-size': '9.5',
-            'font-weight': '600',
+            x: x + 4, y: y + 12.5,
+            fill: 'rgba(255, 255, 255, 0.78)',
+            'font-size': '10',
+            'font-weight': '700',
             'pointer-events': 'none'
           });
           numTxt.textContent = String(sq + 1);
@@ -692,7 +736,9 @@
       const ply = i + 1;
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'move-chip' + (state.viewPly === ply ? ' active' : '');
+      chip.className = 'move-chip'
+        + (state.viewPly === ply ? ' active' : '')
+        + (ply > state.viewPly ? ' is-future' : '');
       const numPrefix = (i % 2 === 0) ? `${Math.floor(i / 2) + 1}. ` : '';
       chip.textContent = numPrefix + E.moveToPDN(m);
       if (m.captures.length > 0) {
@@ -717,6 +763,9 @@
     state.viewPly = Math.max(0, Math.min(state.history.length - 1, ply));
     state.selectedSq = null;
     state.evalData = null;
+    if (state.mode === 'local' && state.pvpLocalOrient === 'flip') {
+      state.flipped = currentBoard().turn === E.WHITE;
+    }
     renderAll();
     if (state.evalActive) triggerEval();
   }
@@ -754,6 +803,9 @@
 
     const st = currentBoard();
     const gs = currentStatus();
+    const resultShareBtn = $('resultShareBtn');
+    if (resultShareBtn) resultShareBtn.hidden = !gs.over;
+    txt.classList.remove('check-alert', 'is-capture');
     if (gs.over) {
       if (gs.reason === 'resign') {
         txt.textContent = gs.winner === E.BLACK ? t('resignedWhite') : t('resignedBlack');
@@ -770,8 +822,9 @@
       txt.textContent = t('aiThinking');
     } else {
       const turnLabel = st.turn === E.BLACK ? t('turnBlack') : t('turnWhite');
-      const capFlag = E.hasAnyCapture(st) ? ` · ${t('mustCapture')}` : '';
-      txt.textContent = turnLabel + capFlag;
+      const mustCap = E.hasAnyCapture(st);
+      if (mustCap) txt.classList.add('is-capture');
+      txt.textContent = turnLabel + (mustCap ? ` · ${t('mustCapture')}` : '');
     }
 
     if (state.evalActive && state.evalData && state.evalData.candidates.length > 0) {
@@ -848,6 +901,9 @@
     }
     state.selectedSq = null;
     state.evalData = null;
+    if (state.mode === 'local' && state.pvpLocalOrient === 'flip') {
+      state.flipped = currentBoard().turn === E.WHITE;
+    }
     saveState();
     renderAll();
     if (state.evalActive) triggerEval();
@@ -858,6 +914,9 @@
     state.viewPly += 1;
     state.selectedSq = null;
     state.evalData = null;
+    if (state.mode === 'local' && state.pvpLocalOrient === 'flip') {
+      state.flipped = currentBoard().turn === E.WHITE;
+    }
     saveState();
     renderAll();
     if (state.evalActive) triggerEval();
@@ -1095,8 +1154,18 @@
       movesEl.appendChild(chip);
     }
 
-    $('studyPlayBtn').setAttribute('aria-pressed', String(!!state.studyAutoTimer));
+    const playBtn = $('studyPlayBtn');
+    const playing = !!state.studyAutoTimer;
+    playBtn.setAttribute('aria-pressed', String(playing));
+    const playIcon = playBtn.querySelector('.btn-icon');
+    const playLbl = playBtn.querySelector('.btn-label');
+    if (playIcon) playIcon.textContent = playing ? '⏸' : '▶';
+    if (playLbl) playLbl.textContent = playing ? t('studyPause') : t('studyPlay');
     $('studyGuessBtn').setAttribute('aria-pressed', String(state.studyGuess));
+    const activeChip = movesEl.querySelector('.move-chip.active');
+    if (activeChip && activeChip.scrollIntoView) {
+      activeChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   // --- Notation / Sharing / QR ---
@@ -1637,6 +1706,8 @@
     $('studyExitBtn').addEventListener('click', () => { clearStudyTimer(); startNewSoloGame(state.humanSide, state.openingMode); });
 
     // Notation / Share buttons
+    $('shareAppBtn').addEventListener('click', () => shareAppClean($('shareAppBtn')));
+    $('resultShareBtn').addEventListener('click', () => shareAppClean($('resultShareBtn')));
     $('showQrBtn').addEventListener('click', () => openQrDialog(buildShareUrl('endgame')));
     $('copyShareUrlBtn').addEventListener('click', () => copyText(buildShareUrl('endgame'), $('copyShareUrlBtn'), t('copyEndgameUrl')));
     $('copyStudyUrlBtn').addEventListener('click', () => copyText(buildShareUrl('study'), $('copyStudyUrlBtn'), t('copyStudyUrl')));
@@ -1783,6 +1854,42 @@
       $('pvpConsentBanner').hidden = true;
       if (p && state.pvpSession) state.pvpSession.send({ type: p.type.replace('req_', 'res_'), accepted: false });
     });
+
+    // Global error escape hatch buttons (avoid reload() so fixed offline HTML stays clean)
+    $('errorReloadBtn').addEventListener('click', () => {
+      const box = $('errorEscape');
+      if (box) box.hidden = true;
+      location.replace(location.href.split('#')[0]);
+    });
+    $('errorResetBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+      location.replace(location.href.split('#')[0]);
+    });
+
+    // Unified keyboard shortcuts (? for Help, Esc clears selection/fallback row; native <dialog> closes on Esc)
+    document.addEventListener('keydown', e => {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      const editing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
+        || (document.activeElement && document.activeElement.isContentEditable);
+      if (e.key === 'Escape') {
+        const openDialog = document.querySelector('dialog[open]');
+        if (!openDialog) {
+          if ($('copyFallbackRow') && !$('copyFallbackRow').hidden) {
+            $('copyFallbackRow').hidden = true;
+          } else if (state.selectedSq !== null) {
+            state.selectedSq = null;
+            renderBoard();
+          }
+        }
+        return;
+      }
+      if (!editing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') {
+        e.preventDefault();
+        const hd = $('helpDialog');
+        if (hd.open) hd.close();
+        else hd.showModal();
+      }
+    });
   }
 
   // --- URL Params Initialization (?room=, ?fen=, ?pdn=, ?lang=) ---
@@ -1819,6 +1926,7 @@
   }
 
   // --- Boot ---
+  window.__checkersCanUpdate = () => state.moves.length === 0 && !state.aiBusy;
   if ($('version') && typeof RELEASE !== 'undefined') $('version').textContent = RELEASE;
   loadState();
   populateLanguageSelect();

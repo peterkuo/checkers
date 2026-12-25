@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Checkers (English Draughts) — a calm, minimal offline 8x8 checkers game with a 6-level bitboard AI, move evaluation, classic study library, endgame setup, PDN/FEN import, and P2P multiplayer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Checkers">
+  <meta property="og:description" content="Checkers (English Draughts) — a calm, minimal offline 8x8 checkers game with a 6-level bitboard AI, move evaluation, classic study library, endgame setup, PDN/FEN import, and P2P multiplayer.">
   <title>Checkers</title>
   <meta name="robots" content="noindex">
   <style>
@@ -16,10 +19,12 @@
   --btn: #e7e2d5;
   --btn-active: #dcd5c4;
   --ink: #2c2a26;
-  --muted: #6c655a;
+  --muted: #5c564c;
   --line: #d6cfc0;
   --accent: #38574a;
   --accent-ink: #ffffff;
+  --radius: 12px;
+  --tap-min: 44px;
   --red: #b52b27;
   --black-piece: #222528;
   --sq-light: #efe8d5;
@@ -77,7 +82,7 @@ main {
 }
 
 .topbar button, .topbar select {
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 4px 8px;
 }
 
@@ -144,8 +149,8 @@ main {
 }
 
 button, select, #offline, .file-btn {
-  min-width: 40px;
-  min-height: 40px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   font: inherit;
   border: 0;
   border-radius: 10px;
@@ -159,6 +164,11 @@ button, select, #offline, .file-btn {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, filter 0.12s ease;
+}
+
+button:hover:not(:disabled), .file-btn:hover {
+  filter: brightness(0.96);
 }
 
 select {
@@ -209,6 +219,10 @@ button:disabled {
   color: var(--red);
 }
 
+#statusText.is-capture {
+  color: #8f3a00;
+}
+
 #statusMeta {
   font-size: 0.82rem;
   white-space: nowrap;
@@ -246,12 +260,12 @@ button:disabled {
 .board-wrap {
   width: 100%;
   height: auto;
-  max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 190px) * 0.902));
+  max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 198px));
   max-height: 100%;
-  aspect-ratio: 460 / 510;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(64, 46, 24, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  background: var(--wood-mid);
+  background: var(--board-frame);
   padding: 0;
   user-select: none;
   -webkit-user-select: none;
@@ -555,7 +569,7 @@ button:disabled {
 .setup-actions button {
   font-size: 0.82rem;
   padding: 6px 4px;
-  min-height: 42px;
+  min-height: var(--tap-min);
 }
 
 .primary-btn {
@@ -581,7 +595,7 @@ dialog {
   width: min(92vw, 29rem);
   max-height: 86dvh;
   overflow: auto;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 18px;
   background: #fffef9;
   padding: 18px;
@@ -589,7 +603,8 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(38, 45, 41, 0.35);
+  background: rgba(38, 45, 41, 0.38);
+  backdrop-filter: blur(2px);
 }
 
 .dialog-head {
@@ -605,8 +620,8 @@ h3 { margin: 0.9rem 0 0.35rem; font-size: 0.96rem; }
 p { margin: 0.35rem 0; }
 
 .icon-close {
-  width: 40px;
-  height: 40px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   font-size: 1.3rem;
   padding: 0;
 }
@@ -822,6 +837,12 @@ p { margin: 0.35rem 0; }
   text-align: center;
   pointer-events: none;
   z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+.app-toast.is-leaving {
+  opacity: 0;
 }
 
 .app-toast.anchored {
@@ -855,9 +876,10 @@ p { margin: 0.35rem 0; }
   font-size: 0.78rem;
 }
 
-#quickShareBtn {
-  min-width: 36px;
-  min-height: 36px;
+#quickShareBtn,
+#help {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   border-radius: 10px;
   font-weight: 700;
@@ -923,7 +945,7 @@ p { margin: 0.35rem 0; }
   align-items: flex-start;
   justify-content: flex-start;
   gap: 2px;
-  text-align: left;
+  text-align: start;
   padding: 9px 11px;
   min-height: 54px;
   border-radius: 11px;
@@ -931,6 +953,29 @@ p { margin: 0.35rem 0; }
   border: 1px solid var(--line);
   color: var(--ink);
   transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.share-app-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.share-app-btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(1.06);
+}
+
+.share-app-btn strong,
+.share-app-btn span {
+  color: var(--accent-ink);
+}
+
+.share-app-btn span {
+  opacity: 0.9;
 }
 
 .export-card:hover {
@@ -986,7 +1031,7 @@ p { margin: 0.35rem 0; }
 }
 
 .export-pair-btns button + button {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .export-pair-btns button:hover {
@@ -1216,7 +1261,7 @@ pre {
   main {
     width: 100%;
     height: 100%;
-    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom))) * 0.902 + 19rem));
+    max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom)) + 19rem));
     grid-template-columns: minmax(0, 1fr) 17rem;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 18px;
@@ -1320,7 +1365,7 @@ pre {
   }
   .eval-slot {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.35fr 1fr;
     gap: 0;
     align-items: stretch;
     border-radius: 12px;
@@ -1434,8 +1479,8 @@ pre {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--panel);
+  border-radius: var(--radius);
+  background: var(--surface);
   border: 2px solid var(--accent);
   font-size: 0.84rem;
   margin-bottom: 4px;
@@ -1489,7 +1534,7 @@ pre {
   padding: 6px 8px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -1529,11 +1574,11 @@ pre {
 }
 
 #language {
-  min-width: 7.4rem;
+  min-width: 5.5rem;
 }
 @media (min-width: 900px) {
   #language {
-    min-width: 116px;
+    min-width: 108px;
   }
 }
 
@@ -1592,9 +1637,53 @@ pre {
   gap: 6px;
 }
 
+.ck-swatch {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .ck-preset-row button {
   font-size: 0.76rem;
   padding: 4px 8px;
+}
+
+/* Global unexpected-error escape hatch (non-blocking, hidden during normal play) */
+.error-escape {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px) + 8px);
+  max-width: 520px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #fff8f6;
+  border: 1.5px solid var(--red);
+  color: var(--ink);
+  font-size: 0.85rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  z-index: 10000;
+}
+
+.error-escape-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 </style>
@@ -1624,6 +1713,7 @@ pre {
     <div class="status-bar" role="status" aria-live="polite">
       <span id="statusText"></span>
       <div class="status-right">
+        <button id="resultShareBtn" type="button" class="mini-pill" hidden data-text="shareBtnShort">Share</button>
         <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
         <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
         <span id="statusMeta" dir="ltr"></span>
@@ -1710,11 +1800,11 @@ pre {
         <span class="setup-hint" id="setupHint" data-text="setupHint">Pick a piece below, then tap a dark square.</span>
       </div>
       <div id="setupTray" class="ck-piece-tray" aria-label="Piece palette">
-        <button type="button" class="ck-tray-btn" data-brush="b" aria-pressed="true"><span data-text="pieceBlackMan">Black Man</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="B" aria-pressed="false"><span data-text="pieceBlackKing">Black King</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="w" aria-pressed="false"><span data-text="pieceWhiteMan">White Man</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="W" aria-pressed="false"><span data-text="pieceWhiteKing">White King</span></button>
-        <button type="button" class="ck-tray-btn" data-brush="erase" aria-pressed="false"><span data-text="pieceErase">Erase</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="b" aria-pressed="true"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#242320" stroke="#0f0e0c" stroke-width="1.5"/><circle cx="14" cy="14" r="7.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/></svg><span data-text="pieceBlackMan">Black Man</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="B" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#242320" stroke="#0f0e0c" stroke-width="1.5"/><path d="M9.5 17 L9 11.5 L11.8 14 L14 10 L16.2 14 L19 11.5 L18.5 17 Z" fill="#eab955" stroke="#6b4d14" stroke-width="0.7" stroke-linejoin="round"/></svg><span data-text="pieceBlackKing">Black King</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="w" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#f4eee0" stroke="#a69880" stroke-width="1.5"/><circle cx="14" cy="14" r="7.5" fill="none" stroke="rgba(92,76,54,0.25)" stroke-width="1.2"/></svg><span data-text="pieceWhiteMan">White Man</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="W" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#f4eee0" stroke="#a69880" stroke-width="1.5"/><path d="M9.5 17 L9 11.5 L11.8 14 L14 10 L16.2 14 L19 11.5 L18.5 17 Z" fill="#b57f24" stroke="#634310" stroke-width="0.7" stroke-linejoin="round"/></svg><span data-text="pieceWhiteKing">White King</span></button>
+        <button type="button" class="ck-tray-btn" data-brush="erase" aria-pressed="false"><svg class="ck-swatch" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.5" fill="none" stroke="#8a7f70" stroke-width="1.6" stroke-dasharray="3 2.5"/><path d="M10 10 L18 18 M18 10 L10 18" stroke="#962a20" stroke-width="2" stroke-linecap="round"/></svg><span data-text="pieceErase">Erase</span></button>
       </div>
       <div class="ck-preset-row">
         <button id="presetFirstBtn" type="button" class="small-btn" data-text="presetFirst">First Position</button>
@@ -1902,6 +1992,10 @@ SOFTWARE.</pre></details>
     </form>
     <div class="notation-section">
       <h3 id="exportSectionHeading" data-text="exportTitle">Export current game</h3>
+      <button id="shareAppBtn" type="button" class="export-card export-card-wide share-app-btn">
+        <strong data-text="shareAppBtn">Share Checkers</strong>
+        <span data-text="shareAppDesc">Share the clean app link via system share sheet or copy it</span>
+      </button>
       <div id="exportRoomBox" class="export-pair-card" hidden>
         <div class="export-pair-btns">
           <button id="exportRoomLinkBtn" type="button" data-text="pvpCopyInvite">Copy invite link</button>
@@ -2147,8 +2241,16 @@ SOFTWARE.</pre></details>
 
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 
+  <div id="errorEscape" class="error-escape" role="alert" hidden>
+    <span id="errorEscapeMsg" data-text="errorBannerMsg">Something went wrong. You can reload or reset saved settings.</span>
+    <div class="error-escape-actions">
+      <button id="errorReloadBtn" type="button" class="small-btn primary-btn" data-text="errorReloadBtn">Reload</button>
+      <button id="errorResetBtn" type="button" class="small-btn danger-btn" data-text="errorResetBtn">Reset settings</button>
+    </div>
+  </div>
+
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -2347,7 +2449,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Share Checkers",
+    "shareAppDesc": "Share the clean app link via system share sheet or copy it",
+    "shareAppText": "Play Checkers (English Draughts) — free offline 8×8 board game with 6-level AI and P2P multiplayer.",
+    "shareBtnShort": "Share",
+    "errorBannerMsg": "Something went wrong. You can reload or reset saved settings.",
+    "errorReloadBtn": "Reload",
+    "errorResetBtn": "Reset settings"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2542,7 +2651,14 @@ const messages = {
     "pvpDisconnectedOpp": "對手已離線",
     "studyGuessRight": "答對了！",
     "studyGuessWrong": "再想想，原譜著法為 ",
-    "studySearchPlaceholder": "搜尋名局或殘局…"
+    "studySearchPlaceholder": "搜尋名局或殘局…",
+    "shareAppBtn": "分享西洋跳棋",
+    "shareAppDesc": "透過系統分享或複製乾淨正式網址（不含房號或棋局資料）",
+    "shareAppText": "西洋跳棋（Checkers）— 免費離線 8×8 英美跳棋，含 6 級校準 AI 與線上雙人對戰。",
+    "shareBtnShort": "分享",
+    "errorBannerMsg": "發生未預期的錯誤，你可以重新載入或重設已存設定。",
+    "errorReloadBtn": "重新載入",
+    "errorResetBtn": "重設設定"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2737,7 +2853,14 @@ const messages = {
     "pvpDisconnectedOpp": "对手已离线",
     "studyGuessRight": "答对了！",
     "studyGuessWrong": "再想想，原谱着法为 ",
-    "studySearchPlaceholder": "搜索名局或残局…"
+    "studySearchPlaceholder": "搜索名局或残局…",
+    "shareAppBtn": "分享西洋跳棋",
+    "shareAppDesc": "通过系统分享或复制干净正式网址（不含房号或棋局数据）",
+    "shareAppText": "西洋跳棋（Checkers）— 免费离线 8×8 英美跳棋，含 6 级校准 AI 与联机双人对战。",
+    "shareBtnShort": "分享",
+    "errorBannerMsg": "发生未预期的错误，你可以重新加载或重置已存设置。",
+    "errorReloadBtn": "重新加载",
+    "errorResetBtn": "重置设置"
   },
   "ja": {
     "name": "日本語",
@@ -2932,7 +3055,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "チェッカーを共有",
+    "shareAppDesc": "公開URLを共有シートまたはコピーで送る（部屋番号や盤面は含みません）",
+    "shareAppText": "チェッカー — 6段階AIとP2P対戦を備えた無料のオフライン8×8ボードゲーム。",
+    "shareBtnShort": "共有",
+    "errorBannerMsg": "予期しないエラーが発生しました。再読み込みか設定リセットをお試しください。",
+    "errorReloadBtn": "再読み込み",
+    "errorResetBtn": "設定をリセット"
   },
   "ko": {
     "name": "한국어",
@@ -3127,7 +3257,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "체커 공유",
+    "shareAppDesc": "깨끗한 앱 링크를 시스템 공유 또는 복사로 전달합니다",
+    "shareAppText": "체커 — 6단계 AI와 P2P 대전을 지원하는 무료 오프라인 8×8 보드게임.",
+    "shareBtnShort": "공유",
+    "errorBannerMsg": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화하세요.",
+    "errorReloadBtn": "새로고침",
+    "errorResetBtn": "설정 초기화"
   },
   "es": {
     "name": "Español",
@@ -3322,7 +3459,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Compartir Damas",
+    "shareAppDesc": "Comparte el enlace limpio mediante el sistema o cópialo",
+    "shareAppText": "Damas (Checkers) — juego 8×8 sin conexión con IA de 6 niveles y multijugador P2P.",
+    "shareBtnShort": "Compartir",
+    "errorBannerMsg": "Ocurrió un error inesperado. Puedes recargar o restablecer los ajustes.",
+    "errorReloadBtn": "Recargar",
+    "errorResetBtn": "Restablecer"
   },
   "pt": {
     "name": "Português",
@@ -3517,7 +3661,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Compartilhar Damas",
+    "shareAppDesc": "Compartilhe o link limpo pelo sistema ou copie",
+    "shareAppText": "Damas (Checkers) — jogo 8×8 offline com IA de 6 níveis e multijogador P2P.",
+    "shareBtnShort": "Compartilhar",
+    "errorBannerMsg": "Algo deu errado. Você pode recarregar ou redefinir as configurações.",
+    "errorReloadBtn": "Recarregar",
+    "errorResetBtn": "Redefinir"
   },
   "fr": {
     "name": "Français",
@@ -3712,7 +3863,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Partager Dames",
+    "shareAppDesc": "Partagez le lien public propre via le système ou copiez-le",
+    "shareAppText": "Dames (Checkers) — jeu 8×8 hors ligne avec IA 6 niveaux et multijoueur P2P.",
+    "shareBtnShort": "Partager",
+    "errorBannerMsg": "Une erreur inattendue est survenue. Rechargez ou réinitialisez les réglages.",
+    "errorReloadBtn": "Recharger",
+    "errorResetBtn": "Réinitialiser"
   },
   "de": {
     "name": "Deutsch",
@@ -3907,7 +4065,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Dame teilen",
+    "shareAppDesc": "Teile den sauberen App-Link über das System oder kopiere ihn",
+    "shareAppText": "Dame (Checkers) — kostenloses Offline-8×8-Brettspiel mit 6-Stufen-KI und P2P.",
+    "shareBtnShort": "Teilen",
+    "errorBannerMsg": "Ein unerwarteter Fehler ist aufgetreten. Neu laden oder Einstellungen zurücksetzen.",
+    "errorReloadBtn": "Neu laden",
+    "errorResetBtn": "Zurücksetzen"
   },
   "it": {
     "name": "Italiano",
@@ -4102,7 +4267,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Condividi Dama",
+    "shareAppDesc": "Condividi il link pulito tramite il sistema o copialo",
+    "shareAppText": "Dama (Checkers) — gioco 8×8 offline gratuito con IA a 6 livelli e P2P.",
+    "shareBtnShort": "Condividi",
+    "errorBannerMsg": "Si è verificato un errore imprevisto. Ricarica o ripristina le impostazioni.",
+    "errorReloadBtn": "Ricarica",
+    "errorResetBtn": "Ripristina"
   },
   "ru": {
     "name": "Русский",
@@ -4297,7 +4469,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Поделиться игрой",
+    "shareAppDesc": "Отправить чистую ссылку через систему или скопировать",
+    "shareAppText": "Шашки (Checkers) — бесплатная офлайн-игра 8×8 с ИИ на 6 уровней и P2P.",
+    "shareBtnShort": "Поделиться",
+    "errorBannerMsg": "Произошла ошибка. Обновите страницу или сбросьте настройки.",
+    "errorReloadBtn": "Обновить",
+    "errorResetBtn": "Сбросить"
   },
   "tr": {
     "name": "Türkçe",
@@ -4492,7 +4671,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Dama'yı paylaş",
+    "shareAppDesc": "Temiz uygulama bağlantısını paylaş veya kopyala",
+    "shareAppText": "Dama (Checkers) — 6 seviyeli yapay zeka ve P2P destekli ücretsiz çevrimdışı oyun.",
+    "shareBtnShort": "Paylaş",
+    "errorBannerMsg": "Beklenmeyen bir hata oluştu. Yenileyin veya ayarları sıfırlayın.",
+    "errorReloadBtn": "Yenile",
+    "errorResetBtn": "Sıfırla"
   },
   "ar": {
     "name": "العربية",
@@ -4687,7 +4873,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "مشاركة الداما",
+    "shareAppDesc": "شارك رابط التطبيق النظيف أو انسخه",
+    "shareAppText": "الداما (Checkers) — لعبة 8×8 مجانية دون اتصال مع ذكاء اصطناعي من 6 مستويات.",
+    "shareBtnShort": "مشاركة",
+    "errorBannerMsg": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات.",
+    "errorReloadBtn": "إعادة التحميل",
+    "errorResetBtn": "إعادة الضبط"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4882,7 +5075,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "चेकर्स साझा करें",
+    "shareAppDesc": "साफ़ ऐप लिंक साझा करें या कॉपी करें",
+    "shareAppText": "चेकर्स — 6-स्तरीय AI और P2P मल्टीप्लेयर के साथ मुफ़्त ऑफ़लाइन 8×8 गेम।",
+    "shareBtnShort": "साझा करें",
+    "errorBannerMsg": "कुछ गलत हो गया। आप रीलोड या सेटिंग्स रीसेट कर सकते हैं।",
+    "errorReloadBtn": "रीलोड",
+    "errorResetBtn": "रीसेट करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -5077,7 +5277,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "চেকার্স শেয়ার করুন",
+    "shareAppDesc": "পরিষ্কার অ্যাপ লিংক শেয়ার বা কপি করুন",
+    "shareAppText": "চেকার্স — ৬-স্তরের AI ও P2P মাল্টিপ্লেয়ারসহ বিনামূল্যে অফলাইন ৮×৮ গেম।",
+    "shareBtnShort": "শেয়ার",
+    "errorBannerMsg": "কিছু ভুল হয়েছে। আপনি রিলোড বা সেটিংস রিসেট করতে পারেন।",
+    "errorReloadBtn": "রিলোড",
+    "errorResetBtn": "রিসেট করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -5272,7 +5479,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Bagikan Dam-daman",
+    "shareAppDesc": "Bagikan tautan aplikasi bersih atau salin",
+    "shareAppText": "Dam-daman (Checkers) — game 8×8 offline gratis dengan AI 6 level & P2P.",
+    "shareBtnShort": "Bagikan",
+    "errorBannerMsg": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan.",
+    "errorReloadBtn": "Muat ulang",
+    "errorResetBtn": "Reset"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -5467,7 +5681,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "Chia sẻ Cờ Đam",
+    "shareAppDesc": "Chia sẻ liên kết ứng dụng sạch hoặc sao chép",
+    "shareAppText": "Cờ Đam (Checkers) — trò chơi 8×8 ngoại tuyến miễn phí với AI 6 cấp và P2P.",
+    "shareBtnShort": "Chia sẻ",
+    "errorBannerMsg": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt.",
+    "errorReloadBtn": "Tải lại",
+    "errorResetBtn": "Đặt lại"
   },
   "th": {
     "name": "ไทย",
@@ -5662,7 +5883,14 @@ const messages = {
     "pvpDisconnectedOpp": "Opponent disconnected",
     "studyGuessRight": "Correct!",
     "studyGuessWrong": "Try again — best move was ",
-    "studySearchPlaceholder": "Search classics…"
+    "studySearchPlaceholder": "Search classics…",
+    "shareAppBtn": "แชร์หมากฮอส",
+    "shareAppDesc": "แชร์ลิงก์แอปแบบสะอาดผ่านระบบหรือคัดลอก",
+    "shareAppText": "หมากฮอส (Checkers) — เกม 8×8 ออฟไลน์ฟรี พร้อม AI 6 ระดับและ P2P",
+    "shareBtnShort": "แชร์",
+    "errorBannerMsg": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าได้",
+    "errorReloadBtn": "โหลดใหม่",
+    "errorResetBtn": "รีเซ็ต"
   }
 };
 
@@ -8933,6 +9161,17 @@ if (typeof module !== 'undefined' && module.exports) {
   const Classics = CheckersClassics;
   const CFG = CheckersConfig;
   const STORAGE_KEY = 'taione:checkers:v1';
+  const SCHEMA_VERSION = 1;
+  const VALID_THEMES = new Set(['pine', 'wood', 'contrast']);
+  const VALID_PROFILES = new Set(['fast', 'deep', 'ultra']);
+
+  // Global error escape hatch (shows self-rescue controls instead of dead screen)
+  function showErrorEscape() {
+    const box = document.getElementById('errorEscape');
+    if (box) box.hidden = false;
+  }
+  window.addEventListener('error', () => showErrorEscape());
+  window.addEventListener('unhandledrejection', () => showErrorEscape());
 
   const $ = id => document.getElementById(id);
 
@@ -9018,13 +9257,14 @@ if (typeof module !== 'undefined' && module.exports) {
     } catch { /* Ignore audio errors */ }
   }
 
-  // --- Toast ---
+  // --- Toast (1.8s non-shifting fade) ---
   let toastTimer = null;
+  let toastFadeTimer = null;
   function showToast(msg, anchorEl = null) {
     const el = $('appToast');
     if (!el) return;
     el.textContent = msg;
-    el.classList.remove('anchored');
+    el.classList.remove('anchored', 'is-leaving');
     el.style.left = '';
     el.style.top = '';
     el.style.bottom = '';
@@ -9046,14 +9286,31 @@ if (typeof module !== 'undefined' && module.exports) {
       el.classList.add('is-open');
     }
     clearTimeout(toastTimer);
+    clearTimeout(toastFadeTimer);
+    toastFadeTimer = setTimeout(() => el.classList.add('is-leaving'), 1580);
     toastTimer = setTimeout(() => {
+      el.classList.remove('is-leaving');
       try {
         if (el.hidePopover) el.hidePopover();
         else el.classList.remove('is-open');
       } catch {
         el.classList.remove('is-open');
       }
-    }, 2000);
+    }, 1820);
+  }
+
+  async function shareAppClean(anchorEl) {
+    const shareUrl = CFG.publicUrl;
+    const shareData = { title: t('appTitle'), text: t('shareAppText'), url: shareUrl };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(shareUrl, anchorEl, t('shareAppBtn'));
   }
 
   async function copyText(text, anchorEl, fallbackLabel) {
@@ -9152,6 +9409,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function saveState() {
     try {
       const payload = {
+        schemaVersion: SCHEMA_VERSION,
         langPref,
         level: state.level,
         humanSide: state.humanSide,
@@ -9164,7 +9422,7 @@ if (typeof module !== 'undefined' && module.exports) {
         } : null
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch { /* ignore storage quota */ }
+    } catch { /* ignore storage quota or private-mode errors */ }
   }
 
   function loadState() {
@@ -9172,24 +9430,37 @@ if (typeof module !== 'undefined' && module.exports) {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
-      if (data.langPref) langPref = data.langPref;
-      if (data.level >= 1 && data.level <= 6) state.level = data.level;
+      if (!data || typeof data !== 'object') return;
+      const ver = Number(data.schemaVersion) || 0;
+      if (ver > SCHEMA_VERSION) return;
+      if (typeof data.langPref === 'string' && (data.langPref === 'auto' || Object.hasOwn(messages, data.langPref))) {
+        langPref = data.langPref;
+      }
+      const lv = Number(data.level);
+      if (Number.isInteger(lv) && lv >= 1 && lv <= 6) state.level = lv;
       if (data.humanSide === E.BLACK || data.humanSide === E.WHITE) {
         state.humanSide = data.humanSide;
         state.flipped = state.humanSide === E.WHITE;
       }
-      if (data.openingMode === '3move') state.openingMode = '3move';
-      if (data.prefs) {
-        state.prefs = { ...state.prefs, ...data.prefs };
+      if (data.openingMode === '3move' || data.openingMode === 'standard') {
+        state.openingMode = data.openingMode;
       }
-      if (data.solo && data.solo.startFen) {
+      if (data.prefs && typeof data.prefs === 'object') {
+        if (typeof data.prefs.sound === 'boolean') state.prefs.sound = data.prefs.sound;
+        if (typeof data.prefs.showNums === 'boolean') state.prefs.showNums = data.prefs.showNums;
+        if (VALID_THEMES.has(data.prefs.boardTheme)) state.prefs.boardTheme = data.prefs.boardTheme;
+        if (VALID_PROFILES.has(data.prefs.evalProfile)) state.prefs.evalProfile = data.prefs.evalProfile;
+      }
+      if (data.solo && typeof data.solo === 'object' && typeof data.solo.startFen === 'string') {
         const st0 = E.fromFEN(data.solo.startFen);
         if (st0) {
           const hist = [st0];
           const mvs = [];
           let cur = st0;
           let ok = true;
-          for (const tok of (data.solo.moves || [])) {
+          const rawMoves = Array.isArray(data.solo.moves) ? data.solo.moves : [];
+          for (const tok of rawMoves) {
+            if (typeof tok !== 'string') { ok = false; break; }
             const m = E.parsePDNMove(cur, tok);
             if (!m) { ok = false; break; }
             mvs.push(m);
@@ -9200,11 +9471,12 @@ if (typeof module !== 'undefined' && module.exports) {
             state.startState = st0;
             state.history = hist;
             state.moves = mvs;
-            state.viewPly = Math.min(hist.length - 1, Math.max(0, data.solo.viewPly || hist.length - 1));
+            const vp = Number.isInteger(data.solo.viewPly) ? data.solo.viewPly : hist.length - 1;
+            state.viewPly = Math.min(hist.length - 1, Math.max(0, vp));
           }
         }
       }
-    } catch { /* ignore corrupt storage */ }
+    } catch { /* ignore corrupt storage and fall back to defaults */ }
   }
 
   function applyPrefsToUI() {
@@ -9303,10 +9575,10 @@ if (typeof module !== 'undefined' && module.exports) {
         // PDN square numbers (1..32)
         if (isDark && state.prefs.showNums) {
           const numTxt = svgEl('text', {
-            x: x + 4, y: y + 12,
-            fill: 'rgba(255, 255, 255, 0.56)',
-            'font-size': '9.5',
-            'font-weight': '600',
+            x: x + 4, y: y + 12.5,
+            fill: 'rgba(255, 255, 255, 0.78)',
+            'font-size': '10',
+            'font-weight': '700',
             'pointer-events': 'none'
           });
           numTxt.textContent = String(sq + 1);
@@ -9619,7 +9891,9 @@ if (typeof module !== 'undefined' && module.exports) {
       const ply = i + 1;
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'move-chip' + (state.viewPly === ply ? ' active' : '');
+      chip.className = 'move-chip'
+        + (state.viewPly === ply ? ' active' : '')
+        + (ply > state.viewPly ? ' is-future' : '');
       const numPrefix = (i % 2 === 0) ? `${Math.floor(i / 2) + 1}. ` : '';
       chip.textContent = numPrefix + E.moveToPDN(m);
       if (m.captures.length > 0) {
@@ -9644,6 +9918,9 @@ if (typeof module !== 'undefined' && module.exports) {
     state.viewPly = Math.max(0, Math.min(state.history.length - 1, ply));
     state.selectedSq = null;
     state.evalData = null;
+    if (state.mode === 'local' && state.pvpLocalOrient === 'flip') {
+      state.flipped = currentBoard().turn === E.WHITE;
+    }
     renderAll();
     if (state.evalActive) triggerEval();
   }
@@ -9681,6 +9958,9 @@ if (typeof module !== 'undefined' && module.exports) {
 
     const st = currentBoard();
     const gs = currentStatus();
+    const resultShareBtn = $('resultShareBtn');
+    if (resultShareBtn) resultShareBtn.hidden = !gs.over;
+    txt.classList.remove('check-alert', 'is-capture');
     if (gs.over) {
       if (gs.reason === 'resign') {
         txt.textContent = gs.winner === E.BLACK ? t('resignedWhite') : t('resignedBlack');
@@ -9697,8 +9977,9 @@ if (typeof module !== 'undefined' && module.exports) {
       txt.textContent = t('aiThinking');
     } else {
       const turnLabel = st.turn === E.BLACK ? t('turnBlack') : t('turnWhite');
-      const capFlag = E.hasAnyCapture(st) ? ` · ${t('mustCapture')}` : '';
-      txt.textContent = turnLabel + capFlag;
+      const mustCap = E.hasAnyCapture(st);
+      if (mustCap) txt.classList.add('is-capture');
+      txt.textContent = turnLabel + (mustCap ? ` · ${t('mustCapture')}` : '');
     }
 
     if (state.evalActive && state.evalData && state.evalData.candidates.length > 0) {
@@ -9775,6 +10056,9 @@ if (typeof module !== 'undefined' && module.exports) {
     }
     state.selectedSq = null;
     state.evalData = null;
+    if (state.mode === 'local' && state.pvpLocalOrient === 'flip') {
+      state.flipped = currentBoard().turn === E.WHITE;
+    }
     saveState();
     renderAll();
     if (state.evalActive) triggerEval();
@@ -9785,6 +10069,9 @@ if (typeof module !== 'undefined' && module.exports) {
     state.viewPly += 1;
     state.selectedSq = null;
     state.evalData = null;
+    if (state.mode === 'local' && state.pvpLocalOrient === 'flip') {
+      state.flipped = currentBoard().turn === E.WHITE;
+    }
     saveState();
     renderAll();
     if (state.evalActive) triggerEval();
@@ -10022,8 +10309,18 @@ if (typeof module !== 'undefined' && module.exports) {
       movesEl.appendChild(chip);
     }
 
-    $('studyPlayBtn').setAttribute('aria-pressed', String(!!state.studyAutoTimer));
+    const playBtn = $('studyPlayBtn');
+    const playing = !!state.studyAutoTimer;
+    playBtn.setAttribute('aria-pressed', String(playing));
+    const playIcon = playBtn.querySelector('.btn-icon');
+    const playLbl = playBtn.querySelector('.btn-label');
+    if (playIcon) playIcon.textContent = playing ? '⏸' : '▶';
+    if (playLbl) playLbl.textContent = playing ? t('studyPause') : t('studyPlay');
     $('studyGuessBtn').setAttribute('aria-pressed', String(state.studyGuess));
+    const activeChip = movesEl.querySelector('.move-chip.active');
+    if (activeChip && activeChip.scrollIntoView) {
+      activeChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   // --- Notation / Sharing / QR ---
@@ -10564,6 +10861,8 @@ if (typeof module !== 'undefined' && module.exports) {
     $('studyExitBtn').addEventListener('click', () => { clearStudyTimer(); startNewSoloGame(state.humanSide, state.openingMode); });
 
     // Notation / Share buttons
+    $('shareAppBtn').addEventListener('click', () => shareAppClean($('shareAppBtn')));
+    $('resultShareBtn').addEventListener('click', () => shareAppClean($('resultShareBtn')));
     $('showQrBtn').addEventListener('click', () => openQrDialog(buildShareUrl('endgame')));
     $('copyShareUrlBtn').addEventListener('click', () => copyText(buildShareUrl('endgame'), $('copyShareUrlBtn'), t('copyEndgameUrl')));
     $('copyStudyUrlBtn').addEventListener('click', () => copyText(buildShareUrl('study'), $('copyStudyUrlBtn'), t('copyStudyUrl')));
@@ -10710,6 +11009,42 @@ if (typeof module !== 'undefined' && module.exports) {
       $('pvpConsentBanner').hidden = true;
       if (p && state.pvpSession) state.pvpSession.send({ type: p.type.replace('req_', 'res_'), accepted: false });
     });
+
+    // Global error escape hatch buttons (avoid reload() so fixed offline HTML stays clean)
+    $('errorReloadBtn').addEventListener('click', () => {
+      const box = $('errorEscape');
+      if (box) box.hidden = true;
+      location.replace(location.href.split('#')[0]);
+    });
+    $('errorResetBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+      location.replace(location.href.split('#')[0]);
+    });
+
+    // Unified keyboard shortcuts (? for Help, Esc clears selection/fallback row; native <dialog> closes on Esc)
+    document.addEventListener('keydown', e => {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      const editing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
+        || (document.activeElement && document.activeElement.isContentEditable);
+      if (e.key === 'Escape') {
+        const openDialog = document.querySelector('dialog[open]');
+        if (!openDialog) {
+          if ($('copyFallbackRow') && !$('copyFallbackRow').hidden) {
+            $('copyFallbackRow').hidden = true;
+          } else if (state.selectedSq !== null) {
+            state.selectedSq = null;
+            renderBoard();
+          }
+        }
+        return;
+      }
+      if (!editing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') {
+        e.preventDefault();
+        const hd = $('helpDialog');
+        if (hd.open) hd.close();
+        else hd.showModal();
+      }
+    });
   }
 
   // --- URL Params Initialization (?room=, ?fen=, ?pdn=, ?lang=) ---
@@ -10746,6 +11081,7 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   // --- Boot ---
+  window.__checkersCanUpdate = () => state.moves.length === 0 && !state.aiBusy;
   if ($('version') && typeof RELEASE !== 'undefined') $('version').textContent = RELEASE;
   loadState();
   populateLanguageSelect();

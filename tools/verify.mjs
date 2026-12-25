@@ -328,3 +328,27 @@ test('qr.js helper must be called directly instead of QrEncode.encodeQR', () => 
     assert.doesNotMatch(read(file), /\bQrEncode\.encodeQR\b/, file + ' must call QrEncode(url, ...) directly');
   }
 });
+
+test('R2 spec baseline: OG tags, design tokens, reduced motion, R053 share, defensive storage & error hatch', () => {
+  const html = read('index.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  const off = read('offline.html');
+  assert.match(html, /property="og:type"\s+content="website"/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:description"/);
+  for (const tok of ['--bg:', '--surface:', '--ink:', '--accent:', '--line:', '--radius:', '--tap-min:']) {
+    assert.ok(css.includes(tok), 'Missing CSS token ' + tok);
+  }
+  assert.doesNotMatch(css, /var\(--wood-mid\)|var\(--panel\)/, 'Undefined CSS variable found');
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(html, /id="shareAppBtn"/);
+  assert.match(html, /id="resultShareBtn"/);
+  assert.match(html, /id="errorEscape"/);
+  assert.match(app, /navigator\.share/);
+  assert.match(app, /schemaVersion/);
+  assert.match(app, /addEventListener\('error'/);
+  assert.match(app, /addEventListener\('unhandledrejection'/);
+  assert.doesNotMatch(html, /https?:\/\/(?:fonts\.googleapis|cdn\.|unpkg\.com|cdnjs\.cloudflare)/i);
+  assert.doesNotMatch(off, /https?:\/\/(?:fonts\.googleapis|cdn\.|unpkg\.com|cdnjs\.cloudflare)/i);
+});

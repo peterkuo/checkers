@@ -28,3 +28,10 @@
 ## 3. 實機瀏覽器雙視窗 E2E 摘要（`http://192.168.1.25:4196`）
 - **桌機 `1280×800`**：0 Console Error、0px 水平溢出、`◎ 評估` 隨 `opponentLevel` 動態變化（Lv.3 73% / Lv.1 93% / Lv.6 50%）、QR `<svg>` 216×216 實機渲染、PDN/FEN 手動貼上匯入、名局打譜與「↩ 回打譜」、擺殘局預設開打全部實測通過。
 - **手機 `390×844`**：0 Console Error、0px 水平溢出（191 個可見元素最大右緣 388px ≤ 390px）、棋盤／操作列／語言選單完整可見不截字。
+
+## 4. `v002` R2 規範升級與 UI 打磨回歸（2026-12-25）
+- `tools/verify.mjs`：**19/19 PASS**（含新增 Open Graph、CSS Design Tokens、`prefers-reduced-motion`、無未定義變數、R053 分享、`schemaVersion`、全域錯誤逃生列與零 CDN 檢查）。
+- `tools/audit-engine.mjs`：**PASS**（2,000 局 138,998 半步 0 差異、3,979 次不變量對稱、6/6 戰術）。
+- `tools/audit-mutation.mjs`：**12/12 (100% KILLED)**。
+- `tools/audit-p2p.mjs`：**PASS**。
+- 無頭 Edge Playwright E2E：桌機 `1280×800`（棋盤修正為精準 `780×780` 1:1、評估列並排）、手機 `390×844`（棋盤 `386×386`、`playBar` 可見、觸控目標 ≥ 44×44px）、`file://` `offline.html`（`v002`）與 `history/v001.html`（`v001`）皆 **0 Error / 0px 溢位**；核心落子/AI/悔棋、R053 分享與降級複製＋1.8s Toast、QR `<svg>` 216×216、`schemaVersion: 1` 重整還原、損毀 JSON 降級、錯誤逃生列全過。
