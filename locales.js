@@ -201,7 +201,16 @@ const messages = {
     "shareBtnShort": "Share",
     "errorBannerMsg": "Something went wrong. You can reload or reset saved settings.",
     "errorReloadBtn": "Reload",
-    "errorResetBtn": "Reset settings"
+    "errorResetBtn": "Reset settings",
+    "shareTitle": "Share",
+    "openNotationTools": "PDN / FEN notation tools ↗",
+    "openingThreeMoveHint": "Randomly draws an official 3-move opening to prevent repetitive draws.",
+    "flipBoard": "Flip board",
+    "confirmResign": "Confirm resign?",
+    "confirmDraw": "Confirm draw?",
+    "shareResultWin": "I won in Checkers ({meta}) in {moves} moves! Replay:",
+    "shareResultDraw": "I drew in Checkers ({meta}) in {moves} moves! Replay:",
+    "shareResultEnd": "Check out this {moves}-move Checkers game ({meta})! Replay:"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -403,7 +412,16 @@ const messages = {
     "shareBtnShort": "分享",
     "errorBannerMsg": "發生未預期的錯誤，你可以重新載入或重設已存設定。",
     "errorReloadBtn": "重新載入",
-    "errorResetBtn": "重設設定"
+    "errorResetBtn": "重設設定",
+    "shareTitle": "分享",
+    "openNotationTools": "PDN / FEN 棋譜工具 ↗",
+    "openingThreeMoveHint": "隨機抽出官方前三步開局，避免千篇一律和局。",
+    "flipBoard": "翻轉棋盤",
+    "confirmResign": "確定認輸？",
+    "confirmDraw": "確定判和？",
+    "shareResultWin": "我在西洋跳棋（{meta}）{moves} 步獲勝！來重播這局：",
+    "shareResultDraw": "我在西洋跳棋（{meta}）走了 {moves} 步達成和局！重播：",
+    "shareResultEnd": "來看看這場 {moves} 步的西洋跳棋對局（{meta}）！重播："
   },
   "zh-CN": {
     "name": "简体中文",
@@ -605,7 +623,16 @@ const messages = {
     "shareBtnShort": "分享",
     "errorBannerMsg": "发生未预期的错误，你可以重新加载或重置已存设置。",
     "errorReloadBtn": "重新加载",
-    "errorResetBtn": "重置设置"
+    "errorResetBtn": "重置设置",
+    "shareTitle": "分享",
+    "openNotationTools": "PDN / FEN 棋谱工具 ↗",
+    "openingThreeMoveHint": "随机抽出官方前三步开局，避免千篇一律和棋。",
+    "flipBoard": "翻转棋盘",
+    "confirmResign": "确定认输？",
+    "confirmDraw": "确定判和？",
+    "shareResultWin": "我在西洋跳棋（{meta}）{moves} 步获胜！来重播这局：",
+    "shareResultDraw": "我在西洋跳棋（{meta}）走了 {moves} 步达成和棋！重播：",
+    "shareResultEnd": "来看看这场 {moves} 步的西洋跳棋对局（{meta}）！重播："
   },
   "ja": {
     "name": "日本語",
@@ -807,7 +834,16 @@ const messages = {
     "shareBtnShort": "共有",
     "errorBannerMsg": "予期しないエラーが発生しました。再読み込みか設定リセットをお試しください。",
     "errorReloadBtn": "再読み込み",
-    "errorResetBtn": "設定をリセット"
+    "errorResetBtn": "設定をリセット",
+    "shareTitle": "共有",
+    "openNotationTools": "PDN / FEN 棋譜ツール ↗",
+    "openingThreeMoveHint": "公式の3手開局をランダムに選び、単調な引き分けを防ぎます。",
+    "flipBoard": "盤面を反転",
+    "confirmResign": "投了しますか？",
+    "confirmDraw": "引き分け確定？",
+    "shareResultWin": "チェッカー（{meta}）で{moves}手勝利！棋譜を見る：",
+    "shareResultDraw": "チェッカー（{meta}）で{moves}手引き分け！棋譜を見る：",
+    "shareResultEnd": "{moves}手のチェッカー対局（{meta}）を再生："
   },
   "ko": {
     "name": "한국어",
@@ -1009,7 +1045,16 @@ const messages = {
     "shareBtnShort": "공유",
     "errorBannerMsg": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화하세요.",
     "errorReloadBtn": "새로고침",
-    "errorResetBtn": "설정 초기화"
+    "errorResetBtn": "설정 초기화",
+    "shareTitle": "공유",
+    "openNotationTools": "PDN / FEN 기보 도구 ↗",
+    "openingThreeMoveHint": "공식 3수 오프닝을 무작위로 추첨해 반복 무승부를 방지합니다.",
+    "flipBoard": "보드 뒤집기",
+    "confirmResign": "기권할까요?",
+    "confirmDraw": "무승부 확정?",
+    "shareResultWin": "체커({meta}) {moves}수 만에 승리! 기보 다시보기:",
+    "shareResultDraw": "체커({meta}) {moves}수 무승부! 기보 다시보기:",
+    "shareResultEnd": "{moves}수 체커 대국({meta}) 다시보기:"
   },
   "es": {
     "name": "Español",
@@ -1211,7 +1256,16 @@ const messages = {
     "shareBtnShort": "Compartir",
     "errorBannerMsg": "Ocurrió un error inesperado. Puedes recargar o restablecer los ajustes.",
     "errorReloadBtn": "Recargar",
-    "errorResetBtn": "Restablecer"
+    "errorResetBtn": "Restablecer",
+    "shareTitle": "Compartir",
+    "openNotationTools": "Herramientas PDN / FEN ↗",
+    "openingThreeMoveHint": "Sortea una apertura oficial de 3 jugadas para evitar tablas repetitivas.",
+    "flipBoard": "Girar tablero",
+    "confirmResign": "¿Confirmar rendición?",
+    "confirmDraw": "¿Confirmar tablas?",
+    "shareResultWin": "¡Gané en Damas ({meta}) en {moves} jugadas! Repetición:",
+    "shareResultDraw": "¡Empaté en Damas ({meta}) en {moves} jugadas! Repetición:",
+    "shareResultEnd": "Mira esta partida de Damas de {moves} jugadas ({meta}):"
   },
   "pt": {
     "name": "Português",
@@ -1413,7 +1467,16 @@ const messages = {
     "shareBtnShort": "Compartilhar",
     "errorBannerMsg": "Algo deu errado. Você pode recarregar ou redefinir as configurações.",
     "errorReloadBtn": "Recarregar",
-    "errorResetBtn": "Redefinir"
+    "errorResetBtn": "Redefinir",
+    "shareTitle": "Compartilhar",
+    "openNotationTools": "Ferramentas PDN / FEN ↗",
+    "openingThreeMoveHint": "Sorteia uma abertura oficial de 3 lances para evitar empates repetitivos.",
+    "flipBoard": "Virar tabuleiro",
+    "confirmResign": "Confirmar desistência?",
+    "confirmDraw": "Confirmar empate?",
+    "shareResultWin": "Venci em Damas ({meta}) em {moves} lances! Replay:",
+    "shareResultDraw": "Empatei em Damas ({meta}) em {moves} lances! Replay:",
+    "shareResultEnd": "Veja esta partida de Damas de {moves} lances ({meta}):"
   },
   "fr": {
     "name": "Français",
@@ -1615,7 +1678,16 @@ const messages = {
     "shareBtnShort": "Partager",
     "errorBannerMsg": "Une erreur inattendue est survenue. Rechargez ou réinitialisez les réglages.",
     "errorReloadBtn": "Recharger",
-    "errorResetBtn": "Réinitialiser"
+    "errorResetBtn": "Réinitialiser",
+    "shareTitle": "Partager",
+    "openNotationTools": "Outils PDN / FEN ↗",
+    "openingThreeMoveHint": "Tire au sort une ouverture officielle en 3 coups pour éviter les nulles répétitives.",
+    "flipBoard": "Retourner le plateau",
+    "confirmResign": "Confirmer l’abandon ?",
+    "confirmDraw": "Confirmer la nulle ?",
+    "shareResultWin": "J’ai gagné aux Dames ({meta}) en {moves} coups ! Revoir :",
+    "shareResultDraw": "Match nul aux Dames ({meta}) en {moves} coups ! Revoir :",
+    "shareResultEnd": "Découvrez cette partie de Dames en {moves} coups ({meta}) :"
   },
   "de": {
     "name": "Deutsch",
@@ -1817,7 +1889,16 @@ const messages = {
     "shareBtnShort": "Teilen",
     "errorBannerMsg": "Ein unerwarteter Fehler ist aufgetreten. Neu laden oder Einstellungen zurücksetzen.",
     "errorReloadBtn": "Neu laden",
-    "errorResetBtn": "Zurücksetzen"
+    "errorResetBtn": "Zurücksetzen",
+    "shareTitle": "Teilen",
+    "openNotationTools": "PDN / FEN-Werkzeuge ↗",
+    "openingThreeMoveHint": "Lost eine offizielle 3-Zug-Eröffnung aus, um eintönige Remis zu vermeiden.",
+    "flipBoard": "Brett drehen",
+    "confirmResign": "Aufgeben bestätigen?",
+    "confirmDraw": "Remis bestätigen?",
+    "shareResultWin": "Ich habe Dame ({meta}) in {moves} Zügen gewonnen! Wiederholung:",
+    "shareResultDraw": "Remis in Dame ({meta}) nach {moves} Zügen! Wiederholung:",
+    "shareResultEnd": "Sieh dir diese {moves}-Züge-Damepartie ({meta}) an:"
   },
   "it": {
     "name": "Italiano",
@@ -2019,7 +2100,16 @@ const messages = {
     "shareBtnShort": "Condividi",
     "errorBannerMsg": "Si è verificato un errore imprevisto. Ricarica o ripristina le impostazioni.",
     "errorReloadBtn": "Ricarica",
-    "errorResetBtn": "Ripristina"
+    "errorResetBtn": "Ripristina",
+    "shareTitle": "Condividi",
+    "openNotationTools": "Strumenti PDN / FEN ↗",
+    "openingThreeMoveHint": "Sorteggia un’apertura ufficiale di 3 mosse per evitare patte ripetitive.",
+    "flipBoard": "Ruota scacchiera",
+    "confirmResign": "Confermi abbandono?",
+    "confirmDraw": "Confermi patta?",
+    "shareResultWin": "Ho vinto a Dama ({meta}) in {moves} mosse! Replay:",
+    "shareResultDraw": "Patta a Dama ({meta}) in {moves} mosse! Replay:",
+    "shareResultEnd": "Guarda questa partita di Dama da {moves} mosse ({meta}):"
   },
   "ru": {
     "name": "Русский",
@@ -2221,7 +2311,16 @@ const messages = {
     "shareBtnShort": "Поделиться",
     "errorBannerMsg": "Произошла ошибка. Обновите страницу или сбросьте настройки.",
     "errorReloadBtn": "Обновить",
-    "errorResetBtn": "Сбросить"
+    "errorResetBtn": "Сбросить",
+    "shareTitle": "Поделиться",
+    "openNotationTools": "Инструменты PDN / FEN ↗",
+    "openingThreeMoveHint": "Случайный официальный дебют из 3 ходов против однообразных ничьих.",
+    "flipBoard": "Перевернуть доску",
+    "confirmResign": "Сдаться?",
+    "confirmDraw": "Подтвердить ничью?",
+    "shareResultWin": "Я победил в Шашки ({meta}) за {moves} ходов! Повтор:",
+    "shareResultDraw": "Ничья в Шашках ({meta}) за {moves} ходов! Повтор:",
+    "shareResultEnd": "Посмотрите партию в Шашки на {moves} ходов ({meta}):"
   },
   "tr": {
     "name": "Türkçe",
@@ -2423,7 +2522,16 @@ const messages = {
     "shareBtnShort": "Paylaş",
     "errorBannerMsg": "Beklenmeyen bir hata oluştu. Yenileyin veya ayarları sıfırlayın.",
     "errorReloadBtn": "Yenile",
-    "errorResetBtn": "Sıfırla"
+    "errorResetBtn": "Sıfırla",
+    "shareTitle": "Paylaş",
+    "openNotationTools": "PDN / FEN notasyon araçları ↗",
+    "openingThreeMoveHint": "Tekrarlayan beraberlikleri önlemek için resmi 3 hamlelik açılış seçer.",
+    "flipBoard": "Tahtayı çevir",
+    "confirmResign": "Terk etmeyi onayla?",
+    "confirmDraw": "Beraberliği onayla?",
+    "shareResultWin": "Dama ({meta}) oyununu {moves} hamlede kazandım! Tekrar:",
+    "shareResultDraw": "Dama ({meta}) oyununda {moves} hamlede berabere kaldım! Tekrar:",
+    "shareResultEnd": "{moves} hamlelik bu Dama maçına göz at ({meta}):"
   },
   "ar": {
     "name": "العربية",
@@ -2625,7 +2733,16 @@ const messages = {
     "shareBtnShort": "مشاركة",
     "errorBannerMsg": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات.",
     "errorReloadBtn": "إعادة التحميل",
-    "errorResetBtn": "إعادة الضبط"
+    "errorResetBtn": "إعادة الضبط",
+    "shareTitle": "مشاركة",
+    "openNotationTools": "أدوات PDN / FEN ↗",
+    "openingThreeMoveHint": "يسحب افتتاحية رسمية من 3 نقلات عشوائيًا لتجنب التعادلات المتكررة.",
+    "flipBoard": "قلب اللوحة",
+    "confirmResign": "تأكيد الاستسلام؟",
+    "confirmDraw": "تأكيد التعادل؟",
+    "shareResultWin": "فزت في الداما ({meta}) خلال {moves} نقلة! أعد المشاهدة:",
+    "shareResultDraw": "تعادلت في الداما ({meta}) خلال {moves} نقلة! أعد المشاهدة:",
+    "shareResultEnd": "شاهد مباراة الداما هذه من {moves} نقلة ({meta}):"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2827,7 +2944,16 @@ const messages = {
     "shareBtnShort": "साझा करें",
     "errorBannerMsg": "कुछ गलत हो गया। आप रीलोड या सेटिंग्स रीसेट कर सकते हैं।",
     "errorReloadBtn": "रीलोड",
-    "errorResetBtn": "रीसेट करें"
+    "errorResetBtn": "रीसेट करें",
+    "shareTitle": "साझा करें",
+    "openNotationTools": "PDN / FEN नोटेशन टूल ↗",
+    "openingThreeMoveHint": "दोहराव वाले ड्रॉ रोकने के लिए आधिकारिक 3-चाल ओपनिंग चुनता है।",
+    "flipBoard": "बोर्ड पलटें",
+    "confirmResign": "हार मानें?",
+    "confirmDraw": "ड्रॉ पक्का करें?",
+    "shareResultWin": "मैंने चेकर्स ({meta}) {moves} चालों में जीता! रीप्ले देखें:",
+    "shareResultDraw": "चेकर्स ({meta}) {moves} चालों में ड्रॉ रहा! रीप्ले देखें:",
+    "shareResultEnd": "{moves} चालों का यह चेकर्स मैच ({meta}) देखें:"
   },
   "bn": {
     "name": "বাংলা",
@@ -3029,7 +3155,16 @@ const messages = {
     "shareBtnShort": "শেয়ার",
     "errorBannerMsg": "কিছু ভুল হয়েছে। আপনি রিলোড বা সেটিংস রিসেট করতে পারেন।",
     "errorReloadBtn": "রিলোড",
-    "errorResetBtn": "রিসেট করুন"
+    "errorResetBtn": "রিসেট করুন",
+    "shareTitle": "শেয়ার করুন",
+    "openNotationTools": "PDN / FEN নোটেশন টুল ↗",
+    "openingThreeMoveHint": "একঘেয়ে ড্র এড়াতে অফিসিয়াল ৩-চালের ওপেনিং বাছাই করে।",
+    "flipBoard": "বোর্ড ঘোরান",
+    "confirmResign": "হার মানবেন?",
+    "confirmDraw": "ড্র নিশ্চিত?",
+    "shareResultWin": "আমি চেকার্সে ({meta}) {moves} চালে জিতেছি! রিপ্লে দেখুন:",
+    "shareResultDraw": "চেকার্সে ({meta}) {moves} চালে ড্র হয়েছে! রিপ্লে দেখুন:",
+    "shareResultEnd": "{moves} চালের এই চেকার্স ম্যাচটি ({meta}) দেখুন:"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3231,7 +3366,16 @@ const messages = {
     "shareBtnShort": "Bagikan",
     "errorBannerMsg": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan.",
     "errorReloadBtn": "Muat ulang",
-    "errorResetBtn": "Reset"
+    "errorResetBtn": "Reset",
+    "shareTitle": "Bagikan",
+    "openNotationTools": "Alat notasi PDN / FEN ↗",
+    "openingThreeMoveHint": "Mengundi pembukaan resmi 3 langkah agar tidak monoton seri.",
+    "flipBoard": "Balik papan",
+    "confirmResign": "Yakin menyerah?",
+    "confirmDraw": "Yakin seri?",
+    "shareResultWin": "Saya menang Checkers ({meta}) dalam {moves} langkah! Tayang ulang:",
+    "shareResultDraw": "Seri di Checkers ({meta}) dalam {moves} langkah! Tayang ulang:",
+    "shareResultEnd": "Lihat permainan Checkers {moves} langkah ini ({meta}):"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3433,7 +3577,16 @@ const messages = {
     "shareBtnShort": "Chia sẻ",
     "errorBannerMsg": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt.",
     "errorReloadBtn": "Tải lại",
-    "errorResetBtn": "Đặt lại"
+    "errorResetBtn": "Đặt lại",
+    "shareTitle": "Chia sẻ",
+    "openNotationTools": "Công cụ kỳ phổ PDN / FEN ↗",
+    "openingThreeMoveHint": "Chọn ngẫu nhiên khai cuộc 3 nước chính thức để tránh hòa lặp lại.",
+    "flipBoard": "Xoay bàn cờ",
+    "confirmResign": "Xác nhận đầu hàng?",
+    "confirmDraw": "Xác nhận hòa?",
+    "shareResultWin": "Tôi đã thắng Cờ đam ({meta}) sau {moves} nước! Xem lại:",
+    "shareResultDraw": "Hòa Cờ đam ({meta}) sau {moves} nước! Xem lại:",
+    "shareResultEnd": "Xem ván Cờ đam {moves} nước này ({meta}):"
   },
   "th": {
     "name": "ไทย",
@@ -3635,7 +3788,16 @@ const messages = {
     "shareBtnShort": "แชร์",
     "errorBannerMsg": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าได้",
     "errorReloadBtn": "โหลดใหม่",
-    "errorResetBtn": "รีเซ็ต"
+    "errorResetBtn": "รีเซ็ต",
+    "shareTitle": "แชร์",
+    "openNotationTools": "เครื่องมือบันทึก PDN / FEN ↗",
+    "openingThreeMoveHint": "สุ่มเปิดเกม 3 ตาแบบทางการเพื่อลดการเสมอซ้ำซาก",
+    "flipBoard": "กลับกระดาน",
+    "confirmResign": "ยืนยันยอมแพ้?",
+    "confirmDraw": "ยืนยันเสมอ?",
+    "shareResultWin": "ฉันชนะหมากฮอส ({meta}) ใน {moves} ตา! ดูย้อนหลัง:",
+    "shareResultDraw": "เสมอหมากฮอส ({meta}) ใน {moves} ตา! ดูย้อนหลัง:",
+    "shareResultEnd": "ดูเกมหมากฮอส {moves} ตานี้ ({meta}):"
   }
 };
 

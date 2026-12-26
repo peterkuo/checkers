@@ -48,4 +48,4 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
-- （2026-12-25 已於 `v002` 完成首次四層整理與壓縮；後續討論請追加於此。）
+- 2026-12-26（`v003`）：依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕——修好手機／桌機 `#evalProfileQuick` 狀態同步、清理象棋殘留 DOM/CSS、狀態列補齊雙人提和／雙擊確認認輸入口、分流 `#quickShareBtn` 社交分享與 PDN/FEN 棋譜工具、終局 `#resultShareBtn` 帶勝負摘要與 `?pdn=` 重播連結、第 0 步藏 `#moveLog`、手機 `#playBar` 收斂 5 鍵、強制吃子誤觸輕 Toast、`3-Move Ballot` 說明與方向鍵 `←`/`→` 切步。

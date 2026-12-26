@@ -9,13 +9,20 @@
 - 單出純 JS 輕量版（MIT），無須額外推出 `checkers-master`；憲法核對清單 0 項省略。
 
 ## 檔案分工、資料保存、版本與快取機制
-- 核心程式：`engine.js`（32-bit Bitboard 規則與 PDN/FEN）、`ai.js`（Zobrist TT + PVS + Q-Search + 6 級校準）、`classics.js`（14 局驗證名局與殘局）、`pvp.js`（WebRTC P2P + 8 人觀戰）、`qr.js`（純 JS SVG QR）、`app.js`（UI/互動/狀態/錯誤逃生出口/R053 分享）、`locales.js`（18 語系、200 鍵）。
+- 核心程式：`engine.js`（32-bit Bitboard 規則與 PDN/FEN）、`ai.js`（Zobrist TT + PVS + Q-Search + 6 級校準）、`classics.js`（14 局驗證名局與殘局）、`pvp.js`（WebRTC P2P + 8 人觀戰）、`qr.js`（純 JS SVG QR）、`app.js`（UI/互動/狀態/錯誤逃生出口/R053 分享）、`locales.js`（18 語系、209 鍵）。
 - 資料保存：`localStorage` 鍵 `taione:checkers:v1`，帶 `schemaVersion: 1` 並逐欄驗證安全降級，損毀 JSON 不白屏；全域 `error` / `unhandledrejection` 顯示底部自救列（`#errorEscape`）。
-- 目前版本：**`v002`**（已封存舊版 `history/v001.html` 與更新 `history/index.json`）。
+- 目前版本：**`v003`**（已封存舊版 `history/v001.html` 與更新 `history/index.json`）。
 
 ## 單檔離線版產生與驗收、授權和素材來源
 - `node tools/offline.mjs` 產生單檔 `offline.html`（413,819 位元組隔離檢核通過，不含外連、CDN、追蹤碼與 `location.reload`）；`tools/verify.mjs` **19/19** 全過。
 - 授權：MIT License；`qr.js` 內嵌 `@paulmillr/qr` MIT 授權；圖示由 `tools/icons.mjs` 程式生成原創棋盤圖樣。
+
+## 本次修繕摘要（`v003` / 依 `docs/REVIEW.md` Top 3 與關鍵 Bug 修繕）
+- **修好 `#evalProfileQuick` 狀態同步並清除象棋幽靈死碼**：補齊 `renderControls()` 的 `#playBar.eval-open`、`#evalProfileQuick[hidden]` 與 `#evalSlot.is-single/.is-pair` 同步，手機直向開啟 `◎ 評估` 時下方正確展開 ≥ 44px 速度切換選單、桌機關閉時不再佔位；移除 `index.html` 未接線的 `#pvpOppAssistBar`／`#pvpDrawResignBar` 與 `style.css` 逾百行象棋殘留樣式（`.piece-tray`、`#evalSelfSelect`、`#evalOpponentSelect`、`.hold-confirm-btn` 等）。
+- **雙人認輸／提和明確入口＋R099 雙擊防誤觸**：線上對戰與同機雙人皆於狀態列提供獨立 `#quickDrawBtn` 與 `#quickResignBtn`（認輸與同機判和採雙擊確認，3.2 秒自動復原防誤觸），不再藏在「規則」按鈕內。
+- **分享與 PDN/FEN 棋譜分流＋終局戰績重播分享**：頂部 `#quickShareBtn` 開啟精簡分享面板（分享西洋跳棋、QR Code、本局／打譜連結，附切換至 PDN/FEN 棋譜工具連結）；`☰ 模式 → 匯出／匯入棋譜` 專注 PDN/FEN 專業工具；終局 `#resultShareBtn` 改為組合勝負摘要＋`?pdn=` 重播連結（超長時安全退回乾淨首頁網址）。
+- **首屏 80/20 微減法與微回饋**：第 0 步隱藏 `#moveLog`；手機直向 `#playBar` 收斂為 5 鍵（收納 `#swapBtn` 並於 `#newGameDialog` 補上 `#flipBoardBtn`）；強制吃子誤觸不可動棋子時顯示輕 Toast 提示；`#newGameDialog` 補上 `3-Move Ballot` 白話說明；補上鍵盤 `←` / `→` 方向鍵切步與 18 語系 9 個新鍵值。
+- **驗證結果**：`node --test tools/verify.mjs` **19/19 PASS**、`stability-lint checkers` **0 error / 0 warn**、`stability-smoke checkers` **5/5 gates PASS**、`tools/audit-p2p.mjs` **PASS**、`offline.html` 重建通過。
 
 ## 本次更新的通用偏好與範本同步狀態（`v002` / R2）
 - 對齊 `webapp-kit` `d6540e5`（`2026-12-25`）：

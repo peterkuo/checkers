@@ -76,6 +76,8 @@
     <div class="status-bar" role="status" aria-live="polite">
       <span id="statusText"></span>
       <div class="status-right">
+        <button id="quickDrawBtn" type="button" class="mini-pill" hidden data-text="pvpOfferDraw">Offer draw</button>
+        <button id="quickResignBtn" type="button" class="mini-pill danger-pill" hidden data-text="pvpResign">Resign</button>
         <button id="resultShareBtn" type="button" class="mini-pill" hidden data-text="shareBtnShort">Share</button>
         <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
         <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
@@ -88,16 +90,6 @@
       <div class="pvp-banner-actions">
         <button id="pvpDeclineBtn" type="button" class="small-btn" data-text="pvpDecline">Decline</button>
         <button id="pvpAcceptBtn" type="button" class="small-btn primary-btn" data-text="pvpAccept">Accept</button>
-      </div>
-    </div>
-
-    <div id="pvpOppAssistBar" class="pvp-opp-assist" hidden></div>
-
-    <div id="pvpDrawResignBar" class="pvp-banner" hidden>
-      <div class="pvp-banner-actions">
-        <button id="pvpBarDrawBtn" type="button" class="small-btn" data-text="pvpOfferDraw">Offer draw</button>
-        <button id="pvpBarResignBtn" type="button" class="small-btn danger-btn" data-text="pvpResign">Resign</button>
-        <button id="pvpBarCancelBtn" type="button" class="small-btn" data-text="cancel">Cancel</button>
       </div>
     </div>
 
@@ -135,7 +127,7 @@
           <span class="btn-icon" aria-hidden="true">◎</span>
           <span class="btn-label" data-text="evaluate">Evaluate</span>
         </button>
-        <select id="evalProfileQuick" class="eval-mini-sel" aria-label="Evaluation speed">
+        <select id="evalProfileQuick" class="eval-mini-sel" aria-label="Evaluation speed" hidden>
           <option value="fast" data-text="evalFastShort">Fast</option>
           <option value="deep" data-text="evalDeepShort">Deep</option>
           <option value="ultra" data-text="evalUltraShort">Max</option>
@@ -315,8 +307,10 @@
           <button id="optOpen3Move" type="button" class="seg-btn" aria-pressed="false" data-text="openingThreeMove">3-Move Ballot</button>
         </div>
       </div>
+      <p id="openingRuleHint" class="muted opening-hint" data-text="openingThreeMoveHint">Randomly draws an official 3-move opening to prevent repetitive draws.</p>
       <button id="restartEndgameBtn" type="button" class="primary-btn" hidden data-text="restartEndgame">Restart this endgame</button>
       <button id="newGameBtn" type="button" class="primary-btn" data-text="newGame">New game</button>
+      <button id="flipBoardBtn" type="button" data-text="flipBoard">Flip board</button>
     </div>
   </dialog>
 
@@ -384,6 +378,7 @@
             <span data-text="copyStudyUrlDesc">Opens a step-by-step replay from move 1</span>
           </button>
         </div>
+        <button id="switchToNotationBtn" type="button" class="text-link-btn" hidden data-text="openNotationTools">PDN / FEN notation tools ↗</button>
       </div>
       <div id="exportNotationGroup">
         <div class="export-grid">

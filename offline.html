@@ -237,7 +237,7 @@ button:disabled {
 
 .mini-pill {
   min-width: 0;
-  min-height: 24px;
+  min-height: 28px;
   padding: 2px 9px;
   font-size: 0.76rem;
   font-weight: 600;
@@ -245,6 +245,16 @@ button:disabled {
   background: var(--accent);
   color: var(--accent-ink);
   white-space: nowrap;
+}
+
+.mini-pill.danger-pill {
+  background: var(--red);
+  color: #fff;
+}
+
+.mini-pill.is-confirming {
+  background: #8f1d19;
+  box-shadow: 0 0 0 2px rgba(181, 43, 39, 0.28);
 }
 
 .board-stage {
@@ -281,7 +291,7 @@ button:disabled {
 
 .action-bar {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 0 2px;
   min-width: 0;
@@ -522,44 +532,6 @@ button:disabled {
   white-space: nowrap;
 }
 
-.piece-tray {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-
-.tray-piece {
-  position: relative;
-  min-width: 0;
-  min-height: 44px;
-  padding: 2px;
-  border-radius: 10px;
-  background: #f5efe0;
-  border: 1.5px solid #d7c7a6;
-  font-weight: 700;
-  font-size: 1.05rem;
-  flex-direction: column;
-}
-
-.tray-piece.red { color: var(--red); }
-.tray-piece.black { color: var(--black-piece); }
-
-.tray-piece.selected {
-  border-color: var(--accent);
-  background: #e4efe8;
-  box-shadow: 0 0 0 2px rgba(61, 90, 76, 0.2);
-}
-
-.tray-count {
-  position: absolute;
-  top: 2px;
-  right: 4px;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
 .setup-actions {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -694,43 +666,43 @@ p { margin: 0.35rem 0; }
   display: none;
   min-width: 0;
   width: 100%;
-  min-height: 34px;
-  padding: 2px 6px;
+  min-height: var(--tap-min);
+  padding: 4px 8px;
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-align: center;
 }
 
-.eval-mini-sel.is-red {
-  color: var(--red);
-  border-color: rgba(181, 43, 39, 0.36);
+.opening-hint {
+  margin: -2px 0 2px;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
-.eval-mini-sel.is-black {
-  color: var(--black-piece);
-  border-color: rgba(34, 37, 40, 0.3);
+.text-link-btn {
+  width: 100%;
+  min-height: var(--tap-min);
+  margin-top: 8px;
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 @media (max-width: 719px), (orientation: portrait) {
-  .action-bar.eval-open .eval-mini-sel:not([hidden]) {
+  #swapBtn {
+    display: none;
+  }
+
+  .action-bar.eval-open #evalProfileQuick:not([hidden]) {
     display: block;
     order: 10;
-  }
-
-  .action-bar.eval-open .eval-slot.is-pair #evalSelfSelect {
     grid-column: 1 / -1;
-  }
-
-  .action-bar.eval-open .eval-slot.is-triple #evalSelfSelect {
-    grid-column: 1 / span 3;
-  }
-
-  .action-bar.eval-open .eval-slot.is-triple #evalOpponentSelect {
-    grid-column: 4 / span 3;
   }
 }
 
@@ -748,20 +720,6 @@ p { margin: 0.35rem 0; }
 
 .move-log[hidden] {
   display: none;
-}
-
-.move-log-empty {
-  font-size: 0.78rem;
-  color: var(--muted);
-  padding: 2px 4px;
-}
-
-.move-chip.is-red {
-  color: var(--red);
-}
-
-.move-chip.is-black {
-  color: var(--black-piece);
 }
 
 .move-chip.is-future {
@@ -785,34 +743,6 @@ p { margin: 0.35rem 0; }
 .move-chip.active .cap-tag {
   background: rgba(255, 255, 255, 0.24);
   color: #fff;
-}
-
-/* Hold-to-confirm button */
-.hold-confirm-btn {
-  position: relative;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
-}
-
-.hold-fill {
-  position: absolute;
-  inset: 0;
-  width: 0%;
-  background: #b52b27;
-  transition: width 0.12s ease-out;
-  pointer-events: none;
-}
-
-.hold-confirm-btn.is-holding .hold-fill {
-  width: 100%;
-  transition: width 0.65s linear;
-}
-
-.hold-label {
-  position: relative;
-  z-index: 1;
 }
 
 /* Top-layer toast confirmation (anchored near the clicked button, floats above modals) */
@@ -897,16 +827,6 @@ p { margin: 0.35rem 0; }
   border-color: var(--accent);
   font-weight: 600;
 }
-
-.confirm-box {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #fdf3f2;
-  border: 1px solid #ebd0cd;
-}
-
-.confirm-box[hidden] { display: none; }
 
 .confirm-actions {
   display: flex;
@@ -1105,18 +1025,6 @@ p { margin: 0.35rem 0; }
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.photo-tip {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 10px;
-  margin: 8px 0;
-}
-
-.photo-tip .muted {
-  margin: 0 0 6px;
 }
 
 .btn-row {
@@ -1365,7 +1273,7 @@ pre {
   }
   .eval-slot {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1fr;
     gap: 0;
     align-items: stretch;
     border-radius: 12px;
@@ -1374,10 +1282,7 @@ pre {
     overflow: hidden;
   }
   .eval-slot.is-pair {
-    grid-template-columns: 1fr 1.25fr;
-  }
-  .eval-slot.is-triple {
-    grid-template-columns: auto 1fr 1fr;
+    grid-template-columns: 1.35fr 1fr;
   }
   .eval-slot.is-single {
     grid-template-columns: 1fr;
@@ -1389,7 +1294,7 @@ pre {
     border: 0;
     border-radius: 0;
   }
-  .action-bar .eval-slot .eval-mini-sel:not([hidden]) {
+  .action-bar.eval-open .eval-slot .eval-mini-sel:not([hidden]) {
     display: block;
     min-height: 44px;
     border: 0;
@@ -1440,9 +1345,6 @@ pre {
   .study-controls button {
     min-height: 42px;
   }
-  .piece-tray {
-    grid-template-columns: repeat(4, 1fr);
-  }
   .setup-actions {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1489,16 +1391,6 @@ pre {
   display: flex;
   gap: 6px;
   flex-shrink: 0;
-}
-.pvp-opp-assist {
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: #f5ebd6;
-  border: 1px solid #dfc99a;
-  color: #6d4c17;
-  font-size: 0.78rem;
-  text-align: center;
-  margin-bottom: 4px;
 }
 .pvp-tabs {
   display: grid;
@@ -1713,6 +1605,8 @@ pre {
     <div class="status-bar" role="status" aria-live="polite">
       <span id="statusText"></span>
       <div class="status-right">
+        <button id="quickDrawBtn" type="button" class="mini-pill" hidden data-text="pvpOfferDraw">Offer draw</button>
+        <button id="quickResignBtn" type="button" class="mini-pill danger-pill" hidden data-text="pvpResign">Resign</button>
         <button id="resultShareBtn" type="button" class="mini-pill" hidden data-text="shareBtnShort">Share</button>
         <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
         <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
@@ -1725,16 +1619,6 @@ pre {
       <div class="pvp-banner-actions">
         <button id="pvpDeclineBtn" type="button" class="small-btn" data-text="pvpDecline">Decline</button>
         <button id="pvpAcceptBtn" type="button" class="small-btn primary-btn" data-text="pvpAccept">Accept</button>
-      </div>
-    </div>
-
-    <div id="pvpOppAssistBar" class="pvp-opp-assist" hidden></div>
-
-    <div id="pvpDrawResignBar" class="pvp-banner" hidden>
-      <div class="pvp-banner-actions">
-        <button id="pvpBarDrawBtn" type="button" class="small-btn" data-text="pvpOfferDraw">Offer draw</button>
-        <button id="pvpBarResignBtn" type="button" class="small-btn danger-btn" data-text="pvpResign">Resign</button>
-        <button id="pvpBarCancelBtn" type="button" class="small-btn" data-text="cancel">Cancel</button>
       </div>
     </div>
 
@@ -1772,7 +1656,7 @@ pre {
           <span class="btn-icon" aria-hidden="true">◎</span>
           <span class="btn-label" data-text="evaluate">Evaluate</span>
         </button>
-        <select id="evalProfileQuick" class="eval-mini-sel" aria-label="Evaluation speed">
+        <select id="evalProfileQuick" class="eval-mini-sel" aria-label="Evaluation speed" hidden>
           <option value="fast" data-text="evalFastShort">Fast</option>
           <option value="deep" data-text="evalDeepShort">Deep</option>
           <option value="ultra" data-text="evalUltraShort">Max</option>
@@ -1949,8 +1833,10 @@ SOFTWARE.</pre></details>
           <button id="optOpen3Move" type="button" class="seg-btn" aria-pressed="false" data-text="openingThreeMove">3-Move Ballot</button>
         </div>
       </div>
+      <p id="openingRuleHint" class="muted opening-hint" data-text="openingThreeMoveHint">Randomly draws an official 3-move opening to prevent repetitive draws.</p>
       <button id="restartEndgameBtn" type="button" class="primary-btn" hidden data-text="restartEndgame">Restart this endgame</button>
       <button id="newGameBtn" type="button" class="primary-btn" data-text="newGame">New game</button>
+      <button id="flipBoardBtn" type="button" data-text="flipBoard">Flip board</button>
     </div>
   </dialog>
 
@@ -2018,6 +1904,7 @@ SOFTWARE.</pre></details>
             <span data-text="copyStudyUrlDesc">Opens a step-by-step replay from move 1</span>
           </button>
         </div>
+        <button id="switchToNotationBtn" type="button" class="text-link-btn" hidden data-text="openNotationTools">PDN / FEN notation tools ↗</button>
       </div>
       <div id="exportNotationGroup">
         <div class="export-grid">
@@ -2250,7 +2137,7 @@ SOFTWARE.</pre></details>
   </div>
 
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -2456,7 +2343,16 @@ const messages = {
     "shareBtnShort": "Share",
     "errorBannerMsg": "Something went wrong. You can reload or reset saved settings.",
     "errorReloadBtn": "Reload",
-    "errorResetBtn": "Reset settings"
+    "errorResetBtn": "Reset settings",
+    "shareTitle": "Share",
+    "openNotationTools": "PDN / FEN notation tools ↗",
+    "openingThreeMoveHint": "Randomly draws an official 3-move opening to prevent repetitive draws.",
+    "flipBoard": "Flip board",
+    "confirmResign": "Confirm resign?",
+    "confirmDraw": "Confirm draw?",
+    "shareResultWin": "I won in Checkers ({meta}) in {moves} moves! Replay:",
+    "shareResultDraw": "I drew in Checkers ({meta}) in {moves} moves! Replay:",
+    "shareResultEnd": "Check out this {moves}-move Checkers game ({meta})! Replay:"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2658,7 +2554,16 @@ const messages = {
     "shareBtnShort": "分享",
     "errorBannerMsg": "發生未預期的錯誤，你可以重新載入或重設已存設定。",
     "errorReloadBtn": "重新載入",
-    "errorResetBtn": "重設設定"
+    "errorResetBtn": "重設設定",
+    "shareTitle": "分享",
+    "openNotationTools": "PDN / FEN 棋譜工具 ↗",
+    "openingThreeMoveHint": "隨機抽出官方前三步開局，避免千篇一律和局。",
+    "flipBoard": "翻轉棋盤",
+    "confirmResign": "確定認輸？",
+    "confirmDraw": "確定判和？",
+    "shareResultWin": "我在西洋跳棋（{meta}）{moves} 步獲勝！來重播這局：",
+    "shareResultDraw": "我在西洋跳棋（{meta}）走了 {moves} 步達成和局！重播：",
+    "shareResultEnd": "來看看這場 {moves} 步的西洋跳棋對局（{meta}）！重播："
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2860,7 +2765,16 @@ const messages = {
     "shareBtnShort": "分享",
     "errorBannerMsg": "发生未预期的错误，你可以重新加载或重置已存设置。",
     "errorReloadBtn": "重新加载",
-    "errorResetBtn": "重置设置"
+    "errorResetBtn": "重置设置",
+    "shareTitle": "分享",
+    "openNotationTools": "PDN / FEN 棋谱工具 ↗",
+    "openingThreeMoveHint": "随机抽出官方前三步开局，避免千篇一律和棋。",
+    "flipBoard": "翻转棋盘",
+    "confirmResign": "确定认输？",
+    "confirmDraw": "确定判和？",
+    "shareResultWin": "我在西洋跳棋（{meta}）{moves} 步获胜！来重播这局：",
+    "shareResultDraw": "我在西洋跳棋（{meta}）走了 {moves} 步达成和棋！重播：",
+    "shareResultEnd": "来看看这场 {moves} 步的西洋跳棋对局（{meta}）！重播："
   },
   "ja": {
     "name": "日本語",
@@ -3062,7 +2976,16 @@ const messages = {
     "shareBtnShort": "共有",
     "errorBannerMsg": "予期しないエラーが発生しました。再読み込みか設定リセットをお試しください。",
     "errorReloadBtn": "再読み込み",
-    "errorResetBtn": "設定をリセット"
+    "errorResetBtn": "設定をリセット",
+    "shareTitle": "共有",
+    "openNotationTools": "PDN / FEN 棋譜ツール ↗",
+    "openingThreeMoveHint": "公式の3手開局をランダムに選び、単調な引き分けを防ぎます。",
+    "flipBoard": "盤面を反転",
+    "confirmResign": "投了しますか？",
+    "confirmDraw": "引き分け確定？",
+    "shareResultWin": "チェッカー（{meta}）で{moves}手勝利！棋譜を見る：",
+    "shareResultDraw": "チェッカー（{meta}）で{moves}手引き分け！棋譜を見る：",
+    "shareResultEnd": "{moves}手のチェッカー対局（{meta}）を再生："
   },
   "ko": {
     "name": "한국어",
@@ -3264,7 +3187,16 @@ const messages = {
     "shareBtnShort": "공유",
     "errorBannerMsg": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화하세요.",
     "errorReloadBtn": "새로고침",
-    "errorResetBtn": "설정 초기화"
+    "errorResetBtn": "설정 초기화",
+    "shareTitle": "공유",
+    "openNotationTools": "PDN / FEN 기보 도구 ↗",
+    "openingThreeMoveHint": "공식 3수 오프닝을 무작위로 추첨해 반복 무승부를 방지합니다.",
+    "flipBoard": "보드 뒤집기",
+    "confirmResign": "기권할까요?",
+    "confirmDraw": "무승부 확정?",
+    "shareResultWin": "체커({meta}) {moves}수 만에 승리! 기보 다시보기:",
+    "shareResultDraw": "체커({meta}) {moves}수 무승부! 기보 다시보기:",
+    "shareResultEnd": "{moves}수 체커 대국({meta}) 다시보기:"
   },
   "es": {
     "name": "Español",
@@ -3466,7 +3398,16 @@ const messages = {
     "shareBtnShort": "Compartir",
     "errorBannerMsg": "Ocurrió un error inesperado. Puedes recargar o restablecer los ajustes.",
     "errorReloadBtn": "Recargar",
-    "errorResetBtn": "Restablecer"
+    "errorResetBtn": "Restablecer",
+    "shareTitle": "Compartir",
+    "openNotationTools": "Herramientas PDN / FEN ↗",
+    "openingThreeMoveHint": "Sortea una apertura oficial de 3 jugadas para evitar tablas repetitivas.",
+    "flipBoard": "Girar tablero",
+    "confirmResign": "¿Confirmar rendición?",
+    "confirmDraw": "¿Confirmar tablas?",
+    "shareResultWin": "¡Gané en Damas ({meta}) en {moves} jugadas! Repetición:",
+    "shareResultDraw": "¡Empaté en Damas ({meta}) en {moves} jugadas! Repetición:",
+    "shareResultEnd": "Mira esta partida de Damas de {moves} jugadas ({meta}):"
   },
   "pt": {
     "name": "Português",
@@ -3668,7 +3609,16 @@ const messages = {
     "shareBtnShort": "Compartilhar",
     "errorBannerMsg": "Algo deu errado. Você pode recarregar ou redefinir as configurações.",
     "errorReloadBtn": "Recarregar",
-    "errorResetBtn": "Redefinir"
+    "errorResetBtn": "Redefinir",
+    "shareTitle": "Compartilhar",
+    "openNotationTools": "Ferramentas PDN / FEN ↗",
+    "openingThreeMoveHint": "Sorteia uma abertura oficial de 3 lances para evitar empates repetitivos.",
+    "flipBoard": "Virar tabuleiro",
+    "confirmResign": "Confirmar desistência?",
+    "confirmDraw": "Confirmar empate?",
+    "shareResultWin": "Venci em Damas ({meta}) em {moves} lances! Replay:",
+    "shareResultDraw": "Empatei em Damas ({meta}) em {moves} lances! Replay:",
+    "shareResultEnd": "Veja esta partida de Damas de {moves} lances ({meta}):"
   },
   "fr": {
     "name": "Français",
@@ -3870,7 +3820,16 @@ const messages = {
     "shareBtnShort": "Partager",
     "errorBannerMsg": "Une erreur inattendue est survenue. Rechargez ou réinitialisez les réglages.",
     "errorReloadBtn": "Recharger",
-    "errorResetBtn": "Réinitialiser"
+    "errorResetBtn": "Réinitialiser",
+    "shareTitle": "Partager",
+    "openNotationTools": "Outils PDN / FEN ↗",
+    "openingThreeMoveHint": "Tire au sort une ouverture officielle en 3 coups pour éviter les nulles répétitives.",
+    "flipBoard": "Retourner le plateau",
+    "confirmResign": "Confirmer l’abandon ?",
+    "confirmDraw": "Confirmer la nulle ?",
+    "shareResultWin": "J’ai gagné aux Dames ({meta}) en {moves} coups ! Revoir :",
+    "shareResultDraw": "Match nul aux Dames ({meta}) en {moves} coups ! Revoir :",
+    "shareResultEnd": "Découvrez cette partie de Dames en {moves} coups ({meta}) :"
   },
   "de": {
     "name": "Deutsch",
@@ -4072,7 +4031,16 @@ const messages = {
     "shareBtnShort": "Teilen",
     "errorBannerMsg": "Ein unerwarteter Fehler ist aufgetreten. Neu laden oder Einstellungen zurücksetzen.",
     "errorReloadBtn": "Neu laden",
-    "errorResetBtn": "Zurücksetzen"
+    "errorResetBtn": "Zurücksetzen",
+    "shareTitle": "Teilen",
+    "openNotationTools": "PDN / FEN-Werkzeuge ↗",
+    "openingThreeMoveHint": "Lost eine offizielle 3-Zug-Eröffnung aus, um eintönige Remis zu vermeiden.",
+    "flipBoard": "Brett drehen",
+    "confirmResign": "Aufgeben bestätigen?",
+    "confirmDraw": "Remis bestätigen?",
+    "shareResultWin": "Ich habe Dame ({meta}) in {moves} Zügen gewonnen! Wiederholung:",
+    "shareResultDraw": "Remis in Dame ({meta}) nach {moves} Zügen! Wiederholung:",
+    "shareResultEnd": "Sieh dir diese {moves}-Züge-Damepartie ({meta}) an:"
   },
   "it": {
     "name": "Italiano",
@@ -4274,7 +4242,16 @@ const messages = {
     "shareBtnShort": "Condividi",
     "errorBannerMsg": "Si è verificato un errore imprevisto. Ricarica o ripristina le impostazioni.",
     "errorReloadBtn": "Ricarica",
-    "errorResetBtn": "Ripristina"
+    "errorResetBtn": "Ripristina",
+    "shareTitle": "Condividi",
+    "openNotationTools": "Strumenti PDN / FEN ↗",
+    "openingThreeMoveHint": "Sorteggia un’apertura ufficiale di 3 mosse per evitare patte ripetitive.",
+    "flipBoard": "Ruota scacchiera",
+    "confirmResign": "Confermi abbandono?",
+    "confirmDraw": "Confermi patta?",
+    "shareResultWin": "Ho vinto a Dama ({meta}) in {moves} mosse! Replay:",
+    "shareResultDraw": "Patta a Dama ({meta}) in {moves} mosse! Replay:",
+    "shareResultEnd": "Guarda questa partita di Dama da {moves} mosse ({meta}):"
   },
   "ru": {
     "name": "Русский",
@@ -4476,7 +4453,16 @@ const messages = {
     "shareBtnShort": "Поделиться",
     "errorBannerMsg": "Произошла ошибка. Обновите страницу или сбросьте настройки.",
     "errorReloadBtn": "Обновить",
-    "errorResetBtn": "Сбросить"
+    "errorResetBtn": "Сбросить",
+    "shareTitle": "Поделиться",
+    "openNotationTools": "Инструменты PDN / FEN ↗",
+    "openingThreeMoveHint": "Случайный официальный дебют из 3 ходов против однообразных ничьих.",
+    "flipBoard": "Перевернуть доску",
+    "confirmResign": "Сдаться?",
+    "confirmDraw": "Подтвердить ничью?",
+    "shareResultWin": "Я победил в Шашки ({meta}) за {moves} ходов! Повтор:",
+    "shareResultDraw": "Ничья в Шашках ({meta}) за {moves} ходов! Повтор:",
+    "shareResultEnd": "Посмотрите партию в Шашки на {moves} ходов ({meta}):"
   },
   "tr": {
     "name": "Türkçe",
@@ -4678,7 +4664,16 @@ const messages = {
     "shareBtnShort": "Paylaş",
     "errorBannerMsg": "Beklenmeyen bir hata oluştu. Yenileyin veya ayarları sıfırlayın.",
     "errorReloadBtn": "Yenile",
-    "errorResetBtn": "Sıfırla"
+    "errorResetBtn": "Sıfırla",
+    "shareTitle": "Paylaş",
+    "openNotationTools": "PDN / FEN notasyon araçları ↗",
+    "openingThreeMoveHint": "Tekrarlayan beraberlikleri önlemek için resmi 3 hamlelik açılış seçer.",
+    "flipBoard": "Tahtayı çevir",
+    "confirmResign": "Terk etmeyi onayla?",
+    "confirmDraw": "Beraberliği onayla?",
+    "shareResultWin": "Dama ({meta}) oyununu {moves} hamlede kazandım! Tekrar:",
+    "shareResultDraw": "Dama ({meta}) oyununda {moves} hamlede berabere kaldım! Tekrar:",
+    "shareResultEnd": "{moves} hamlelik bu Dama maçına göz at ({meta}):"
   },
   "ar": {
     "name": "العربية",
@@ -4880,7 +4875,16 @@ const messages = {
     "shareBtnShort": "مشاركة",
     "errorBannerMsg": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات.",
     "errorReloadBtn": "إعادة التحميل",
-    "errorResetBtn": "إعادة الضبط"
+    "errorResetBtn": "إعادة الضبط",
+    "shareTitle": "مشاركة",
+    "openNotationTools": "أدوات PDN / FEN ↗",
+    "openingThreeMoveHint": "يسحب افتتاحية رسمية من 3 نقلات عشوائيًا لتجنب التعادلات المتكررة.",
+    "flipBoard": "قلب اللوحة",
+    "confirmResign": "تأكيد الاستسلام؟",
+    "confirmDraw": "تأكيد التعادل؟",
+    "shareResultWin": "فزت في الداما ({meta}) خلال {moves} نقلة! أعد المشاهدة:",
+    "shareResultDraw": "تعادلت في الداما ({meta}) خلال {moves} نقلة! أعد المشاهدة:",
+    "shareResultEnd": "شاهد مباراة الداما هذه من {moves} نقلة ({meta}):"
   },
   "hi": {
     "name": "हिन्दी",
@@ -5082,7 +5086,16 @@ const messages = {
     "shareBtnShort": "साझा करें",
     "errorBannerMsg": "कुछ गलत हो गया। आप रीलोड या सेटिंग्स रीसेट कर सकते हैं।",
     "errorReloadBtn": "रीलोड",
-    "errorResetBtn": "रीसेट करें"
+    "errorResetBtn": "रीसेट करें",
+    "shareTitle": "साझा करें",
+    "openNotationTools": "PDN / FEN नोटेशन टूल ↗",
+    "openingThreeMoveHint": "दोहराव वाले ड्रॉ रोकने के लिए आधिकारिक 3-चाल ओपनिंग चुनता है।",
+    "flipBoard": "बोर्ड पलटें",
+    "confirmResign": "हार मानें?",
+    "confirmDraw": "ड्रॉ पक्का करें?",
+    "shareResultWin": "मैंने चेकर्स ({meta}) {moves} चालों में जीता! रीप्ले देखें:",
+    "shareResultDraw": "चेकर्स ({meta}) {moves} चालों में ड्रॉ रहा! रीप्ले देखें:",
+    "shareResultEnd": "{moves} चालों का यह चेकर्स मैच ({meta}) देखें:"
   },
   "bn": {
     "name": "বাংলা",
@@ -5284,7 +5297,16 @@ const messages = {
     "shareBtnShort": "শেয়ার",
     "errorBannerMsg": "কিছু ভুল হয়েছে। আপনি রিলোড বা সেটিংস রিসেট করতে পারেন।",
     "errorReloadBtn": "রিলোড",
-    "errorResetBtn": "রিসেট করুন"
+    "errorResetBtn": "রিসেট করুন",
+    "shareTitle": "শেয়ার করুন",
+    "openNotationTools": "PDN / FEN নোটেশন টুল ↗",
+    "openingThreeMoveHint": "একঘেয়ে ড্র এড়াতে অফিসিয়াল ৩-চালের ওপেনিং বাছাই করে।",
+    "flipBoard": "বোর্ড ঘোরান",
+    "confirmResign": "হার মানবেন?",
+    "confirmDraw": "ড্র নিশ্চিত?",
+    "shareResultWin": "আমি চেকার্সে ({meta}) {moves} চালে জিতেছি! রিপ্লে দেখুন:",
+    "shareResultDraw": "চেকার্সে ({meta}) {moves} চালে ড্র হয়েছে! রিপ্লে দেখুন:",
+    "shareResultEnd": "{moves} চালের এই চেকার্স ম্যাচটি ({meta}) দেখুন:"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -5486,7 +5508,16 @@ const messages = {
     "shareBtnShort": "Bagikan",
     "errorBannerMsg": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan.",
     "errorReloadBtn": "Muat ulang",
-    "errorResetBtn": "Reset"
+    "errorResetBtn": "Reset",
+    "shareTitle": "Bagikan",
+    "openNotationTools": "Alat notasi PDN / FEN ↗",
+    "openingThreeMoveHint": "Mengundi pembukaan resmi 3 langkah agar tidak monoton seri.",
+    "flipBoard": "Balik papan",
+    "confirmResign": "Yakin menyerah?",
+    "confirmDraw": "Yakin seri?",
+    "shareResultWin": "Saya menang Checkers ({meta}) dalam {moves} langkah! Tayang ulang:",
+    "shareResultDraw": "Seri di Checkers ({meta}) dalam {moves} langkah! Tayang ulang:",
+    "shareResultEnd": "Lihat permainan Checkers {moves} langkah ini ({meta}):"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -5688,7 +5719,16 @@ const messages = {
     "shareBtnShort": "Chia sẻ",
     "errorBannerMsg": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt.",
     "errorReloadBtn": "Tải lại",
-    "errorResetBtn": "Đặt lại"
+    "errorResetBtn": "Đặt lại",
+    "shareTitle": "Chia sẻ",
+    "openNotationTools": "Công cụ kỳ phổ PDN / FEN ↗",
+    "openingThreeMoveHint": "Chọn ngẫu nhiên khai cuộc 3 nước chính thức để tránh hòa lặp lại.",
+    "flipBoard": "Xoay bàn cờ",
+    "confirmResign": "Xác nhận đầu hàng?",
+    "confirmDraw": "Xác nhận hòa?",
+    "shareResultWin": "Tôi đã thắng Cờ đam ({meta}) sau {moves} nước! Xem lại:",
+    "shareResultDraw": "Hòa Cờ đam ({meta}) sau {moves} nước! Xem lại:",
+    "shareResultEnd": "Xem ván Cờ đam {moves} nước này ({meta}):"
   },
   "th": {
     "name": "ไทย",
@@ -5890,7 +5930,16 @@ const messages = {
     "shareBtnShort": "แชร์",
     "errorBannerMsg": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าได้",
     "errorReloadBtn": "โหลดใหม่",
-    "errorResetBtn": "รีเซ็ต"
+    "errorResetBtn": "รีเซ็ต",
+    "shareTitle": "แชร์",
+    "openNotationTools": "เครื่องมือบันทึก PDN / FEN ↗",
+    "openingThreeMoveHint": "สุ่มเปิดเกม 3 ตาแบบทางการเพื่อลดการเสมอซ้ำซาก",
+    "flipBoard": "กลับกระดาน",
+    "confirmResign": "ยืนยันยอมแพ้?",
+    "confirmDraw": "ยืนยันเสมอ?",
+    "shareResultWin": "ฉันชนะหมากฮอส ({meta}) ใน {moves} ตา! ดูย้อนหลัง:",
+    "shareResultDraw": "เสมอหมากฮอส ({meta}) ใน {moves} ตา! ดูย้อนหลัง:",
+    "shareResultEnd": "ดูเกมหมากฮอส {moves} ตานี้ ({meta}):"
   }
 };
 
@@ -9313,6 +9362,36 @@ if (typeof module !== 'undefined' && module.exports) {
     await copyText(shareUrl, anchorEl, t('shareAppBtn'));
   }
 
+  async function shareGameResult(anchorEl) {
+    const gs = currentStatus();
+    const moves = state.moves.length;
+    const replayUrl = moves > 0 ? buildShareUrl('study') : CFG.publicUrl;
+    const shareUrl = replayUrl.length <= 1800 ? replayUrl : CFG.publicUrl;
+    let meta = t('modeLocal');
+    let templateKey = 'shareResultEnd';
+    if (state.mode === 'solo') {
+      meta = t('level' + state.level);
+      if (gs.winner === state.humanSide) templateKey = 'shareResultWin';
+      else if (gs.winner === null) templateKey = 'shareResultDraw';
+    } else if (state.mode === 'online' || state.mode === 'spectate') {
+      meta = t('modeOnline');
+      if (gs.winner === null) templateKey = 'shareResultDraw';
+      else if (state.mode === 'online' && gs.winner === state.pvpMySide) templateKey = 'shareResultWin';
+    } else if (gs.winner === null) {
+      templateKey = 'shareResultDraw';
+    }
+    const text = t(templateKey).replace('{meta}', meta).replace('{moves}', String(moves));
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t('appTitle'), text, url: shareUrl });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(`${text} ${shareUrl}`, anchorEl, t('shareBtnShort'));
+  }
+
   async function copyText(text, anchorEl, fallbackLabel) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -9797,6 +9876,9 @@ if (typeof module !== 'undefined' && module.exports) {
 
     if (isOwnPiece) {
       const hasMoves = legal.some(m => m.from === sq);
+      if (!hasMoves && E.hasAnyCapture(st)) {
+        showToast(t('mustCapture'), $('boardWrap'));
+      }
       state.selectedSq = hasMoves ? (state.selectedSq === sq ? null : sq) : null;
       renderBoard();
     } else {
@@ -9960,6 +10042,12 @@ if (typeof module !== 'undefined' && module.exports) {
     const gs = currentStatus();
     const resultShareBtn = $('resultShareBtn');
     if (resultShareBtn) resultShareBtn.hidden = !gs.over;
+    const canAct2P = !gs.over && ((state.mode === 'online' && state.pvpConnected) || state.mode === 'local');
+    const quickDrawBtn = $('quickDrawBtn');
+    const quickResignBtn = $('quickResignBtn');
+    if (quickDrawBtn) quickDrawBtn.hidden = !canAct2P;
+    if (quickResignBtn) quickResignBtn.hidden = !canAct2P;
+    if (!canAct2P) resetConfirmActions();
     txt.classList.remove('check-alert', 'is-capture');
     if (gs.over) {
       if (gs.reason === 'resign') {
@@ -10002,7 +10090,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('playBar').hidden = isSetup || isStudy;
     $('setupBar').hidden = !isSetup;
     $('studyBar').hidden = !isStudy;
-    $('moveLog').hidden = isSetup || isStudy;
+    $('moveLog').hidden = isSetup || isStudy || state.moves.length === 0;
     $('levelSelect').hidden = state.mode !== 'solo';
     $('localOrientSelect').hidden = !isLocal;
     $('pvpRulesBtn').hidden = !isOnline;
@@ -10024,8 +10112,15 @@ if (typeof module !== 'undefined' && module.exports) {
     } else if (state.mode === 'online') {
       evalAllowed = BoardPvP.canUseAssist(state.pvpRules, state.pvpMySide);
     }
+    const evalOpen = state.evalActive && evalAllowed;
     $('evalBtn').disabled = !evalAllowed;
-    $('evalBtn').setAttribute('aria-pressed', String(state.evalActive && evalAllowed));
+    $('evalBtn').setAttribute('aria-pressed', String(evalOpen));
+    $('playBar').classList.toggle('eval-open', evalOpen);
+    if ($('evalProfileQuick')) $('evalProfileQuick').hidden = !evalOpen;
+    if ($('evalSlot')) {
+      $('evalSlot').classList.toggle('is-single', !evalOpen);
+      $('evalSlot').classList.toggle('is-pair', evalOpen);
+    }
     $('studyEvalBtn').setAttribute('aria-pressed', String(state.evalActive));
   }
 
@@ -10370,12 +10465,33 @@ if (typeof module !== 'undefined' && module.exports) {
     $('qrDialog').showModal();
   }
 
-  function openNotationDialog() {
+  function openNotationDialog(viewMode = 'notation') {
+    const isShare = viewMode === 'share';
     const isOnline = state.mode === 'online' || state.mode === 'spectate';
-    $('exportRoomBox').hidden = !isOnline;
+    const titleEl = $('notationDialogTitle');
+    if (titleEl) titleEl.textContent = t(isShare ? 'shareTitle' : 'notationTitle');
+    if ($('exportSectionHeading')) $('exportSectionHeading').hidden = isShare;
+    if ($('shareAppBtn')) $('shareAppBtn').hidden = !isShare;
+    if ($('exportRoomBox')) $('exportRoomBox').hidden = !(isShare && isOnline);
+    if ($('exportShareGroup')) $('exportShareGroup').hidden = !isShare;
+    if ($('switchToNotationBtn')) $('switchToNotationBtn').hidden = !isShare;
+    if ($('exportNotationGroup')) $('exportNotationGroup').hidden = isShare;
+    if ($('importSection')) $('importSection').hidden = isShare;
     $('exportStatus').textContent = '';
     $('importStatus').textContent = '';
-    $('notationDialog').showModal();
+    const dlg = $('notationDialog');
+    if (!dlg.open) dlg.showModal();
+  }
+
+  // Two-step confirmation for destructive quick actions (R099)
+  let confirmState = { key: null, timer: null };
+  function resetConfirmActions() {
+    clearTimeout(confirmState.timer);
+    confirmState.key = null;
+    const rb = $('quickResignBtn');
+    const db = $('quickDrawBtn');
+    if (rb) { rb.classList.remove('is-confirming'); rb.textContent = t('pvpResign'); }
+    if (db) { db.classList.remove('is-confirming'); db.textContent = t('pvpOfferDraw'); }
   }
 
   function downloadPDNFile() {
@@ -10646,8 +10762,57 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     $('help').addEventListener('click', () => $('helpDialog').showModal());
-    $('quickShareBtn').addEventListener('click', () => openNotationDialog());
+    $('quickShareBtn').addEventListener('click', () => openNotationDialog('share'));
     $('menuBtn').addEventListener('click', () => $('gameDialog').showModal());
+    if ($('switchToNotationBtn')) {
+      $('switchToNotationBtn').addEventListener('click', () => openNotationDialog('notation'));
+    }
+
+    if ($('quickDrawBtn')) {
+      $('quickDrawBtn').addEventListener('click', () => {
+        if (state.mode === 'online') {
+          resetConfirmActions();
+          if (state.pvpSession) state.pvpSession.send({ type: 'req_draw' });
+          showToast(t('pvpWaiting'), $('quickDrawBtn'));
+          return;
+        }
+        if (state.mode === 'local') {
+          if (confirmState.key === 'draw') {
+            resetConfirmActions();
+            state.gameResult = { over: true, winner: null, reason: 'agreedDraw' };
+            renderAll();
+          } else {
+            resetConfirmActions();
+            confirmState.key = 'draw';
+            $('quickDrawBtn').classList.add('is-confirming');
+            $('quickDrawBtn').textContent = t('confirmDraw');
+            confirmState.timer = setTimeout(resetConfirmActions, 3200);
+          }
+        }
+      });
+    }
+
+    if ($('quickResignBtn')) {
+      $('quickResignBtn').addEventListener('click', () => {
+        if (confirmState.key === 'resign') {
+          resetConfirmActions();
+          if (state.mode === 'online') {
+            if (state.pvpSession) state.pvpSession.send({ type: 'resign', side: state.pvpMySide });
+            state.gameResult = { over: true, winner: E.opposite(state.pvpMySide), reason: 'resign' };
+          } else if (state.mode === 'local') {
+            const loser = currentBoard().turn;
+            state.gameResult = { over: true, winner: E.opposite(loser), reason: 'resign' };
+          }
+          renderAll();
+        } else {
+          resetConfirmActions();
+          confirmState.key = 'resign';
+          $('quickResignBtn').classList.add('is-confirming');
+          $('quickResignBtn').textContent = t('confirmResign');
+          confirmState.timer = setTimeout(resetConfirmActions, 3200);
+        }
+      });
+    }
 
     $('newGameQuickBtn').addEventListener('click', () => {
       $('optSideBlack').setAttribute('aria-pressed', String(state.humanSide === E.BLACK));
@@ -10687,6 +10852,13 @@ if (typeof module !== 'undefined' && module.exports) {
       $('newGameDialog').close();
       startNewSoloGame(side, 'standard', state.startState);
     });
+    if ($('flipBoardBtn')) {
+      $('flipBoardBtn').addEventListener('click', () => {
+        state.flipped = !state.flipped;
+        $('newGameDialog').close();
+        renderBoard();
+      });
+    }
 
     $('undoBtn').addEventListener('click', handleUndo);
     $('redoBtn').addEventListener('click', handleRedo);
@@ -10862,7 +11034,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
     // Notation / Share buttons
     $('shareAppBtn').addEventListener('click', () => shareAppClean($('shareAppBtn')));
-    $('resultShareBtn').addEventListener('click', () => shareAppClean($('resultShareBtn')));
+    $('resultShareBtn').addEventListener('click', () => shareGameResult($('resultShareBtn')));
     $('showQrBtn').addEventListener('click', () => openQrDialog(buildShareUrl('endgame')));
     $('copyShareUrlBtn').addEventListener('click', () => copyText(buildShareUrl('endgame'), $('copyShareUrlBtn'), t('copyEndgameUrl')));
     $('copyStudyUrlBtn').addEventListener('click', () => copyText(buildShareUrl('study'), $('copyStudyUrlBtn'), t('copyStudyUrl')));
@@ -11038,11 +11210,26 @@ if (typeof module !== 'undefined' && module.exports) {
         }
         return;
       }
-      if (!editing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') {
-        e.preventDefault();
-        const hd = $('helpDialog');
-        if (hd.open) hd.close();
-        else hd.showModal();
+      if (!editing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === '?') {
+          e.preventDefault();
+          const hd = $('helpDialog');
+          if (hd.open) hd.close();
+          else hd.showModal();
+          return;
+        }
+        const openDialog = document.querySelector('dialog[open]');
+        if (!openDialog && state.mode !== 'setup' && state.mode !== 'online') {
+          if (e.key === 'ArrowLeft' && state.viewPly > 0) {
+            e.preventDefault();
+            clearStudyTimer();
+            jumpToPly(state.viewPly - 1);
+          } else if (e.key === 'ArrowRight' && state.viewPly < state.history.length - 1) {
+            e.preventDefault();
+            clearStudyTimer();
+            jumpToPly(state.viewPly + 1);
+          }
+        }
       }
     });
   }

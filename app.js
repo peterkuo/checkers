@@ -158,6 +158,36 @@
     await copyText(shareUrl, anchorEl, t('shareAppBtn'));
   }
 
+  async function shareGameResult(anchorEl) {
+    const gs = currentStatus();
+    const moves = state.moves.length;
+    const replayUrl = moves > 0 ? buildShareUrl('study') : CFG.publicUrl;
+    const shareUrl = replayUrl.length <= 1800 ? replayUrl : CFG.publicUrl;
+    let meta = t('modeLocal');
+    let templateKey = 'shareResultEnd';
+    if (state.mode === 'solo') {
+      meta = t('level' + state.level);
+      if (gs.winner === state.humanSide) templateKey = 'shareResultWin';
+      else if (gs.winner === null) templateKey = 'shareResultDraw';
+    } else if (state.mode === 'online' || state.mode === 'spectate') {
+      meta = t('modeOnline');
+      if (gs.winner === null) templateKey = 'shareResultDraw';
+      else if (state.mode === 'online' && gs.winner === state.pvpMySide) templateKey = 'shareResultWin';
+    } else if (gs.winner === null) {
+      templateKey = 'shareResultDraw';
+    }
+    const text = t(templateKey).replace('{meta}', meta).replace('{moves}', String(moves));
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t('appTitle'), text, url: shareUrl });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(`${text} ${shareUrl}`, anchorEl, t('shareBtnShort'));
+  }
+
   async function copyText(text, anchorEl, fallbackLabel) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -642,6 +672,9 @@
 
     if (isOwnPiece) {
       const hasMoves = legal.some(m => m.from === sq);
+      if (!hasMoves && E.hasAnyCapture(st)) {
+        showToast(t('mustCapture'), $('boardWrap'));
+      }
       state.selectedSq = hasMoves ? (state.selectedSq === sq ? null : sq) : null;
       renderBoard();
     } else {
@@ -805,6 +838,12 @@
     const gs = currentStatus();
     const resultShareBtn = $('resultShareBtn');
     if (resultShareBtn) resultShareBtn.hidden = !gs.over;
+    const canAct2P = !gs.over && ((state.mode === 'online' && state.pvpConnected) || state.mode === 'local');
+    const quickDrawBtn = $('quickDrawBtn');
+    const quickResignBtn = $('quickResignBtn');
+    if (quickDrawBtn) quickDrawBtn.hidden = !canAct2P;
+    if (quickResignBtn) quickResignBtn.hidden = !canAct2P;
+    if (!canAct2P) resetConfirmActions();
     txt.classList.remove('check-alert', 'is-capture');
     if (gs.over) {
       if (gs.reason === 'resign') {
@@ -847,7 +886,7 @@
     $('playBar').hidden = isSetup || isStudy;
     $('setupBar').hidden = !isSetup;
     $('studyBar').hidden = !isStudy;
-    $('moveLog').hidden = isSetup || isStudy;
+    $('moveLog').hidden = isSetup || isStudy || state.moves.length === 0;
     $('levelSelect').hidden = state.mode !== 'solo';
     $('localOrientSelect').hidden = !isLocal;
     $('pvpRulesBtn').hidden = !isOnline;
@@ -869,8 +908,15 @@
     } else if (state.mode === 'online') {
       evalAllowed = BoardPvP.canUseAssist(state.pvpRules, state.pvpMySide);
     }
+    const evalOpen = state.evalActive && evalAllowed;
     $('evalBtn').disabled = !evalAllowed;
-    $('evalBtn').setAttribute('aria-pressed', String(state.evalActive && evalAllowed));
+    $('evalBtn').setAttribute('aria-pressed', String(evalOpen));
+    $('playBar').classList.toggle('eval-open', evalOpen);
+    if ($('evalProfileQuick')) $('evalProfileQuick').hidden = !evalOpen;
+    if ($('evalSlot')) {
+      $('evalSlot').classList.toggle('is-single', !evalOpen);
+      $('evalSlot').classList.toggle('is-pair', evalOpen);
+    }
     $('studyEvalBtn').setAttribute('aria-pressed', String(state.evalActive));
   }
 
@@ -1215,12 +1261,33 @@
     $('qrDialog').showModal();
   }
 
-  function openNotationDialog() {
+  function openNotationDialog(viewMode = 'notation') {
+    const isShare = viewMode === 'share';
     const isOnline = state.mode === 'online' || state.mode === 'spectate';
-    $('exportRoomBox').hidden = !isOnline;
+    const titleEl = $('notationDialogTitle');
+    if (titleEl) titleEl.textContent = t(isShare ? 'shareTitle' : 'notationTitle');
+    if ($('exportSectionHeading')) $('exportSectionHeading').hidden = isShare;
+    if ($('shareAppBtn')) $('shareAppBtn').hidden = !isShare;
+    if ($('exportRoomBox')) $('exportRoomBox').hidden = !(isShare && isOnline);
+    if ($('exportShareGroup')) $('exportShareGroup').hidden = !isShare;
+    if ($('switchToNotationBtn')) $('switchToNotationBtn').hidden = !isShare;
+    if ($('exportNotationGroup')) $('exportNotationGroup').hidden = isShare;
+    if ($('importSection')) $('importSection').hidden = isShare;
     $('exportStatus').textContent = '';
     $('importStatus').textContent = '';
-    $('notationDialog').showModal();
+    const dlg = $('notationDialog');
+    if (!dlg.open) dlg.showModal();
+  }
+
+  // Two-step confirmation for destructive quick actions (R099)
+  let confirmState = { key: null, timer: null };
+  function resetConfirmActions() {
+    clearTimeout(confirmState.timer);
+    confirmState.key = null;
+    const rb = $('quickResignBtn');
+    const db = $('quickDrawBtn');
+    if (rb) { rb.classList.remove('is-confirming'); rb.textContent = t('pvpResign'); }
+    if (db) { db.classList.remove('is-confirming'); db.textContent = t('pvpOfferDraw'); }
   }
 
   function downloadPDNFile() {
@@ -1491,8 +1558,57 @@
     });
 
     $('help').addEventListener('click', () => $('helpDialog').showModal());
-    $('quickShareBtn').addEventListener('click', () => openNotationDialog());
+    $('quickShareBtn').addEventListener('click', () => openNotationDialog('share'));
     $('menuBtn').addEventListener('click', () => $('gameDialog').showModal());
+    if ($('switchToNotationBtn')) {
+      $('switchToNotationBtn').addEventListener('click', () => openNotationDialog('notation'));
+    }
+
+    if ($('quickDrawBtn')) {
+      $('quickDrawBtn').addEventListener('click', () => {
+        if (state.mode === 'online') {
+          resetConfirmActions();
+          if (state.pvpSession) state.pvpSession.send({ type: 'req_draw' });
+          showToast(t('pvpWaiting'), $('quickDrawBtn'));
+          return;
+        }
+        if (state.mode === 'local') {
+          if (confirmState.key === 'draw') {
+            resetConfirmActions();
+            state.gameResult = { over: true, winner: null, reason: 'agreedDraw' };
+            renderAll();
+          } else {
+            resetConfirmActions();
+            confirmState.key = 'draw';
+            $('quickDrawBtn').classList.add('is-confirming');
+            $('quickDrawBtn').textContent = t('confirmDraw');
+            confirmState.timer = setTimeout(resetConfirmActions, 3200);
+          }
+        }
+      });
+    }
+
+    if ($('quickResignBtn')) {
+      $('quickResignBtn').addEventListener('click', () => {
+        if (confirmState.key === 'resign') {
+          resetConfirmActions();
+          if (state.mode === 'online') {
+            if (state.pvpSession) state.pvpSession.send({ type: 'resign', side: state.pvpMySide });
+            state.gameResult = { over: true, winner: E.opposite(state.pvpMySide), reason: 'resign' };
+          } else if (state.mode === 'local') {
+            const loser = currentBoard().turn;
+            state.gameResult = { over: true, winner: E.opposite(loser), reason: 'resign' };
+          }
+          renderAll();
+        } else {
+          resetConfirmActions();
+          confirmState.key = 'resign';
+          $('quickResignBtn').classList.add('is-confirming');
+          $('quickResignBtn').textContent = t('confirmResign');
+          confirmState.timer = setTimeout(resetConfirmActions, 3200);
+        }
+      });
+    }
 
     $('newGameQuickBtn').addEventListener('click', () => {
       $('optSideBlack').setAttribute('aria-pressed', String(state.humanSide === E.BLACK));
@@ -1532,6 +1648,13 @@
       $('newGameDialog').close();
       startNewSoloGame(side, 'standard', state.startState);
     });
+    if ($('flipBoardBtn')) {
+      $('flipBoardBtn').addEventListener('click', () => {
+        state.flipped = !state.flipped;
+        $('newGameDialog').close();
+        renderBoard();
+      });
+    }
 
     $('undoBtn').addEventListener('click', handleUndo);
     $('redoBtn').addEventListener('click', handleRedo);
@@ -1707,7 +1830,7 @@
 
     // Notation / Share buttons
     $('shareAppBtn').addEventListener('click', () => shareAppClean($('shareAppBtn')));
-    $('resultShareBtn').addEventListener('click', () => shareAppClean($('resultShareBtn')));
+    $('resultShareBtn').addEventListener('click', () => shareGameResult($('resultShareBtn')));
     $('showQrBtn').addEventListener('click', () => openQrDialog(buildShareUrl('endgame')));
     $('copyShareUrlBtn').addEventListener('click', () => copyText(buildShareUrl('endgame'), $('copyShareUrlBtn'), t('copyEndgameUrl')));
     $('copyStudyUrlBtn').addEventListener('click', () => copyText(buildShareUrl('study'), $('copyStudyUrlBtn'), t('copyStudyUrl')));
@@ -1883,11 +2006,26 @@
         }
         return;
       }
-      if (!editing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') {
-        e.preventDefault();
-        const hd = $('helpDialog');
-        if (hd.open) hd.close();
-        else hd.showModal();
+      if (!editing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === '?') {
+          e.preventDefault();
+          const hd = $('helpDialog');
+          if (hd.open) hd.close();
+          else hd.showModal();
+          return;
+        }
+        const openDialog = document.querySelector('dialog[open]');
+        if (!openDialog && state.mode !== 'setup' && state.mode !== 'online') {
+          if (e.key === 'ArrowLeft' && state.viewPly > 0) {
+            e.preventDefault();
+            clearStudyTimer();
+            jumpToPly(state.viewPly - 1);
+          } else if (e.key === 'ArrowRight' && state.viewPly < state.history.length - 1) {
+            e.preventDefault();
+            clearStudyTimer();
+            jumpToPly(state.viewPly + 1);
+          }
+        }
       }
     });
   }

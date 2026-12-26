@@ -223,7 +223,7 @@ button:disabled {
 
 .mini-pill {
   min-width: 0;
-  min-height: 24px;
+  min-height: 28px;
   padding: 2px 9px;
   font-size: 0.76rem;
   font-weight: 600;
@@ -231,6 +231,16 @@ button:disabled {
   background: var(--accent);
   color: var(--accent-ink);
   white-space: nowrap;
+}
+
+.mini-pill.danger-pill {
+  background: var(--red);
+  color: #fff;
+}
+
+.mini-pill.is-confirming {
+  background: #8f1d19;
+  box-shadow: 0 0 0 2px rgba(181, 43, 39, 0.28);
 }
 
 .board-stage {
@@ -267,7 +277,7 @@ button:disabled {
 
 .action-bar {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 0 2px;
   min-width: 0;
@@ -508,44 +518,6 @@ button:disabled {
   white-space: nowrap;
 }
 
-.piece-tray {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-
-.tray-piece {
-  position: relative;
-  min-width: 0;
-  min-height: 44px;
-  padding: 2px;
-  border-radius: 10px;
-  background: #f5efe0;
-  border: 1.5px solid #d7c7a6;
-  font-weight: 700;
-  font-size: 1.05rem;
-  flex-direction: column;
-}
-
-.tray-piece.red { color: var(--red); }
-.tray-piece.black { color: var(--black-piece); }
-
-.tray-piece.selected {
-  border-color: var(--accent);
-  background: #e4efe8;
-  box-shadow: 0 0 0 2px rgba(61, 90, 76, 0.2);
-}
-
-.tray-count {
-  position: absolute;
-  top: 2px;
-  right: 4px;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
 .setup-actions {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -680,43 +652,43 @@ p { margin: 0.35rem 0; }
   display: none;
   min-width: 0;
   width: 100%;
-  min-height: 34px;
-  padding: 2px 6px;
+  min-height: var(--tap-min);
+  padding: 4px 8px;
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-align: center;
 }
 
-.eval-mini-sel.is-red {
-  color: var(--red);
-  border-color: rgba(181, 43, 39, 0.36);
+.opening-hint {
+  margin: -2px 0 2px;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
-.eval-mini-sel.is-black {
-  color: var(--black-piece);
-  border-color: rgba(34, 37, 40, 0.3);
+.text-link-btn {
+  width: 100%;
+  min-height: var(--tap-min);
+  margin-top: 8px;
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 @media (max-width: 719px), (orientation: portrait) {
-  .action-bar.eval-open .eval-mini-sel:not([hidden]) {
+  #swapBtn {
+    display: none;
+  }
+
+  .action-bar.eval-open #evalProfileQuick:not([hidden]) {
     display: block;
     order: 10;
-  }
-
-  .action-bar.eval-open .eval-slot.is-pair #evalSelfSelect {
     grid-column: 1 / -1;
-  }
-
-  .action-bar.eval-open .eval-slot.is-triple #evalSelfSelect {
-    grid-column: 1 / span 3;
-  }
-
-  .action-bar.eval-open .eval-slot.is-triple #evalOpponentSelect {
-    grid-column: 4 / span 3;
   }
 }
 
@@ -734,20 +706,6 @@ p { margin: 0.35rem 0; }
 
 .move-log[hidden] {
   display: none;
-}
-
-.move-log-empty {
-  font-size: 0.78rem;
-  color: var(--muted);
-  padding: 2px 4px;
-}
-
-.move-chip.is-red {
-  color: var(--red);
-}
-
-.move-chip.is-black {
-  color: var(--black-piece);
 }
 
 .move-chip.is-future {
@@ -771,34 +729,6 @@ p { margin: 0.35rem 0; }
 .move-chip.active .cap-tag {
   background: rgba(255, 255, 255, 0.24);
   color: #fff;
-}
-
-/* Hold-to-confirm button */
-.hold-confirm-btn {
-  position: relative;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
-}
-
-.hold-fill {
-  position: absolute;
-  inset: 0;
-  width: 0%;
-  background: #b52b27;
-  transition: width 0.12s ease-out;
-  pointer-events: none;
-}
-
-.hold-confirm-btn.is-holding .hold-fill {
-  width: 100%;
-  transition: width 0.65s linear;
-}
-
-.hold-label {
-  position: relative;
-  z-index: 1;
 }
 
 /* Top-layer toast confirmation (anchored near the clicked button, floats above modals) */
@@ -883,16 +813,6 @@ p { margin: 0.35rem 0; }
   border-color: var(--accent);
   font-weight: 600;
 }
-
-.confirm-box {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #fdf3f2;
-  border: 1px solid #ebd0cd;
-}
-
-.confirm-box[hidden] { display: none; }
 
 .confirm-actions {
   display: flex;
@@ -1091,18 +1011,6 @@ p { margin: 0.35rem 0; }
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.photo-tip {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 10px;
-  margin: 8px 0;
-}
-
-.photo-tip .muted {
-  margin: 0 0 6px;
 }
 
 .btn-row {
@@ -1351,7 +1259,7 @@ pre {
   }
   .eval-slot {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1fr;
     gap: 0;
     align-items: stretch;
     border-radius: 12px;
@@ -1360,10 +1268,7 @@ pre {
     overflow: hidden;
   }
   .eval-slot.is-pair {
-    grid-template-columns: 1fr 1.25fr;
-  }
-  .eval-slot.is-triple {
-    grid-template-columns: auto 1fr 1fr;
+    grid-template-columns: 1.35fr 1fr;
   }
   .eval-slot.is-single {
     grid-template-columns: 1fr;
@@ -1375,7 +1280,7 @@ pre {
     border: 0;
     border-radius: 0;
   }
-  .action-bar .eval-slot .eval-mini-sel:not([hidden]) {
+  .action-bar.eval-open .eval-slot .eval-mini-sel:not([hidden]) {
     display: block;
     min-height: 44px;
     border: 0;
@@ -1426,9 +1331,6 @@ pre {
   .study-controls button {
     min-height: 42px;
   }
-  .piece-tray {
-    grid-template-columns: repeat(4, 1fr);
-  }
   .setup-actions {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1475,16 +1377,6 @@ pre {
   display: flex;
   gap: 6px;
   flex-shrink: 0;
-}
-.pvp-opp-assist {
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: #f5ebd6;
-  border: 1px solid #dfc99a;
-  color: #6d4c17;
-  font-size: 0.78rem;
-  text-align: center;
-  margin-bottom: 4px;
 }
 .pvp-tabs {
   display: grid;
