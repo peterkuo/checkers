@@ -63,22 +63,22 @@ main {
   width: 100%;
   height: 100%;
   min-height: 0;
-  max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 136px) * 1.0 + 4px));
+  max-width: 100%;
   min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   gap: 4px;
-  align-content: stretch;
 }
 
 .topbar {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
   padding: 0 4px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  max-height: 52px;
 }
 
 .topbar button, .topbar select {
@@ -258,6 +258,7 @@ button:disabled {
 }
 
 .board-stage {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -268,6 +269,7 @@ button:disabled {
 }
 
 .board-wrap {
+  position: relative;
   width: 100%;
   height: auto;
   max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 198px));
@@ -279,8 +281,76 @@ button:disabled {
   padding: 0;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: manipulation;
+  touch-action: none;
 }
+
+.eval-bar {
+  position: absolute;
+  left: -14px;
+  top: 4px;
+  bottom: 4px;
+  width: 10px;
+  border-radius: 999px;
+  background: #2f2c27;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 2;
+}
+.eval-bar-fill {
+  width: 100%;
+  height: 50%;
+  background: #f5f1e6;
+  transition: height 0.22s ease, width 0.22s ease;
+}
+
+.review-strip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+}
+.review-strip-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.review-progress { color: var(--muted); font-size: 0.76rem; margin-inline-end: auto; }
+.review-results { display: flex; flex-direction: column; gap: 5px; }
+.review-chart { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.review-list { display: flex; flex-direction: column; gap: 4px; }
+.review-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); background: var(--bg);
+  border-radius: 8px; font-size: 0.78rem;
+}
+.review-drop { color: var(--red); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.pref-row-stack { flex-direction: column; align-items: flex-start; gap: 6px; }
+.bg-theme-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bg-swatches { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.bg-swatch {
+  width: 30px; height: 30px; min-width: 30px; min-height: 30px;
+  padding: 0; border-radius: 50%; border: 2px solid var(--line);
+}
+.bg-swatch[aria-checked="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bg-custom-wrap { display: inline-flex; align-items: center; cursor: pointer; }
+#bgColorPicker {
+  width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+  padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer;
+}
+body[data-bg-dark="1"] #boardSvg { filter: brightness(0.93); }
+body[data-bg-dark="1"] dialog,
+body[data-bg-dark="1"] .error-escape { background: var(--surface); color: var(--ink); border-color: var(--line); }
+body[data-bg-dark="1"] select,
+body[data-bg-dark="1"] input[type="text"],
+body[data-bg-dark="1"] input[type="search"],
+body[data-bg-dark="1"] textarea { background: var(--bg); color: var(--ink); border-color: var(--line); }
+body[data-bg-dark="1"] .ck-tray-btn[aria-pressed="true"] { background: var(--btn-active); }
 
 #boardSvg {
   display: block;
@@ -600,6 +670,7 @@ p { margin: 0.35rem 0; }
 
 .menu-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -622,6 +693,7 @@ p { margin: 0.35rem 0; }
 .newgame-opts,
 .menu-eval-box {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 10px 12px;
   border-radius: 12px;
@@ -695,6 +767,35 @@ p { margin: 0.35rem 0; }
 }
 
 @media (max-width: 719px), (orientation: portrait) {
+  :root { --top-gap: 6px; }
+  .title-group { flex-wrap: nowrap; overflow: hidden; gap: 4px; }
+  .title-group strong { font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mode-badge, .version-line { display: none; }
+  .top-controls { flex-wrap: nowrap; flex-shrink: 0; gap: 4px; }
+  #levelSelect { min-width: 0; max-width: 120px; padding: 4px 6px; font-size: 0.82rem; }
+  .status-bar { flex: 0 0 auto; min-height: 28px; padding: 2px 4px; }
+  .board-wrap { max-width: min(100%, 48dvh); }
+  .eval-bar {
+    left: 2px; right: 2px; top: 0; bottom: auto;
+    width: auto; height: 4px; flex-direction: row; justify-content: flex-start;
+  }
+  .eval-bar-fill { height: 100%; width: 50%; }
+  .move-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; flex-wrap: wrap; align-content: flex-start; }
+  .action-bar {
+    flex: 0 0 auto;
+    margin-top: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .action-bar button {
+    height: 48px;
+    min-height: 48px;
+  }
+  .setup-bar, .study-bar {
+    flex: 0 0 auto;
+    margin-top: auto;
+    max-height: 42dvh;
+    overflow-y: auto;
+  }
   #swapBtn {
     display: none;
   }
@@ -1167,6 +1268,7 @@ pre {
     align-items: center;
   }
   main {
+    display: grid;
     width: 100%;
     height: 100%;
     max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom)) + 19rem));
@@ -1174,6 +1276,12 @@ pre {
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 18px;
     row-gap: 6px;
+  }
+  .review-strip {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    z-index: 3;
   }
   .board-stage {
     grid-column: 1;
@@ -1596,7 +1704,6 @@ pre {
           <option value="flip" data-text="pvpOrientFlip">Auto-flip (phone)</option>
         </select>
         <button id="pvpRulesBtn" type="button" class="mini-pill" hidden data-text="pvpRulesBtn">Rules</button>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -1622,6 +1729,18 @@ pre {
       </div>
     </div>
 
+    <div id="reviewStrip" class="review-strip" hidden>
+      <div class="review-strip-head">
+        <button id="reviewMistakesBtn" type="button" class="mini-pill" data-text="reviewMistakesBtn">Review top 3 mistakes</button>
+        <span id="reviewProgress" class="review-progress" hidden></span>
+        <button id="reviewCloseBtn" type="button" class="mini-pill" hidden data-text="close">Close</button>
+      </div>
+      <div id="reviewResults" class="review-results" hidden>
+        <svg id="reviewChart" class="review-chart" viewBox="0 0 280 44" aria-hidden="true"></svg>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </div>
+
     <div id="moveLog" class="move-log" aria-label="Move history"></div>
 
     <div id="copyFallbackRow" class="copy-fallback" hidden>
@@ -1632,6 +1751,9 @@ pre {
 
     <section class="board-stage" aria-label="Checkers Board">
       <div id="boardWrap" class="board-wrap">
+        <div id="evalBar" class="eval-bar" hidden aria-hidden="true">
+          <div id="evalBarFill" class="eval-bar-fill"></div>
+        </div>
         <svg id="boardSvg" viewBox="0 0 480 480" role="application" aria-label="Checkers board"></svg>
       </div>
     </section>
@@ -1754,10 +1876,15 @@ pre {
       <p id="helpPlay" data-text="helpPlay"></p>
       <p id="helpTools" data-text="helpTools"></p>
       <p id="helpLevels" data-text="helpLevels"></p>
+      <p data-text="evalBarHelpText"></p>
     </section>
 
     <section class="help-group prefs-box">
       <h3 data-text="prefsTitle">Preferences</h3>
+      <div class="pref-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
       <label class="toggle-row">
         <span data-text="soundLabel">Piece sound</span>
         <input id="soundToggle" type="checkbox" checked>
@@ -1773,6 +1900,22 @@ pre {
           <option value="wood" data-text="themeWood">Classic Wood</option>
           <option value="contrast" data-text="themeContrast">High Contrast</option>
         </select>
+      </div>
+      <div class="pref-row pref-row-stack">
+        <span data-text="bgThemeLabel">Page background</span>
+        <div class="bg-theme-controls">
+          <div id="bgThemeSwatches" class="bg-swatches" role="radiogroup" aria-label="Page background">
+            <button type="button" class="bg-swatch" data-bg-theme="warm" style="background:#f4f1e8" title="Warm ivory" aria-label="Warm ivory" aria-checked="true" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="parchment" style="background:#dfd9cb" title="Parchment" aria-label="Parchment" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="sage" style="background:#d3dfd4" title="Sage green" aria-label="Sage green" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="slate" style="background:#d4dce3" title="Cool slate" aria-label="Cool slate" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="walnut" style="background:#231f1b" title="Study walnut" aria-label="Study walnut" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="charcoal" style="background:#161918" title="Midnight charcoal" aria-label="Midnight charcoal" aria-checked="false" role="radio"></button>
+          </div>
+          <label class="bg-custom-wrap" title="Custom color">
+            <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom color">
+          </label>
+        </div>
       </div>
       <div class="pref-row">
         <span data-text="evalStrengthLabel">Evaluation speed</span>
@@ -2137,7 +2280,7 @@ SOFTWARE.</pre></details>
   </div>
 
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -2352,7 +2495,25 @@ const messages = {
     "confirmDraw": "Confirm draw?",
     "shareResultWin": "I won in Checkers ({meta}) in {moves} moves! Replay:",
     "shareResultDraw": "I drew in Checkers ({meta}) in {moves} moves! Replay:",
-    "shareResultEnd": "Check out this {moves}-move Checkers game ({meta})! Replay:"
+    "shareResultEnd": "Check out this {moves}-move Checkers game ({meta})! Replay:",
+    "evalBarHelpText": "The slim evaluation bar compares current position advantage. Against Lv.1–5 it reflects expected win rate vs. that level; in Lv.6, local 2P, study, or review it shows objective engine evaluation.",
+    "bgThemeLabel": "Page background",
+    "bgThemeWarm": "Warm ivory",
+    "bgThemeParchment": "Parchment",
+    "bgThemeSage": "Sage green",
+    "bgThemeSlate": "Cool slate",
+    "bgThemeWalnut": "Study walnut",
+    "bgThemeCharcoal": "Midnight charcoal",
+    "bgThemeCustom": "Custom color",
+    "reviewMistakesBtn": "Review top 3 mistakes",
+    "reviewNoMistakes": "No major mistakes found (all drops ≤ 2%).",
+    "reviewDropLabel": "Win rate drop -{drop}%",
+    "cat_mistakes": "Mistakes",
+    "mistakesEmpty": "No saved mistakes yet. Missed study guesses and post-game blunders appear here.",
+    "studyGuessGood": "Great alternative! (Book move: {move})",
+    "shareChallengeLabel": "Share as challenge (hide solution)",
+    "resignConfirm": "Tap again to resign",
+    "newGameConfirm": "Tap again to start a new game"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2563,7 +2724,25 @@ const messages = {
     "confirmDraw": "確定判和？",
     "shareResultWin": "我在西洋跳棋（{meta}）{moves} 步獲勝！來重播這局：",
     "shareResultDraw": "我在西洋跳棋（{meta}）走了 {moves} 步達成和局！重播：",
-    "shareResultEnd": "來看看這場 {moves} 步的西洋跳棋對局（{meta}）！重播："
+    "shareResultEnd": "來看看這場 {moves} 步的西洋跳棋對局（{meta}）！重播：",
+    "evalBarHelpText": "細長勝率條顯示目前盤面優勢。單人對 Lv.1–5 時依對手實力換算預期勝率；對 Lv.6、雙人、打譜與覆盤顯示引擎客觀評估。",
+    "bgThemeLabel": "背景與功能區配色",
+    "bgThemeWarm": "暖米白",
+    "bgThemeParchment": "護眼羊皮紙",
+    "bgThemeSage": "護眼豆沙綠",
+    "bgThemeSlate": "霧藍冷灰",
+    "bgThemeWalnut": "書房深茶木",
+    "bgThemeCharcoal": "深夜炭墨",
+    "bgThemeCustom": "自訂顏色",
+    "reviewMistakesBtn": "覆盤找 3 大失誤",
+    "reviewNoMistakes": "未發現明顯失誤（單步跌幅均 ≤ 2%）。",
+    "reviewDropLabel": "勝率下跌 -{drop}%",
+    "cat_mistakes": "錯題本",
+    "mistakesEmpty": "尚無錯題紀錄。猜招答錯與賽後覆盤的失誤會自動收錄於此。",
+    "studyGuessGood": "好手同認！（原譜：{move}）",
+    "shareChallengeLabel": "分享挑戰題（隱藏解答）",
+    "resignConfirm": "再點一次確認認輸",
+    "newGameConfirm": "再點一次開始新局"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2774,7 +2953,25 @@ const messages = {
     "confirmDraw": "确定判和？",
     "shareResultWin": "我在西洋跳棋（{meta}）{moves} 步获胜！来重播这局：",
     "shareResultDraw": "我在西洋跳棋（{meta}）走了 {moves} 步达成和棋！重播：",
-    "shareResultEnd": "来看看这场 {moves} 步的西洋跳棋对局（{meta}）！重播："
+    "shareResultEnd": "来看看这场 {moves} 步的西洋跳棋对局（{meta}）！重播：",
+    "evalBarHelpText": "细长胜率条显示当前盘面优势。单人对 Lv.1–5 时按对手实力换算预期胜率；对 Lv.6、双人、打谱与复盘显示引擎客观评估。",
+    "bgThemeLabel": "背景与功能区配色",
+    "bgThemeWarm": "暖米白",
+    "bgThemeParchment": "护眼羊皮纸",
+    "bgThemeSage": "护眼豆沙绿",
+    "bgThemeSlate": "雾蓝冷灰",
+    "bgThemeWalnut": "书房深茶木",
+    "bgThemeCharcoal": "深夜炭墨",
+    "bgThemeCustom": "自定义颜色",
+    "reviewMistakesBtn": "复盘找 3 大失误",
+    "reviewNoMistakes": "未发现明显失误（单步跌幅均 ≤ 2%）。",
+    "reviewDropLabel": "胜率下跌 -{drop}%",
+    "cat_mistakes": "错题本",
+    "mistakesEmpty": "尚无错题记录。猜招答错与赛后复盘的失误会自动收录于此。",
+    "studyGuessGood": "好手同认！（原谱：{move}）",
+    "shareChallengeLabel": "分享挑战题（隐藏解答）",
+    "resignConfirm": "再点一次确认认输",
+    "newGameConfirm": "再点一次开始新局"
   },
   "ja": {
     "name": "日本語",
@@ -2985,7 +3182,25 @@ const messages = {
     "confirmDraw": "引き分け確定？",
     "shareResultWin": "チェッカー（{meta}）で{moves}手勝利！棋譜を見る：",
     "shareResultDraw": "チェッカー（{meta}）で{moves}手引き分け！棋譜を見る：",
-    "shareResultEnd": "{moves}手のチェッカー対局（{meta}）を再生："
+    "shareResultEnd": "{moves}手のチェッカー対局（{meta}）を再生：",
+    "evalBarHelpText": "評価バーは現在の優位度を示します。Lv.1–5戦では相手レベル別の期待勝率、Lv.6・2人・棋譜検討では客観評価を表示します。",
+    "bgThemeLabel": "背景とUI配色",
+    "bgThemeWarm": "アイボリー",
+    "bgThemeParchment": "パーチメント",
+    "bgThemeSage": "セージグリーン",
+    "bgThemeSlate": "スレートブルー",
+    "bgThemeWalnut": "ウォールナット",
+    "bgThemeCharcoal": "チャコール",
+    "bgThemeCustom": "カスタム色",
+    "reviewMistakesBtn": "大きな悪手3つを抽出",
+    "reviewNoMistakes": "大きな悪手はありません（低下 ≤ 2%）。",
+    "reviewDropLabel": "勝率低下 -{drop}%",
+    "cat_mistakes": "ミス集",
+    "mistakesEmpty": "保存されたミスはまだありません。",
+    "studyGuessGood": "好手！（元の手順: {move}）",
+    "shareChallengeLabel": "問題として共有（解答を隠す）",
+    "resignConfirm": "もう一度押して投了",
+    "newGameConfirm": "もう一度押して新規対局"
   },
   "ko": {
     "name": "한국어",
@@ -3196,7 +3411,25 @@ const messages = {
     "confirmDraw": "무승부 확정?",
     "shareResultWin": "체커({meta}) {moves}수 만에 승리! 기보 다시보기:",
     "shareResultDraw": "체커({meta}) {moves}수 무승부! 기보 다시보기:",
-    "shareResultEnd": "{moves}수 체커 대국({meta}) 다시보기:"
+    "shareResultEnd": "{moves}수 체커 대국({meta}) 다시보기:",
+    "evalBarHelpText": "평가 막대는 현재 형세 우위를 보여줍니다. Lv.1–5에서는 상대 수준별 예상 승률, Lv.6·2인·기보 연구에서는 객관적 평가를 표시합니다.",
+    "bgThemeLabel": "배경 및 패널 색상",
+    "bgThemeWarm": "웜 아이보리",
+    "bgThemeParchment": "양피지",
+    "bgThemeSage": "세이지 그린",
+    "bgThemeSlate": "쿨 슬레이트",
+    "bgThemeWalnut": "월넛 다크",
+    "bgThemeCharcoal": "차콜 다크",
+    "bgThemeCustom": "사용자 지정",
+    "reviewMistakesBtn": "주요 실수 3개 복기",
+    "reviewNoMistakes": "큰 실수가 없습니다(하락 ≤ 2%).",
+    "reviewDropLabel": "승률 하락 -{drop}%",
+    "cat_mistakes": "오답노트",
+    "mistakesEmpty": "저장된 실수가 아직 없습니다.",
+    "studyGuessGood": "좋은 수! (원보: {move})",
+    "shareChallengeLabel": "문제 링크 공유 (정답 숨김)",
+    "resignConfirm": "한 번 더 눌러 기권",
+    "newGameConfirm": "한 번 더 눌러 새 게임"
   },
   "es": {
     "name": "Español",
@@ -3407,7 +3640,25 @@ const messages = {
     "confirmDraw": "¿Confirmar tablas?",
     "shareResultWin": "¡Gané en Damas ({meta}) en {moves} jugadas! Repetición:",
     "shareResultDraw": "¡Empaté en Damas ({meta}) en {moves} jugadas! Repetición:",
-    "shareResultEnd": "Mira esta partida de Damas de {moves} jugadas ({meta}):"
+    "shareResultEnd": "Mira esta partida de Damas de {moves} jugadas ({meta}):",
+    "evalBarHelpText": "La barra de evaluación muestra la ventaja actual. Contra Nv.1–5 refleja la tasa esperada; en Nv.6, 2P y estudio muestra la evaluación objetiva.",
+    "bgThemeLabel": "Fondo de página",
+    "bgThemeWarm": "Marfil cálido",
+    "bgThemeParchment": "Pergamino",
+    "bgThemeSage": "Verde salvia",
+    "bgThemeSlate": "Gris pizarra",
+    "bgThemeWalnut": "Nogal oscuro",
+    "bgThemeCharcoal": "Carbón nocturno",
+    "bgThemeCustom": "Color personalizado",
+    "reviewMistakesBtn": "Revisar 3 errores clave",
+    "reviewNoMistakes": "Sin errores graves (caídas ≤ 2%).",
+    "reviewDropLabel": "Caída -{drop}%",
+    "cat_mistakes": "Errores",
+    "mistakesEmpty": "Aún no hay errores guardados.",
+    "studyGuessGood": "¡Buena alternativa! (Libro: {move})",
+    "shareChallengeLabel": "Compartir reto (ocultar solución)",
+    "resignConfirm": "Toca otra vez para rendirte",
+    "newGameConfirm": "Toca otra vez para nueva partida"
   },
   "pt": {
     "name": "Português",
@@ -3618,7 +3869,25 @@ const messages = {
     "confirmDraw": "Confirmar empate?",
     "shareResultWin": "Venci em Damas ({meta}) em {moves} lances! Replay:",
     "shareResultDraw": "Empatei em Damas ({meta}) em {moves} lances! Replay:",
-    "shareResultEnd": "Veja esta partida de Damas de {moves} lances ({meta}):"
+    "shareResultEnd": "Veja esta partida de Damas de {moves} lances ({meta}):",
+    "evalBarHelpText": "A barra de avaliação mostra a vantagem atual. Contra Nv.1–5 reflete a expectativa; em Nv.6, 2J e estudo mostra a avaliação objetiva.",
+    "bgThemeLabel": "Fundo da página",
+    "bgThemeWarm": "Marfim quente",
+    "bgThemeParchment": "Pergaminho",
+    "bgThemeSage": "Verde sálvia",
+    "bgThemeSlate": "Ardósia fria",
+    "bgThemeWalnut": "Nogueira escura",
+    "bgThemeCharcoal": "Carvão noturno",
+    "bgThemeCustom": "Cor personalizada",
+    "reviewMistakesBtn": "Rever 3 maiores erros",
+    "reviewNoMistakes": "Sem erros graves (quedas ≤ 2%).",
+    "reviewDropLabel": "Queda -{drop}%",
+    "cat_mistakes": "Erros",
+    "mistakesEmpty": "Nenhum erro salvo ainda.",
+    "studyGuessGood": "Boa alternativa! (Original: {move})",
+    "shareChallengeLabel": "Compartilhar desafio (ocultar solução)",
+    "resignConfirm": "Toque novamente para desistir",
+    "newGameConfirm": "Toque novamente para novo jogo"
   },
   "fr": {
     "name": "Français",
@@ -3829,7 +4098,25 @@ const messages = {
     "confirmDraw": "Confirmer la nulle ?",
     "shareResultWin": "J’ai gagné aux Dames ({meta}) en {moves} coups ! Revoir :",
     "shareResultDraw": "Match nul aux Dames ({meta}) en {moves} coups ! Revoir :",
-    "shareResultEnd": "Découvrez cette partie de Dames en {moves} coups ({meta}) :"
+    "shareResultEnd": "Découvrez cette partie de Dames en {moves} coups ({meta}) :",
+    "evalBarHelpText": "La barre d’évaluation montre l’avantage actuel. Face aux Nv.1–5 elle reflète le taux attendu ; en Nv.6, 2J et étude elle affiche l’évaluation objective.",
+    "bgThemeLabel": "Arrière-plan",
+    "bgThemeWarm": "Ivoire chaud",
+    "bgThemeParchment": "Parchemin",
+    "bgThemeSage": "Vert sauge",
+    "bgThemeSlate": "Ardoise douce",
+    "bgThemeWalnut": "Noyer sombre",
+    "bgThemeCharcoal": "Charbon nuit",
+    "bgThemeCustom": "Couleur personnalisée",
+    "reviewMistakesBtn": "Analyser 3 erreurs clés",
+    "reviewNoMistakes": "Aucune grosse erreur (baisse ≤ 2%).",
+    "reviewDropLabel": "Baisse -{drop}%",
+    "cat_mistakes": "Erreurs",
+    "mistakesEmpty": "Aucune erreur enregistrée.",
+    "studyGuessGood": "Bonne alternative ! (Coup : {move})",
+    "shareChallengeLabel": "Partager en défi (cacher la solution)",
+    "resignConfirm": "Appuyer encore pour abandonner",
+    "newGameConfirm": "Appuyer encore pour nouvelle partie"
   },
   "de": {
     "name": "Deutsch",
@@ -4040,7 +4327,25 @@ const messages = {
     "confirmDraw": "Remis bestätigen?",
     "shareResultWin": "Ich habe Dame ({meta}) in {moves} Zügen gewonnen! Wiederholung:",
     "shareResultDraw": "Remis in Dame ({meta}) nach {moves} Zügen! Wiederholung:",
-    "shareResultEnd": "Sieh dir diese {moves}-Züge-Damepartie ({meta}) an:"
+    "shareResultEnd": "Sieh dir diese {moves}-Züge-Damepartie ({meta}) an:",
+    "evalBarHelpText": "Die Bewertungsleiste zeigt den aktuellen Vorteil. Gegen Lv.1–5 zeigt sie die erwartete Gewinnchance; in Lv.6, 2P und Studium die objektive Engine-Wertung.",
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgThemeWarm": "Warmes Elfenbein",
+    "bgThemeParchment": "Pergament",
+    "bgThemeSage": "Salbeigrün",
+    "bgThemeSlate": "Schiefergrau",
+    "bgThemeWalnut": "Nussbaum dunkel",
+    "bgThemeCharcoal": "Anthrazit",
+    "bgThemeCustom": "Eigene Farbe",
+    "reviewMistakesBtn": "Top-3-Fehler prüfen",
+    "reviewNoMistakes": "Keine großen Fehler (Rückgang ≤ 2%).",
+    "reviewDropLabel": "Verlust -{drop}%",
+    "cat_mistakes": "Fehler",
+    "mistakesEmpty": "Noch keine gespeicherten Fehler.",
+    "studyGuessGood": "Gute Alternative! (Buchzug: {move})",
+    "shareChallengeLabel": "Als Rätsel teilen (Lösung verbergen)",
+    "resignConfirm": "Nochmal tippen zum Aufgeben",
+    "newGameConfirm": "Nochmal tippen für neues Spiel"
   },
   "it": {
     "name": "Italiano",
@@ -4251,7 +4556,25 @@ const messages = {
     "confirmDraw": "Confermi patta?",
     "shareResultWin": "Ho vinto a Dama ({meta}) in {moves} mosse! Replay:",
     "shareResultDraw": "Patta a Dama ({meta}) in {moves} mosse! Replay:",
-    "shareResultEnd": "Guarda questa partita di Dama da {moves} mosse ({meta}):"
+    "shareResultEnd": "Guarda questa partita di Dama da {moves} mosse ({meta}):",
+    "evalBarHelpText": "La barra di valutazione mostra il vantaggio attuale. Contro Lv.1–5 riflette la probabilità attesa; in Lv.6, 2G e studio mostra la valutazione oggettiva.",
+    "bgThemeLabel": "Sfondo pagina",
+    "bgThemeWarm": "Avorio caldo",
+    "bgThemeParchment": "Pergamena",
+    "bgThemeSage": "Verde salvia",
+    "bgThemeSlate": "Ardesia",
+    "bgThemeWalnut": "Noce scuro",
+    "bgThemeCharcoal": "Carbone",
+    "bgThemeCustom": "Colore personalizzato",
+    "reviewMistakesBtn": "Rivedi 3 errori chiave",
+    "reviewNoMistakes": "Nessun errore grave (cali ≤ 2%).",
+    "reviewDropLabel": "Calo -{drop}%",
+    "cat_mistakes": "Errori",
+    "mistakesEmpty": "Nessun errore salvato.",
+    "studyGuessGood": "Ottima alternativa! (Libro: {move})",
+    "shareChallengeLabel": "Condividi sfida (nascondi soluzione)",
+    "resignConfirm": "Tocca ancora per arrenderti",
+    "newGameConfirm": "Tocca ancora per nuova partita"
   },
   "ru": {
     "name": "Русский",
@@ -4462,7 +4785,25 @@ const messages = {
     "confirmDraw": "Подтвердить ничью?",
     "shareResultWin": "Я победил в Шашки ({meta}) за {moves} ходов! Повтор:",
     "shareResultDraw": "Ничья в Шашках ({meta}) за {moves} ходов! Повтор:",
-    "shareResultEnd": "Посмотрите партию в Шашки на {moves} ходов ({meta}):"
+    "shareResultEnd": "Посмотрите партию в Шашки на {moves} ходов ({meta}):",
+    "evalBarHelpText": "Полоса оценки показывает текущий перевес. Против Ур.1–5 отражает ожидаемый шанс; в Ур.6, 2И и разборе — объективную оценку.",
+    "bgThemeLabel": "Фон страницы",
+    "bgThemeWarm": "Тёплая слоновая кость",
+    "bgThemeParchment": "Пергамент",
+    "bgThemeSage": "Шалфейный",
+    "bgThemeSlate": "Холодный сланец",
+    "bgThemeWalnut": "Тёмный орех",
+    "bgThemeCharcoal": "Ночной уголь",
+    "bgThemeCustom": "Свой цвет",
+    "reviewMistakesBtn": "Разобрать 3 ошибки",
+    "reviewNoMistakes": "Грубых ошибок нет (падение ≤ 2%).",
+    "reviewDropLabel": "Падение -{drop}%",
+    "cat_mistakes": "Ошибки",
+    "mistakesEmpty": "Сохранённых ошибок пока нет.",
+    "studyGuessGood": "Хорошая альтернатива! (В партии: {move})",
+    "shareChallengeLabel": "Поделиться задачей (без ответа)",
+    "resignConfirm": "Нажмите ещё раз, чтобы сдаться",
+    "newGameConfirm": "Нажмите ещё раз для новой партии"
   },
   "tr": {
     "name": "Türkçe",
@@ -4673,7 +5014,25 @@ const messages = {
     "confirmDraw": "Beraberliği onayla?",
     "shareResultWin": "Dama ({meta}) oyununu {moves} hamlede kazandım! Tekrar:",
     "shareResultDraw": "Dama ({meta}) oyununda {moves} hamlede berabere kaldım! Tekrar:",
-    "shareResultEnd": "{moves} hamlelik bu Dama maçına göz at ({meta}):"
+    "shareResultEnd": "{moves} hamlelik bu Dama maçına göz at ({meta}):",
+    "evalBarHelpText": "Değerlendirme çubuğu güncel üstünlüğü gösterir. Sv.1–5’te beklenen kazanma oranını; Sv.6, 2O ve çalışmada nesnel motor değerlendirmesini gösterir.",
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgThemeWarm": "Sıcak fildişi",
+    "bgThemeParchment": "Parşömen",
+    "bgThemeSage": "Adaçayı yeşili",
+    "bgThemeSlate": "Soğuk arduvaz",
+    "bgThemeWalnut": "Koyu ceviz",
+    "bgThemeCharcoal": "Gece kömürü",
+    "bgThemeCustom": "Özel renk",
+    "reviewMistakesBtn": "İlk 3 hatayı incele",
+    "reviewNoMistakes": "Büyük hata yok (düşüş ≤ %2).",
+    "reviewDropLabel": "Düşüş -%{drop}",
+    "cat_mistakes": "Hatalar",
+    "mistakesEmpty": "Henüz kayıtlı hata yok.",
+    "studyGuessGood": "İyi alternatif! (Kitap: {move})",
+    "shareChallengeLabel": "Meydan okuma paylaş (çözümü gizle)",
+    "resignConfirm": "Çekilmek için tekrar dokun",
+    "newGameConfirm": "Yeni oyun için tekrar dokun"
   },
   "ar": {
     "name": "العربية",
@@ -4884,7 +5243,25 @@ const messages = {
     "confirmDraw": "تأكيد التعادل؟",
     "shareResultWin": "فزت في الداما ({meta}) خلال {moves} نقلة! أعد المشاهدة:",
     "shareResultDraw": "تعادلت في الداما ({meta}) خلال {moves} نقلة! أعد المشاهدة:",
-    "shareResultEnd": "شاهد مباراة الداما هذه من {moves} نقلة ({meta}):"
+    "shareResultEnd": "شاهد مباراة الداما هذه من {moves} نقلة ({meta}):",
+    "evalBarHelpText": "يوضح شريط التقييم أفضلية الموقف الحالي. ضد المستويات 1–5 يعكس نسبة الفوز المتوقعة؛ وفي المستوى 6 واللعب الثنائي والدراسة يعرض التقييم الموضوعي.",
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgThemeWarm": "عاجي دافئ",
+    "bgThemeParchment": "رق قديم",
+    "bgThemeSage": "أخضر مريمي",
+    "bgThemeSlate": "رمادي أردوازي",
+    "bgThemeWalnut": "جوز داكن",
+    "bgThemeCharcoal": "فحمي ليلي",
+    "bgThemeCustom": "لون مخصص",
+    "reviewMistakesBtn": "مراجعة أكبر 3 أخطاء",
+    "reviewNoMistakes": "لا توجد أخطاء كبيرة (الهبوط ≤ 2%).",
+    "reviewDropLabel": "انخفاض -{drop}%",
+    "cat_mistakes": "الأخطاء",
+    "mistakesEmpty": "لا توجد أخطاء محفوظة بعد.",
+    "studyGuessGood": "بديل ممتاز! (النقلة الأصلية: {move})",
+    "shareChallengeLabel": "مشاركة كتحدٍ (إخفاء الحل)",
+    "resignConfirm": "اضغط مرة أخرى للاستسلام",
+    "newGameConfirm": "اضغط مرة أخرى لبدء لعبة جديدة"
   },
   "hi": {
     "name": "हिन्दी",
@@ -5095,7 +5472,25 @@ const messages = {
     "confirmDraw": "ड्रॉ पक्का करें?",
     "shareResultWin": "मैंने चेकर्स ({meta}) {moves} चालों में जीता! रीप्ले देखें:",
     "shareResultDraw": "चेकर्स ({meta}) {moves} चालों में ड्रॉ रहा! रीप्ले देखें:",
-    "shareResultEnd": "{moves} चालों का यह चेकर्स मैच ({meta}) देखें:"
+    "shareResultEnd": "{moves} चालों का यह चेकर्स मैच ({meta}) देखें:",
+    "evalBarHelpText": "मूल्यांकन पट्टी वर्तमान बढ़त दिखाती है। स्तर 1–5 के विरुद्ध अपेक्षित जीत दर और स्तर 6, 2P व अध्ययन में निष्पक्ष मूल्यांकन दिखता है।",
+    "bgThemeLabel": "पृष्ठभूमि रंग",
+    "bgThemeWarm": "गर्म हाथीदांत",
+    "bgThemeParchment": "पार्चमेंट",
+    "bgThemeSage": "सेज हरा",
+    "bgThemeSlate": "स्लेट नीला",
+    "bgThemeWalnut": "गहरा अखरोट",
+    "bgThemeCharcoal": "चारकोल डार्क",
+    "bgThemeCustom": "कस्टम रंग",
+    "reviewMistakesBtn": "शीर्ष 3 गलतियाँ देखें",
+    "reviewNoMistakes": "कोई बड़ी गलती नहीं मिली (गिरावट ≤ 2%)।",
+    "reviewDropLabel": "गिरावट -{drop}%",
+    "cat_mistakes": "गलतियाँ",
+    "mistakesEmpty": "अभी कोई सहेजी गई गलती नहीं है।",
+    "studyGuessGood": "बढ़िया विकल्प! (मूल चाल: {move})",
+    "shareChallengeLabel": "चुनौती के रूप में साझा करें (हल छिपाएँ)",
+    "resignConfirm": "हार मानने के लिए फिर टैप करें",
+    "newGameConfirm": "नई बाज़ी के लिए फिर टैप करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -5306,7 +5701,25 @@ const messages = {
     "confirmDraw": "ড্র নিশ্চিত?",
     "shareResultWin": "আমি চেকার্সে ({meta}) {moves} চালে জিতেছি! রিপ্লে দেখুন:",
     "shareResultDraw": "চেকার্সে ({meta}) {moves} চালে ড্র হয়েছে! রিপ্লে দেখুন:",
-    "shareResultEnd": "{moves} চালের এই চেকার্স ম্যাচটি ({meta}) দেখুন:"
+    "shareResultEnd": "{moves} চালের এই চেকার্স ম্যাচটি ({meta}) দেখুন:",
+    "evalBarHelpText": "মূল্যায়ন বার বর্তমান সুবিধা দেখায়। Lv.1–5 এর বিপক্ষে প্রত্যাশিত জয়ের হার এবং Lv.6, 2P ও অধ্যয়নে নিরপেক্ষ মূল্যায়ন দেখায়।",
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgThemeWarm": "উষ্ণ আইভরি",
+    "bgThemeParchment": "পার্চমেন্ট",
+    "bgThemeSage": "সেজ সবুজ",
+    "bgThemeSlate": "স্লেট নীল",
+    "bgThemeWalnut": "গাঢ় আখরোট",
+    "bgThemeCharcoal": "চারকোল ডার্ক",
+    "bgThemeCustom": "নিজস্ব রঙ",
+    "reviewMistakesBtn": "শীর্ষ ৩টি ভুল দেখুন",
+    "reviewNoMistakes": "বড় কোনো ভুল পাওয়া যায়নি (পতন ≤ ২%)।",
+    "reviewDropLabel": "পতন -{drop}%",
+    "cat_mistakes": "ভুলসমূহ",
+    "mistakesEmpty": "এখনও কোনো ভুল সংরক্ষিত নেই।",
+    "studyGuessGood": "দারুণ বিকল্প! (মূল চাল: {move})",
+    "shareChallengeLabel": "চ্যালেঞ্জ হিসেবে শেয়ার করুন (সমাধান লুকান)",
+    "resignConfirm": "পরাজয় মানতে আবার ট্যাপ করুন",
+    "newGameConfirm": "নতুন খেলা শুরু করতে আবার ট্যাপ করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -5517,7 +5930,25 @@ const messages = {
     "confirmDraw": "Yakin seri?",
     "shareResultWin": "Saya menang Checkers ({meta}) dalam {moves} langkah! Tayang ulang:",
     "shareResultDraw": "Seri di Checkers ({meta}) dalam {moves} langkah! Tayang ulang:",
-    "shareResultEnd": "Lihat permainan Checkers {moves} langkah ini ({meta}):"
+    "shareResultEnd": "Lihat permainan Checkers {moves} langkah ini ({meta}):",
+    "evalBarHelpText": "Bilah evaluasi menunjukkan keunggulan posisi saat ini. Melawan Lv.1–5 menampilkan peluang menang sesuai level; di Lv.6, 2P & studi menampilkan evaluasi objektif.",
+    "bgThemeLabel": "Latar halaman",
+    "bgThemeWarm": "Gading hangat",
+    "bgThemeParchment": "Perkamen",
+    "bgThemeSage": "Hijau sage",
+    "bgThemeSlate": "Biru batu",
+    "bgThemeWalnut": "Kenari gelap",
+    "bgThemeCharcoal": "Arang malam",
+    "bgThemeCustom": "Warna khusus",
+    "reviewMistakesBtn": "Tinjau 3 kesalahan utama",
+    "reviewNoMistakes": "Tidak ada kesalahan besar (turun ≤ 2%).",
+    "reviewDropLabel": "Turun -{drop}%",
+    "cat_mistakes": "Kesalahan",
+    "mistakesEmpty": "Belum ada catatan kesalahan.",
+    "studyGuessGood": "Alternatif bagus! (Asli: {move})",
+    "shareChallengeLabel": "Bagikan tantangan (sembunyikan solusi)",
+    "resignConfirm": "Ketuk lagi untuk menyerah",
+    "newGameConfirm": "Ketuk lagi untuk mulai baru"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -5728,7 +6159,25 @@ const messages = {
     "confirmDraw": "Xác nhận hòa?",
     "shareResultWin": "Tôi đã thắng Cờ đam ({meta}) sau {moves} nước! Xem lại:",
     "shareResultDraw": "Hòa Cờ đam ({meta}) sau {moves} nước! Xem lại:",
-    "shareResultEnd": "Xem ván Cờ đam {moves} nước này ({meta}):"
+    "shareResultEnd": "Xem ván Cờ đam {moves} nước này ({meta}):",
+    "evalBarHelpText": "Thanh đánh giá thể hiện ưu thế hiện tại. Trước Lv.1–5 hiển thị tỉ lệ thắng kỳ vọng; ở Lv.6, 2 người & học cờ hiển thị đánh giá khách quan.",
+    "bgThemeLabel": "Màu nền trang",
+    "bgThemeWarm": "Trắng ngà ấm",
+    "bgThemeParchment": "Giấy da",
+    "bgThemeSage": "Xanh xám dịu",
+    "bgThemeSlate": "Xanh đá lạnh",
+    "bgThemeWalnut": "Gỗ óc chó tối",
+    "bgThemeCharcoal": "Than đêm",
+    "bgThemeCustom": "Màu tùy chỉnh",
+    "reviewMistakesBtn": "Xem 3 sai lầm lớn",
+    "reviewNoMistakes": "Không có sai lầm lớn (giảm ≤ 2%).",
+    "reviewDropLabel": "Giảm -{drop}%",
+    "cat_mistakes": "Lỗi sai",
+    "mistakesEmpty": "Chưa có lỗi sai nào được lưu.",
+    "studyGuessGood": "Nước hay tương đương! (Sách: {move})",
+    "shareChallengeLabel": "Chia sẻ thử thách (ẩn đáp án)",
+    "resignConfirm": "Chạm lần nữa để đầu hàng",
+    "newGameConfirm": "Chạm lần nữa để bắt đầu ván mới"
   },
   "th": {
     "name": "ไทย",
@@ -5939,7 +6388,25 @@ const messages = {
     "confirmDraw": "ยืนยันเสมอ?",
     "shareResultWin": "ฉันชนะหมากฮอส ({meta}) ใน {moves} ตา! ดูย้อนหลัง:",
     "shareResultDraw": "เสมอหมากฮอส ({meta}) ใน {moves} ตา! ดูย้อนหลัง:",
-    "shareResultEnd": "ดูเกมหมากฮอส {moves} ตานี้ ({meta}):"
+    "shareResultEnd": "ดูเกมหมากฮอส {moves} ตานี้ ({meta}):",
+    "evalBarHelpText": "แถบประเมินแสดงความได้เปรียบปัจจุบัน เมื่อเล่นกับ Lv.1–5 จะแสดงโอกาสชนะที่คาดหวัง ส่วน Lv.6, 2 คน และโหมดศึกษาจะแสดงค่าประเมินกลาง",
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgThemeWarm": "งาช้างอุ่น",
+    "bgThemeParchment": "กระดาษพาร์ชเมนต์",
+    "bgThemeSage": "เขียวเสจ",
+    "bgThemeSlate": "เทาหินชนวน",
+    "bgThemeWalnut": "วอลนัตเข้ม",
+    "bgThemeCharcoal": "ถ่านกลางคืน",
+    "bgThemeCustom": "สีที่กำหนดเอง",
+    "reviewMistakesBtn": "ทบทวน 3 ข้อผิดพลาดใหญ่",
+    "reviewNoMistakes": "ไม่พบข้อผิดพลาดใหญ่ (ลด ≤ 2%)",
+    "reviewDropLabel": "ลดลง -{drop}%",
+    "cat_mistakes": "ข้อผิดพลาด",
+    "mistakesEmpty": "ยังไม่มีข้อผิดพลาดที่บันทึกไว้",
+    "studyGuessGood": "ทางเลือกที่ดีมาก! (ตามตำรา: {move})",
+    "shareChallengeLabel": "แชร์เป็นโจทย์ (ซ่อนคำตอบ)",
+    "resignConfirm": "แตะอีกครั้งเพื่อยอมแพ้",
+    "newGameConfirm": "แตะอีกครั้งเพื่อเริ่มเกมใหม่"
   }
 };
 
@@ -9213,6 +9680,79 @@ if (typeof module !== 'undefined' && module.exports) {
   const SCHEMA_VERSION = 1;
   const VALID_THEMES = new Set(['pine', 'wood', 'contrast']);
   const VALID_PROFILES = new Set(['fast', 'deep', 'ultra']);
+  const MISTAKES_KEY = 'taione:checkers:mistakes:v1';
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', btn: '#e7e2d5', active: '#dcd5c4', ink: '#2c2a26', muted: '#5c564c', line: '#d6cfc0', accent: '#38574a', accentInk: '#ffffff', red: '#b52b27', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', btn: '#d5cebe', active: '#c8c0ae', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', red: '#a82622', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', btn: '#c8d6c9', active: '#bacab9', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', red: '#a42622', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', btn: '#c8d2dc', active: '#b9c5d1', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', red: '#a42622', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', btn: '#3a332b', active: '#473e34', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', red: '#ff8c82', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', btn: '#2a312e', active: '#353e3a', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', red: '#ff8c82', dark: true }
+  };
+  let studyPrevEval = false;
+  let reviewRunning = false;
+  let newGameArmed = false;
+  let newGameArmTimer = null;
+
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const s = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb), surface: s(dark ? 14 : 11), btn: s(dark ? 26 : -14), active: s(dark ? 38 : -26),
+      ink: dark ? '#f2f0eb' : '#1f1d1a', muted: dark ? '#c2beb5' : '#4a4640', line: s(dark ? 42 : -30),
+      accent: dark ? '#7cb396' : '#2f5242', accentInk: dark ? '#101814' : '#ffffff', red: dark ? '#ff8c82' : '#a82622', dark
+    };
+  }
+  function applyBgTheme(key, customHex) {
+    const p = key === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[key] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--btn', p.btn);
+    rs.setProperty('--btn-active', p.active);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--muted', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--red', p.red);
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.setAttribute('aria-checked', String(sw.dataset.bgTheme === key));
+    }
+    if ($('bgColorPicker')) {
+      $('bgColorPicker').value = key === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '') ? customHex : p.bg;
+    }
+  }
+  function loadMistakes() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]');
+      return Array.isArray(arr) ? arr.slice(0, 50) : [];
+    } catch { return []; }
+  }
+  function saveMistake(entry) {
+    if (!entry || !entry.id) return;
+    const next = loadMistakes().filter(x => x && x.id !== entry.id);
+    next.unshift({ ...entry, ts: Date.now() });
+    try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(next.slice(0, 50))); } catch {}
+  }
 
   // Global error escape hatch (shows self-rescue controls instead of dead screen)
   function showErrorEscape() {
@@ -9234,7 +9774,7 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   function t(key) {
-    return (messages[currentLang] && messages[currentLang][key]) || messages.en[key] || key;
+    return (messages[currentLang] && messages[currentLang][key]) || messages.en[key] || '';
   }
 
   function applyTranslations() {
@@ -9457,6 +9997,8 @@ if (typeof module !== 'undefined' && module.exports) {
       sound: true,
       showNums: true,
       boardTheme: 'pine',
+      bgTheme: 'warm',
+      bgCustom: '#f4f1e8',
       evalProfile: 'fast'
     }
   };
@@ -9528,6 +10070,12 @@ if (typeof module !== 'undefined' && module.exports) {
         if (typeof data.prefs.sound === 'boolean') state.prefs.sound = data.prefs.sound;
         if (typeof data.prefs.showNums === 'boolean') state.prefs.showNums = data.prefs.showNums;
         if (VALID_THEMES.has(data.prefs.boardTheme)) state.prefs.boardTheme = data.prefs.boardTheme;
+        if (typeof data.prefs.bgTheme === 'string' && (data.prefs.bgTheme === 'custom' || Object.hasOwn(BG_PRESETS, data.prefs.bgTheme))) {
+          state.prefs.bgTheme = data.prefs.bgTheme;
+        }
+        if (typeof data.prefs.bgCustom === 'string' && /^#[0-9a-f]{6}$/i.test(data.prefs.bgCustom)) {
+          state.prefs.bgCustom = data.prefs.bgCustom.toLowerCase();
+        }
         if (VALID_PROFILES.has(data.prefs.evalProfile)) state.prefs.evalProfile = data.prefs.evalProfile;
       }
       if (data.solo && typeof data.solo === 'object' && typeof data.solo.startFen === 'string') {
@@ -9560,6 +10108,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function applyPrefsToUI() {
     document.body.setAttribute('data-board-theme', state.prefs.boardTheme || 'pine');
+    applyBgTheme(state.prefs.bgTheme || 'warm', state.prefs.bgCustom || '#f4f1e8');
     if ($('soundToggle')) $('soundToggle').checked = !!state.prefs.sound;
     if ($('showNumsToggle')) $('showNumsToggle').checked = !!state.prefs.showNums;
     if ($('boardThemeSelect')) $('boardThemeSelect').value = state.prefs.boardTheme || 'pine';
@@ -10124,13 +10673,131 @@ if (typeof module !== 'undefined' && module.exports) {
     $('studyEvalBtn').setAttribute('aria-pressed', String(state.evalActive));
   }
 
+  function updateEvalBar() {
+    const bar = $('evalBar');
+    const fill = $('evalBarFill');
+    if (!bar || !fill) return;
+    const hideForGuess = state.mode === 'study' && state.studyGuess;
+    if (!state.evalActive || hideForGuess || !state.evalData || !state.evalData.candidates || !state.evalData.candidates.length || state.mode === 'setup') {
+      bar.hidden = true;
+      return;
+    }
+    const top = state.evalData.candidates[0];
+    const rawPct = Math.max(2, Math.min(98, Number(top.winPct) || 50));
+    const st = currentBoard();
+    const blackPct = st.turn === E.BLACK ? rawPct : (100 - rawPct);
+    bar.hidden = false;
+    if (window.innerWidth < 720) {
+      fill.style.width = blackPct.toFixed(1) + '%';
+      fill.style.height = '100%';
+    } else {
+      fill.style.height = blackPct.toFixed(1) + '%';
+      fill.style.width = '100%';
+    }
+  }
+
   function renderAll() {
     renderBoard();
     renderMoveLog();
     renderStatus();
     renderControls();
+    updateEvalBar();
+    const revStrip = $('reviewStrip');
+    if (revStrip) {
+      const canRev = (state.mode === 'solo' || state.mode === 'local') && currentStatus().over && state.moves.length >= 2;
+      revStrip.hidden = !canRev;
+      if (!canRev && $('reviewResults')) $('reviewResults').hidden = true;
+    }
     if (state.mode === 'study') renderStudyBar();
     if (state.mode === 'setup') renderSetupBar();
+  }
+
+  function runPostGameReview() {
+    if (reviewRunning || state.moves.length < 2) return;
+    reviewRunning = true;
+    const btn = $('reviewMistakesBtn');
+    const prog = $('reviewProgress');
+    const resBox = $('reviewResults');
+    const closeBtn = $('reviewCloseBtn');
+    if (btn) btn.disabled = true;
+    if (prog) { prog.hidden = false; prog.textContent = `0 / ${state.moves.length}`; }
+    if (resBox) resBox.hidden = true;
+
+    const total = state.moves.length;
+    const scores = new Array(total + 1).fill(50);
+    let idx = 0;
+    function step() {
+      const st = state.history[idx];
+      let bPct = 50;
+      if (st) {
+        const gs = E.getGameStatus(st, new Map());
+        if (gs.over) bPct = gs.winner === E.BLACK ? 100 : (gs.winner === E.WHITE ? 0 : 50);
+        else {
+          try {
+            const ev = AI.evaluatePosition(st, { profile: 'fast', opponentLevel: 6 });
+            const raw = ev ? (Number(ev.winPct) || 50) : 50;
+            bPct = st.turn === E.BLACK ? raw : (100 - raw);
+          } catch {}
+        }
+      }
+      scores[idx] = Math.max(0, Math.min(100, bPct));
+      idx++;
+      if (prog) prog.textContent = `${Math.min(idx, total)} / ${total}`;
+      if (idx <= total) { setTimeout(step, 8); return; }
+
+      reviewRunning = false;
+      if (btn) btn.disabled = false;
+      if (prog) prog.hidden = true;
+      if (closeBtn) closeBtn.hidden = false;
+      if (resBox) resBox.hidden = false;
+
+      const chart = $('reviewChart');
+      if (chart) {
+        chart.textContent = '';
+        chart.appendChild(svgEl('line', { x1: 0, y1: 22, x2: 280, y2: 22, stroke: 'var(--line)', 'stroke-dasharray': '3 3', 'stroke-width': 1 }));
+        const pts = scores.map((s, i) => `${((i / Math.max(1, total)) * 276 + 2).toFixed(1)},${(42 - (s / 100) * 40).toFixed(1)}`).join(' ');
+        chart.appendChild(svgEl('polyline', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, points: pts }));
+      }
+      const drops = [];
+      for (let i = 0; i < total; i++) {
+        const isBlack = state.history[i].turn === E.BLACK;
+        const drop = isBlack ? (scores[i] - scores[i + 1]) : (scores[i + 1] - scores[i]);
+        if (drop > 2) drops.push({ ply: i, pdn: E.moveToPDN(state.moves[i]), drop });
+      }
+      drops.sort((a, b) => b.drop - a.drop);
+      const list = $('reviewList');
+      if (list) {
+        list.textContent = '';
+        const top3 = drops.slice(0, 3);
+        if (!top3.length) {
+          const ok = document.createElement('div');
+          ok.className = 'muted';
+          ok.textContent = t('reviewNoMistakes');
+          list.appendChild(ok);
+        } else {
+          for (const d of top3) {
+            saveMistake({
+              id: `rev_${d.ply}_${d.pdn}`,
+              fen: E.toFEN(state.history[d.ply]),
+              title: `#${d.ply + 1} ${d.pdn}`,
+              desc: t('reviewDropLabel').replace('{drop}', d.drop.toFixed(1))
+            });
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'review-item';
+            const l = document.createElement('span');
+            l.textContent = `#${d.ply + 1} ${d.pdn}`;
+            const r = document.createElement('span');
+            r.className = 'review-drop';
+            r.textContent = `-${d.drop.toFixed(1)}%`;
+            row.append(l, r);
+            row.addEventListener('click', () => jumpToPly(d.ply));
+            list.appendChild(row);
+          }
+        }
+      }
+    }
+    setTimeout(step, 8);
   }
 
   // --- Undo / Forward / Swap / New Game ---
@@ -10306,9 +10973,49 @@ if (typeof module !== 'undefined' && module.exports) {
       });
       catsEl.appendChild(b);
     }
+    const mb = document.createElement('button');
+    mb.type = 'button';
+    mb.className = 'pill-btn' + (state.studyCat === 'mistakes' ? ' primary-btn' : '');
+    mb.textContent = t('cat_mistakes');
+    mb.addEventListener('click', () => { state.studyCat = 'mistakes'; renderStudyLibrary(); });
+    catsEl.appendChild(mb);
+
+    listEl.textContent = '';
+    if (state.studyCat === 'mistakes') {
+      const mistakes = loadMistakes();
+      if (!mistakes.length) {
+        const empty = document.createElement('p');
+        empty.className = 'muted';
+        empty.textContent = t('mistakesEmpty');
+        listEl.appendChild(empty);
+        return;
+      }
+      for (const m of mistakes) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-item';
+        const title = document.createElement('strong');
+        title.textContent = m.title;
+        const desc = document.createElement('span');
+        desc.textContent = m.desc || '';
+        btn.append(title, desc);
+        btn.addEventListener('click', () => {
+          $('studyDialog').close();
+          if (m.gameId) {
+            const found = Classics.listGames('all', '').find(g => g.id === m.gameId);
+            if (found) { loadStudyGame(found); jumpToPly(m.ply || 0); return; }
+          }
+          if (m.fen) {
+            const st = E.fromFEN(m.fen);
+            if (st) startNewSoloGame(st.turn, 'standard', st);
+          }
+        });
+        listEl.appendChild(btn);
+      }
+      return;
+    }
 
     const games = Classics.listGames(state.studyCat, state.studySearch);
-    listEl.textContent = '';
     for (const g of games) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -10369,11 +11076,34 @@ if (typeof module !== 'undefined' && module.exports) {
       state.selectedSq = null;
       playTap(move.captures.length > 0, move.promote);
       renderAll();
-    } else {
-      $('studyStatus').textContent = t('studyGuessWrong') + E.moveToPDN(expected);
-      state.selectedSq = null;
-      renderBoard();
+      return;
     }
+    let isGoodAlt = false;
+    try {
+      const cur = currentBoard();
+      const evExp = AI.evaluatePosition(E.applyMove(cur, expected), { profile: 'fast', opponentLevel: 6 });
+      const evAlt = AI.evaluatePosition(E.applyMove(cur, move), { profile: 'fast', opponentLevel: 6 });
+      if (evExp && evAlt && Math.abs((Number(evExp.winPct) || 50) - (Number(evAlt.winPct) || 50)) <= 3) isGoodAlt = true;
+    } catch {}
+    if (isGoodAlt) {
+      $('studyStatus').textContent = t('studyGuessGood').replace('{move}', E.moveToPDN(expected));
+      state.viewPly++;
+      state.selectedSq = null;
+      playTap(move.captures.length > 0, move.promote);
+      renderAll();
+      return;
+    }
+    saveMistake({
+      id: `study_${state.studyGame ? state.studyGame.id : 'g'}_${state.viewPly}`,
+      gameId: state.studyGame ? state.studyGame.id : null,
+      ply: state.viewPly,
+      fen: E.toFEN(currentBoard()),
+      title: `${state.studyGame ? (currentLang.startsWith('zh') ? state.studyGame.title.zh : state.studyGame.title.en) : ''} · #${state.viewPly + 1}`,
+      desc: t('studyGuessWrong') + E.moveToPDN(expected)
+    });
+    $('studyStatus').textContent = t('studyGuessWrong') + E.moveToPDN(expected);
+    state.selectedSq = null;
+    renderBoard();
   }
 
   function renderStudyBar() {
@@ -10842,6 +11572,20 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     $('newGameBtn').addEventListener('click', () => {
+      const inProgress = state.moves.length > 0 && !currentStatus().over;
+      if (inProgress && !newGameArmed) {
+        newGameArmed = true;
+        $('newGameBtn').textContent = t('newGameConfirm');
+        clearTimeout(newGameArmTimer);
+        newGameArmTimer = setTimeout(() => {
+          newGameArmed = false;
+          if ($('newGameBtn')) $('newGameBtn').textContent = t('newGame');
+        }, 3000);
+        return;
+      }
+      newGameArmed = false;
+      clearTimeout(newGameArmTimer);
+      $('newGameBtn').textContent = t('newGame');
       const side = $('optSideWhite').getAttribute('aria-pressed') === 'true' ? E.WHITE : E.BLACK;
       const openMode = $('optOpen3Move').getAttribute('aria-pressed') === 'true' ? '3move' : 'standard';
       $('newGameDialog').close();
@@ -10930,6 +11674,26 @@ if (typeof module !== 'undefined' && module.exports) {
       saveState();
       renderBoard();
     });
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.addEventListener('click', () => {
+        state.prefs.bgTheme = sw.dataset.bgTheme || 'warm';
+        applyBgTheme(state.prefs.bgTheme, state.prefs.bgCustom);
+        saveState();
+      });
+    }
+    if ($('bgColorPicker')) {
+      $('bgColorPicker').addEventListener('input', e => {
+        state.prefs.bgTheme = 'custom';
+        state.prefs.bgCustom = e.target.value;
+        applyBgTheme('custom', state.prefs.bgCustom);
+        saveState();
+      });
+    }
+    if ($('reviewMistakesBtn')) $('reviewMistakesBtn').addEventListener('click', runPostGameReview);
+    if ($('reviewCloseBtn')) $('reviewCloseBtn').addEventListener('click', () => {
+      if ($('reviewResults')) $('reviewResults').hidden = true;
+      $('reviewCloseBtn').hidden = true;
+    });
     $('evalProfileSelect').addEventListener('change', e => {
       state.prefs.evalProfile = e.target.value;
       if ($('evalProfileQuick')) $('evalProfileQuick').value = e.target.value;
@@ -11009,6 +11773,7 @@ if (typeof module !== 'undefined' && module.exports) {
       }
     });
     $('studyEvalBtn').addEventListener('click', () => {
+      if (state.studyGuess) return;
       state.evalActive = !state.evalActive;
       state.evalData = null;
       renderAll();
@@ -11016,8 +11781,10 @@ if (typeof module !== 'undefined' && module.exports) {
     });
     $('studyGuessBtn').addEventListener('click', () => {
       state.studyGuess = !state.studyGuess;
+      if (state.studyGuess) { studyPrevEval = state.evalActive; state.evalActive = false; state.evalData = null; }
+      else { state.evalActive = studyPrevEval; if (state.evalActive) triggerEval(); }
       $('studyStatus').textContent = '';
-      renderStudyBar();
+      renderAll();
     });
     $('studyTakeoverBtn').addEventListener('click', () => {
       clearStudyTimer();

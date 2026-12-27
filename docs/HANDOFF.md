@@ -11,7 +11,11 @@
 ## 檔案分工、資料保存、版本與快取機制
 - 核心程式：`engine.js`（32-bit Bitboard 規則與 PDN/FEN）、`ai.js`（Zobrist TT + PVS + Q-Search + 6 級校準）、`classics.js`（14 局驗證名局與殘局）、`pvp.js`（WebRTC P2P + 8 人觀戰）、`qr.js`（純 JS SVG QR）、`app.js`（UI/互動/狀態/錯誤逃生出口/R053 分享）、`locales.js`（18 語系、209 鍵）。
 - 資料保存：`localStorage` 鍵 `taione:checkers:v1`，帶 `schemaVersion: 1` 並逐欄驗證安全降級，損毀 JSON 不白屏；全域 `error` / `unhandledrejection` 顯示底部自救列（`#errorEscape`）。
-- 目前版本：**`v003`**（已封存舊版 `history/v001.html` 與更新 `history/index.json`）。
+- 目前版本：**`v004`**（Wave 2 棋類 `v2`＋`R163` 護眼配色對齊；已封存舊版 `history/v001.html` 與更新 `history/index.json`）。
+
+## 本次修繕摘要（`v004` / Wave 2 棋類 `v2`＋`R163` 對齊，2026-12-27）
+- 手機直向改採 5 層 Flex 直列（徹底修復 `.topbar` 75px 雙行與 **`#undoBtn`–`#menuBtn` 320px 巨柱按鈕**，鎖定單行頂列 `≤ 52px`、底部按鈕 `48px` 高），並將 `#language` 收進 `#helpDialog` 頂端、`t(key)` 改安全 fallback、`.menu-stack`/`.newgame-opts` 補 `minmax(0, 1fr)` 清零全部 `stability-lint` 警告。
+- 新增 `R163` 護眼背景與功能區同步配色（6 組預設色票＋自訂 `<input type="color">`、深色模式棋盤微降亮度 `0.93`），持久化於 `taione:checkers:v1`；新增 `#evalBar` 細長勝率條（`position: absolute` 0px 擠移）、終局 `#reviewStrip` 覆盤找 3 大失誤＋迷你 SVG 曲線＋`taione:checkers:mistakes:v1` 錯題本分頁、猜招 v2（暫停評估、±3% 好手同認）、進行中 `#newGameBtn` 3 秒二次確認（R099）；18 語系全齊。
 
 ## 單檔離線版產生與驗收、授權和素材來源
 - `node tools/offline.mjs` 產生單檔 `offline.html`（413,819 位元組隔離檢核通過，不含外連、CDN、追蹤碼與 `location.reload`）；`tools/verify.mjs` **19/19** 全過。

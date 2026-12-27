@@ -67,7 +67,6 @@
           <option value="flip" data-text="pvpOrientFlip">Auto-flip (phone)</option>
         </select>
         <button id="pvpRulesBtn" type="button" class="mini-pill" hidden data-text="pvpRulesBtn">Rules</button>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -93,6 +92,18 @@
       </div>
     </div>
 
+    <div id="reviewStrip" class="review-strip" hidden>
+      <div class="review-strip-head">
+        <button id="reviewMistakesBtn" type="button" class="mini-pill" data-text="reviewMistakesBtn">Review top 3 mistakes</button>
+        <span id="reviewProgress" class="review-progress" hidden></span>
+        <button id="reviewCloseBtn" type="button" class="mini-pill" hidden data-text="close">Close</button>
+      </div>
+      <div id="reviewResults" class="review-results" hidden>
+        <svg id="reviewChart" class="review-chart" viewBox="0 0 280 44" aria-hidden="true"></svg>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </div>
+
     <div id="moveLog" class="move-log" aria-label="Move history"></div>
 
     <div id="copyFallbackRow" class="copy-fallback" hidden>
@@ -103,6 +114,9 @@
 
     <section class="board-stage" aria-label="Checkers Board">
       <div id="boardWrap" class="board-wrap">
+        <div id="evalBar" class="eval-bar" hidden aria-hidden="true">
+          <div id="evalBarFill" class="eval-bar-fill"></div>
+        </div>
         <svg id="boardSvg" viewBox="0 0 480 480" role="application" aria-label="Checkers board"></svg>
       </div>
     </section>
@@ -225,10 +239,15 @@
       <p id="helpPlay" data-text="helpPlay"></p>
       <p id="helpTools" data-text="helpTools"></p>
       <p id="helpLevels" data-text="helpLevels"></p>
+      <p data-text="evalBarHelpText"></p>
     </section>
 
     <section class="help-group prefs-box">
       <h3 data-text="prefsTitle">Preferences</h3>
+      <div class="pref-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
       <label class="toggle-row">
         <span data-text="soundLabel">Piece sound</span>
         <input id="soundToggle" type="checkbox" checked>
@@ -244,6 +263,22 @@
           <option value="wood" data-text="themeWood">Classic Wood</option>
           <option value="contrast" data-text="themeContrast">High Contrast</option>
         </select>
+      </div>
+      <div class="pref-row pref-row-stack">
+        <span data-text="bgThemeLabel">Page background</span>
+        <div class="bg-theme-controls">
+          <div id="bgThemeSwatches" class="bg-swatches" role="radiogroup" aria-label="Page background">
+            <button type="button" class="bg-swatch" data-bg-theme="warm" style="background:#f4f1e8" title="Warm ivory" aria-label="Warm ivory" aria-checked="true" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="parchment" style="background:#dfd9cb" title="Parchment" aria-label="Parchment" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="sage" style="background:#d3dfd4" title="Sage green" aria-label="Sage green" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="slate" style="background:#d4dce3" title="Cool slate" aria-label="Cool slate" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="walnut" style="background:#231f1b" title="Study walnut" aria-label="Study walnut" aria-checked="false" role="radio"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="charcoal" style="background:#161918" title="Midnight charcoal" aria-label="Midnight charcoal" aria-checked="false" role="radio"></button>
+          </div>
+          <label class="bg-custom-wrap" title="Custom color">
+            <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom color">
+          </label>
+        </div>
       </div>
       <div class="pref-row">
         <span data-text="evalStrengthLabel">Evaluation speed</span>

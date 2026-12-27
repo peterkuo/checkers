@@ -9,6 +9,79 @@
   const SCHEMA_VERSION = 1;
   const VALID_THEMES = new Set(['pine', 'wood', 'contrast']);
   const VALID_PROFILES = new Set(['fast', 'deep', 'ultra']);
+  const MISTAKES_KEY = 'taione:checkers:mistakes:v1';
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', btn: '#e7e2d5', active: '#dcd5c4', ink: '#2c2a26', muted: '#5c564c', line: '#d6cfc0', accent: '#38574a', accentInk: '#ffffff', red: '#b52b27', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', btn: '#d5cebe', active: '#c8c0ae', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', red: '#a82622', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', btn: '#c8d6c9', active: '#bacab9', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', red: '#a42622', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', btn: '#c8d2dc', active: '#b9c5d1', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', red: '#a42622', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', btn: '#3a332b', active: '#473e34', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', red: '#ff8c82', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', btn: '#2a312e', active: '#353e3a', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', red: '#ff8c82', dark: true }
+  };
+  let studyPrevEval = false;
+  let reviewRunning = false;
+  let newGameArmed = false;
+  let newGameArmTimer = null;
+
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const s = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb), surface: s(dark ? 14 : 11), btn: s(dark ? 26 : -14), active: s(dark ? 38 : -26),
+      ink: dark ? '#f2f0eb' : '#1f1d1a', muted: dark ? '#c2beb5' : '#4a4640', line: s(dark ? 42 : -30),
+      accent: dark ? '#7cb396' : '#2f5242', accentInk: dark ? '#101814' : '#ffffff', red: dark ? '#ff8c82' : '#a82622', dark
+    };
+  }
+  function applyBgTheme(key, customHex) {
+    const p = key === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[key] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--btn', p.btn);
+    rs.setProperty('--btn-active', p.active);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--muted', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--red', p.red);
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.setAttribute('aria-checked', String(sw.dataset.bgTheme === key));
+    }
+    if ($('bgColorPicker')) {
+      $('bgColorPicker').value = key === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '') ? customHex : p.bg;
+    }
+  }
+  function loadMistakes() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]');
+      return Array.isArray(arr) ? arr.slice(0, 50) : [];
+    } catch { return []; }
+  }
+  function saveMistake(entry) {
+    if (!entry || !entry.id) return;
+    const next = loadMistakes().filter(x => x && x.id !== entry.id);
+    next.unshift({ ...entry, ts: Date.now() });
+    try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(next.slice(0, 50))); } catch {}
+  }
 
   // Global error escape hatch (shows self-rescue controls instead of dead screen)
   function showErrorEscape() {
@@ -30,7 +103,7 @@
   }
 
   function t(key) {
-    return (messages[currentLang] && messages[currentLang][key]) || messages.en[key] || key;
+    return (messages[currentLang] && messages[currentLang][key]) || messages.en[key] || '';
   }
 
   function applyTranslations() {
@@ -253,6 +326,8 @@
       sound: true,
       showNums: true,
       boardTheme: 'pine',
+      bgTheme: 'warm',
+      bgCustom: '#f4f1e8',
       evalProfile: 'fast'
     }
   };
@@ -324,6 +399,12 @@
         if (typeof data.prefs.sound === 'boolean') state.prefs.sound = data.prefs.sound;
         if (typeof data.prefs.showNums === 'boolean') state.prefs.showNums = data.prefs.showNums;
         if (VALID_THEMES.has(data.prefs.boardTheme)) state.prefs.boardTheme = data.prefs.boardTheme;
+        if (typeof data.prefs.bgTheme === 'string' && (data.prefs.bgTheme === 'custom' || Object.hasOwn(BG_PRESETS, data.prefs.bgTheme))) {
+          state.prefs.bgTheme = data.prefs.bgTheme;
+        }
+        if (typeof data.prefs.bgCustom === 'string' && /^#[0-9a-f]{6}$/i.test(data.prefs.bgCustom)) {
+          state.prefs.bgCustom = data.prefs.bgCustom.toLowerCase();
+        }
         if (VALID_PROFILES.has(data.prefs.evalProfile)) state.prefs.evalProfile = data.prefs.evalProfile;
       }
       if (data.solo && typeof data.solo === 'object' && typeof data.solo.startFen === 'string') {
@@ -356,6 +437,7 @@
 
   function applyPrefsToUI() {
     document.body.setAttribute('data-board-theme', state.prefs.boardTheme || 'pine');
+    applyBgTheme(state.prefs.bgTheme || 'warm', state.prefs.bgCustom || '#f4f1e8');
     if ($('soundToggle')) $('soundToggle').checked = !!state.prefs.sound;
     if ($('showNumsToggle')) $('showNumsToggle').checked = !!state.prefs.showNums;
     if ($('boardThemeSelect')) $('boardThemeSelect').value = state.prefs.boardTheme || 'pine';
@@ -920,13 +1002,131 @@
     $('studyEvalBtn').setAttribute('aria-pressed', String(state.evalActive));
   }
 
+  function updateEvalBar() {
+    const bar = $('evalBar');
+    const fill = $('evalBarFill');
+    if (!bar || !fill) return;
+    const hideForGuess = state.mode === 'study' && state.studyGuess;
+    if (!state.evalActive || hideForGuess || !state.evalData || !state.evalData.candidates || !state.evalData.candidates.length || state.mode === 'setup') {
+      bar.hidden = true;
+      return;
+    }
+    const top = state.evalData.candidates[0];
+    const rawPct = Math.max(2, Math.min(98, Number(top.winPct) || 50));
+    const st = currentBoard();
+    const blackPct = st.turn === E.BLACK ? rawPct : (100 - rawPct);
+    bar.hidden = false;
+    if (window.innerWidth < 720) {
+      fill.style.width = blackPct.toFixed(1) + '%';
+      fill.style.height = '100%';
+    } else {
+      fill.style.height = blackPct.toFixed(1) + '%';
+      fill.style.width = '100%';
+    }
+  }
+
   function renderAll() {
     renderBoard();
     renderMoveLog();
     renderStatus();
     renderControls();
+    updateEvalBar();
+    const revStrip = $('reviewStrip');
+    if (revStrip) {
+      const canRev = (state.mode === 'solo' || state.mode === 'local') && currentStatus().over && state.moves.length >= 2;
+      revStrip.hidden = !canRev;
+      if (!canRev && $('reviewResults')) $('reviewResults').hidden = true;
+    }
     if (state.mode === 'study') renderStudyBar();
     if (state.mode === 'setup') renderSetupBar();
+  }
+
+  function runPostGameReview() {
+    if (reviewRunning || state.moves.length < 2) return;
+    reviewRunning = true;
+    const btn = $('reviewMistakesBtn');
+    const prog = $('reviewProgress');
+    const resBox = $('reviewResults');
+    const closeBtn = $('reviewCloseBtn');
+    if (btn) btn.disabled = true;
+    if (prog) { prog.hidden = false; prog.textContent = `0 / ${state.moves.length}`; }
+    if (resBox) resBox.hidden = true;
+
+    const total = state.moves.length;
+    const scores = new Array(total + 1).fill(50);
+    let idx = 0;
+    function step() {
+      const st = state.history[idx];
+      let bPct = 50;
+      if (st) {
+        const gs = E.getGameStatus(st, new Map());
+        if (gs.over) bPct = gs.winner === E.BLACK ? 100 : (gs.winner === E.WHITE ? 0 : 50);
+        else {
+          try {
+            const ev = AI.evaluatePosition(st, { profile: 'fast', opponentLevel: 6 });
+            const raw = ev ? (Number(ev.winPct) || 50) : 50;
+            bPct = st.turn === E.BLACK ? raw : (100 - raw);
+          } catch {}
+        }
+      }
+      scores[idx] = Math.max(0, Math.min(100, bPct));
+      idx++;
+      if (prog) prog.textContent = `${Math.min(idx, total)} / ${total}`;
+      if (idx <= total) { setTimeout(step, 8); return; }
+
+      reviewRunning = false;
+      if (btn) btn.disabled = false;
+      if (prog) prog.hidden = true;
+      if (closeBtn) closeBtn.hidden = false;
+      if (resBox) resBox.hidden = false;
+
+      const chart = $('reviewChart');
+      if (chart) {
+        chart.textContent = '';
+        chart.appendChild(svgEl('line', { x1: 0, y1: 22, x2: 280, y2: 22, stroke: 'var(--line)', 'stroke-dasharray': '3 3', 'stroke-width': 1 }));
+        const pts = scores.map((s, i) => `${((i / Math.max(1, total)) * 276 + 2).toFixed(1)},${(42 - (s / 100) * 40).toFixed(1)}`).join(' ');
+        chart.appendChild(svgEl('polyline', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, points: pts }));
+      }
+      const drops = [];
+      for (let i = 0; i < total; i++) {
+        const isBlack = state.history[i].turn === E.BLACK;
+        const drop = isBlack ? (scores[i] - scores[i + 1]) : (scores[i + 1] - scores[i]);
+        if (drop > 2) drops.push({ ply: i, pdn: E.moveToPDN(state.moves[i]), drop });
+      }
+      drops.sort((a, b) => b.drop - a.drop);
+      const list = $('reviewList');
+      if (list) {
+        list.textContent = '';
+        const top3 = drops.slice(0, 3);
+        if (!top3.length) {
+          const ok = document.createElement('div');
+          ok.className = 'muted';
+          ok.textContent = t('reviewNoMistakes');
+          list.appendChild(ok);
+        } else {
+          for (const d of top3) {
+            saveMistake({
+              id: `rev_${d.ply}_${d.pdn}`,
+              fen: E.toFEN(state.history[d.ply]),
+              title: `#${d.ply + 1} ${d.pdn}`,
+              desc: t('reviewDropLabel').replace('{drop}', d.drop.toFixed(1))
+            });
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'review-item';
+            const l = document.createElement('span');
+            l.textContent = `#${d.ply + 1} ${d.pdn}`;
+            const r = document.createElement('span');
+            r.className = 'review-drop';
+            r.textContent = `-${d.drop.toFixed(1)}%`;
+            row.append(l, r);
+            row.addEventListener('click', () => jumpToPly(d.ply));
+            list.appendChild(row);
+          }
+        }
+      }
+    }
+    setTimeout(step, 8);
   }
 
   // --- Undo / Forward / Swap / New Game ---
@@ -1102,9 +1302,49 @@
       });
       catsEl.appendChild(b);
     }
+    const mb = document.createElement('button');
+    mb.type = 'button';
+    mb.className = 'pill-btn' + (state.studyCat === 'mistakes' ? ' primary-btn' : '');
+    mb.textContent = t('cat_mistakes');
+    mb.addEventListener('click', () => { state.studyCat = 'mistakes'; renderStudyLibrary(); });
+    catsEl.appendChild(mb);
+
+    listEl.textContent = '';
+    if (state.studyCat === 'mistakes') {
+      const mistakes = loadMistakes();
+      if (!mistakes.length) {
+        const empty = document.createElement('p');
+        empty.className = 'muted';
+        empty.textContent = t('mistakesEmpty');
+        listEl.appendChild(empty);
+        return;
+      }
+      for (const m of mistakes) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-item';
+        const title = document.createElement('strong');
+        title.textContent = m.title;
+        const desc = document.createElement('span');
+        desc.textContent = m.desc || '';
+        btn.append(title, desc);
+        btn.addEventListener('click', () => {
+          $('studyDialog').close();
+          if (m.gameId) {
+            const found = Classics.listGames('all', '').find(g => g.id === m.gameId);
+            if (found) { loadStudyGame(found); jumpToPly(m.ply || 0); return; }
+          }
+          if (m.fen) {
+            const st = E.fromFEN(m.fen);
+            if (st) startNewSoloGame(st.turn, 'standard', st);
+          }
+        });
+        listEl.appendChild(btn);
+      }
+      return;
+    }
 
     const games = Classics.listGames(state.studyCat, state.studySearch);
-    listEl.textContent = '';
     for (const g of games) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1165,11 +1405,34 @@
       state.selectedSq = null;
       playTap(move.captures.length > 0, move.promote);
       renderAll();
-    } else {
-      $('studyStatus').textContent = t('studyGuessWrong') + E.moveToPDN(expected);
-      state.selectedSq = null;
-      renderBoard();
+      return;
     }
+    let isGoodAlt = false;
+    try {
+      const cur = currentBoard();
+      const evExp = AI.evaluatePosition(E.applyMove(cur, expected), { profile: 'fast', opponentLevel: 6 });
+      const evAlt = AI.evaluatePosition(E.applyMove(cur, move), { profile: 'fast', opponentLevel: 6 });
+      if (evExp && evAlt && Math.abs((Number(evExp.winPct) || 50) - (Number(evAlt.winPct) || 50)) <= 3) isGoodAlt = true;
+    } catch {}
+    if (isGoodAlt) {
+      $('studyStatus').textContent = t('studyGuessGood').replace('{move}', E.moveToPDN(expected));
+      state.viewPly++;
+      state.selectedSq = null;
+      playTap(move.captures.length > 0, move.promote);
+      renderAll();
+      return;
+    }
+    saveMistake({
+      id: `study_${state.studyGame ? state.studyGame.id : 'g'}_${state.viewPly}`,
+      gameId: state.studyGame ? state.studyGame.id : null,
+      ply: state.viewPly,
+      fen: E.toFEN(currentBoard()),
+      title: `${state.studyGame ? (currentLang.startsWith('zh') ? state.studyGame.title.zh : state.studyGame.title.en) : ''} · #${state.viewPly + 1}`,
+      desc: t('studyGuessWrong') + E.moveToPDN(expected)
+    });
+    $('studyStatus').textContent = t('studyGuessWrong') + E.moveToPDN(expected);
+    state.selectedSq = null;
+    renderBoard();
   }
 
   function renderStudyBar() {
@@ -1638,6 +1901,20 @@
     });
 
     $('newGameBtn').addEventListener('click', () => {
+      const inProgress = state.moves.length > 0 && !currentStatus().over;
+      if (inProgress && !newGameArmed) {
+        newGameArmed = true;
+        $('newGameBtn').textContent = t('newGameConfirm');
+        clearTimeout(newGameArmTimer);
+        newGameArmTimer = setTimeout(() => {
+          newGameArmed = false;
+          if ($('newGameBtn')) $('newGameBtn').textContent = t('newGame');
+        }, 3000);
+        return;
+      }
+      newGameArmed = false;
+      clearTimeout(newGameArmTimer);
+      $('newGameBtn').textContent = t('newGame');
       const side = $('optSideWhite').getAttribute('aria-pressed') === 'true' ? E.WHITE : E.BLACK;
       const openMode = $('optOpen3Move').getAttribute('aria-pressed') === 'true' ? '3move' : 'standard';
       $('newGameDialog').close();
@@ -1726,6 +2003,26 @@
       saveState();
       renderBoard();
     });
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.addEventListener('click', () => {
+        state.prefs.bgTheme = sw.dataset.bgTheme || 'warm';
+        applyBgTheme(state.prefs.bgTheme, state.prefs.bgCustom);
+        saveState();
+      });
+    }
+    if ($('bgColorPicker')) {
+      $('bgColorPicker').addEventListener('input', e => {
+        state.prefs.bgTheme = 'custom';
+        state.prefs.bgCustom = e.target.value;
+        applyBgTheme('custom', state.prefs.bgCustom);
+        saveState();
+      });
+    }
+    if ($('reviewMistakesBtn')) $('reviewMistakesBtn').addEventListener('click', runPostGameReview);
+    if ($('reviewCloseBtn')) $('reviewCloseBtn').addEventListener('click', () => {
+      if ($('reviewResults')) $('reviewResults').hidden = true;
+      $('reviewCloseBtn').hidden = true;
+    });
     $('evalProfileSelect').addEventListener('change', e => {
       state.prefs.evalProfile = e.target.value;
       if ($('evalProfileQuick')) $('evalProfileQuick').value = e.target.value;
@@ -1805,6 +2102,7 @@
       }
     });
     $('studyEvalBtn').addEventListener('click', () => {
+      if (state.studyGuess) return;
       state.evalActive = !state.evalActive;
       state.evalData = null;
       renderAll();
@@ -1812,8 +2110,10 @@
     });
     $('studyGuessBtn').addEventListener('click', () => {
       state.studyGuess = !state.studyGuess;
+      if (state.studyGuess) { studyPrevEval = state.evalActive; state.evalActive = false; state.evalData = null; }
+      else { state.evalActive = studyPrevEval; if (state.evalActive) triggerEval(); }
       $('studyStatus').textContent = '';
-      renderStudyBar();
+      renderAll();
     });
     $('studyTakeoverBtn').addEventListener('click', () => {
       clearStudyTimer();
