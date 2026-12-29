@@ -806,7 +806,9 @@
     if (state.mode !== 'solo' || currentStatus().over) return;
     state.aiBusy = true;
     renderStatus();
-    state.aiTimer = setTimeout(() => {
+    const scheduledGame = currentBoard();
+    const timer = state.aiTimer = setTimeout(() => {
+      if (state.aiTimer !== timer || currentBoard() !== scheduledGame || state.mode !== 'solo' || scheduledGame.turn === state.humanSide) return;
       state.aiBusy = false;
       if (state.mode !== 'solo' || currentStatus().over || isViewingHistory()) {
         renderAll();
@@ -1640,6 +1642,9 @@
   }
 
   function startOnlineHost() {
+    clearTimeout(state.aiTimer);
+    state.aiTimer = null;
+    state.aiBusy = false;
     closePvpSession();
     const code = BoardPvP.generateRoomCode();
     state.pvpRoomCode = code;
@@ -1713,6 +1718,9 @@
   function joinOnlineRoom(codeRaw) {
     const code = BoardPvP.sanitizeRoomCode(codeRaw);
     if (code.length < 4) return;
+    clearTimeout(state.aiTimer);
+    state.aiTimer = null;
+    state.aiBusy = false;
     closePvpSession();
     state.pvpRoomCode = code;
     state.pvpRole = 'guest';

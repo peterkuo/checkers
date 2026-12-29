@@ -65,3 +65,7 @@
 
 ## 已知限制與下一步
 - 本機未連外測試 GitHub Actions 執行結果，推送後可於 Actions 頁檢視 `Verify Web App` workflow；`webApps` 公開目錄待協調者批次同步。
+
+## v005 回歸檢查
+
+進入連線房時撤銷舊 AI 計時器。R252 再核對棋局與控制權，避免延遲動作干擾新局。
