@@ -228,7 +228,8 @@ const messages = {
     "studyGuessGood": "Great alternative! (Book move: {move})",
     "shareChallengeLabel": "Share as challenge (hide solution)",
     "resignConfirm": "Tap again to resign",
-    "newGameConfirm": "Tap again to start a new game"
+    "newGameConfirm": "Tap again to start a new game",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -457,7 +458,8 @@ const messages = {
     "studyGuessGood": "好手同認！（原譜：{move}）",
     "shareChallengeLabel": "分享挑戰題（隱藏解答）",
     "resignConfirm": "再點一次確認認輸",
-    "newGameConfirm": "再點一次開始新局"
+    "newGameConfirm": "再點一次開始新局",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -686,7 +688,8 @@ const messages = {
     "studyGuessGood": "好手同认！（原谱：{move}）",
     "shareChallengeLabel": "分享挑战题（隐藏解答）",
     "resignConfirm": "再点一次确认认输",
-    "newGameConfirm": "再点一次开始新局"
+    "newGameConfirm": "再点一次开始新局",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "name": "日本語",
@@ -915,7 +918,8 @@ const messages = {
     "studyGuessGood": "好手！（元の手順: {move}）",
     "shareChallengeLabel": "問題として共有（解答を隠す）",
     "resignConfirm": "もう一度押して投了",
-    "newGameConfirm": "もう一度押して新規対局"
+    "newGameConfirm": "もう一度押して新規対局",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "name": "한국어",
@@ -1144,7 +1148,8 @@ const messages = {
     "studyGuessGood": "좋은 수! (원보: {move})",
     "shareChallengeLabel": "문제 링크 공유 (정답 숨김)",
     "resignConfirm": "한 번 더 눌러 기권",
-    "newGameConfirm": "한 번 더 눌러 새 게임"
+    "newGameConfirm": "한 번 더 눌러 새 게임",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "name": "Español",
@@ -1373,7 +1378,8 @@ const messages = {
     "studyGuessGood": "¡Buena alternativa! (Libro: {move})",
     "shareChallengeLabel": "Compartir reto (ocultar solución)",
     "resignConfirm": "Toca otra vez para rendirte",
-    "newGameConfirm": "Toca otra vez para nueva partida"
+    "newGameConfirm": "Toca otra vez para nueva partida",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "name": "Português",
@@ -1602,7 +1608,8 @@ const messages = {
     "studyGuessGood": "Boa alternativa! (Original: {move})",
     "shareChallengeLabel": "Compartilhar desafio (ocultar solução)",
     "resignConfirm": "Toque novamente para desistir",
-    "newGameConfirm": "Toque novamente para novo jogo"
+    "newGameConfirm": "Toque novamente para novo jogo",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "name": "Français",
@@ -1831,7 +1838,8 @@ const messages = {
     "studyGuessGood": "Bonne alternative ! (Coup : {move})",
     "shareChallengeLabel": "Partager en défi (cacher la solution)",
     "resignConfirm": "Appuyer encore pour abandonner",
-    "newGameConfirm": "Appuyer encore pour nouvelle partie"
+    "newGameConfirm": "Appuyer encore pour nouvelle partie",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "name": "Deutsch",
@@ -2060,7 +2068,8 @@ const messages = {
     "studyGuessGood": "Gute Alternative! (Buchzug: {move})",
     "shareChallengeLabel": "Als Rätsel teilen (Lösung verbergen)",
     "resignConfirm": "Nochmal tippen zum Aufgeben",
-    "newGameConfirm": "Nochmal tippen für neues Spiel"
+    "newGameConfirm": "Nochmal tippen für neues Spiel",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "name": "Italiano",
@@ -2289,7 +2298,8 @@ const messages = {
     "studyGuessGood": "Ottima alternativa! (Libro: {move})",
     "shareChallengeLabel": "Condividi sfida (nascondi soluzione)",
     "resignConfirm": "Tocca ancora per arrenderti",
-    "newGameConfirm": "Tocca ancora per nuova partita"
+    "newGameConfirm": "Tocca ancora per nuova partita",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "name": "Русский",
@@ -2518,7 +2528,8 @@ const messages = {
     "studyGuessGood": "Хорошая альтернатива! (В партии: {move})",
     "shareChallengeLabel": "Поделиться задачей (без ответа)",
     "resignConfirm": "Нажмите ещё раз, чтобы сдаться",
-    "newGameConfirm": "Нажмите ещё раз для новой партии"
+    "newGameConfirm": "Нажмите ещё раз для новой партии",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "name": "Türkçe",
@@ -2747,7 +2758,8 @@ const messages = {
     "studyGuessGood": "İyi alternatif! (Kitap: {move})",
     "shareChallengeLabel": "Meydan okuma paylaş (çözümü gizle)",
     "resignConfirm": "Çekilmek için tekrar dokun",
-    "newGameConfirm": "Yeni oyun için tekrar dokun"
+    "newGameConfirm": "Yeni oyun için tekrar dokun",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "name": "العربية",
@@ -2976,7 +2988,8 @@ const messages = {
     "studyGuessGood": "بديل ممتاز! (النقلة الأصلية: {move})",
     "shareChallengeLabel": "مشاركة كتحدٍ (إخفاء الحل)",
     "resignConfirm": "اضغط مرة أخرى للاستسلام",
-    "newGameConfirm": "اضغط مرة أخرى لبدء لعبة جديدة"
+    "newGameConfirm": "اضغط مرة أخرى لبدء لعبة جديدة",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3205,7 +3218,8 @@ const messages = {
     "studyGuessGood": "बढ़िया विकल्प! (मूल चाल: {move})",
     "shareChallengeLabel": "चुनौती के रूप में साझा करें (हल छिपाएँ)",
     "resignConfirm": "हार मानने के लिए फिर टैप करें",
-    "newGameConfirm": "नई बाज़ी के लिए फिर टैप करें"
+    "newGameConfirm": "नई बाज़ी के लिए फिर टैप करें",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "name": "বাংলা",
@@ -3434,7 +3448,8 @@ const messages = {
     "studyGuessGood": "দারুণ বিকল্প! (মূল চাল: {move})",
     "shareChallengeLabel": "চ্যালেঞ্জ হিসেবে শেয়ার করুন (সমাধান লুকান)",
     "resignConfirm": "পরাজয় মানতে আবার ট্যাপ করুন",
-    "newGameConfirm": "নতুন খেলা শুরু করতে আবার ট্যাপ করুন"
+    "newGameConfirm": "নতুন খেলা শুরু করতে আবার ট্যাপ করুন",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3663,7 +3678,8 @@ const messages = {
     "studyGuessGood": "Alternatif bagus! (Asli: {move})",
     "shareChallengeLabel": "Bagikan tantangan (sembunyikan solusi)",
     "resignConfirm": "Ketuk lagi untuk menyerah",
-    "newGameConfirm": "Ketuk lagi untuk mulai baru"
+    "newGameConfirm": "Ketuk lagi untuk mulai baru",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3892,7 +3908,8 @@ const messages = {
     "studyGuessGood": "Nước hay tương đương! (Sách: {move})",
     "shareChallengeLabel": "Chia sẻ thử thách (ẩn đáp án)",
     "resignConfirm": "Chạm lần nữa để đầu hàng",
-    "newGameConfirm": "Chạm lần nữa để bắt đầu ván mới"
+    "newGameConfirm": "Chạm lần nữa để bắt đầu ván mới",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "name": "ไทย",
@@ -4121,7 +4138,8 @@ const messages = {
     "studyGuessGood": "ทางเลือกที่ดีมาก! (ตามตำรา: {move})",
     "shareChallengeLabel": "แชร์เป็นโจทย์ (ซ่อนคำตอบ)",
     "resignConfirm": "แตะอีกครั้งเพื่อยอมแพ้",
-    "newGameConfirm": "แตะอีกครั้งเพื่อเริ่มเกมใหม่"
+    "newGameConfirm": "แตะอีกครั้งเพื่อเริ่มเกมใหม่",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
